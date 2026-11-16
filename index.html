@@ -478,48 +478,61 @@ html {
     </div>
 </section>
 
-<!-- SECCIÓN: COMUNIDAD DIGITAL (REDES SOCIALES) -->
-<section class="w-full bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-6 transition-all duration-300 neon-glow flex flex-col sm:flex-row items-center justify-between gap-5 shadow-lg">
+<!-- SECCIÓN: COMUNIDAD DIGITAL (REDES SOCIALES) MEJORADA -->
+<section class="w-full bg-gradient-to-br from-brand-lightCard/90 via-brand-lightCard/70 to-brand-neon/5 dark:from-brand-card/90 dark:via-brand-card/70 dark:to-brand-neon/10 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-8 transition-all duration-300 neon-glow flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl relative overflow-hidden">
     
-    <!-- Mensaje Sutil y Motivador -->
-    <div class="text-center sm:text-left space-y-1">
-        <span class="text-[10px] font-extrabold tracking-widest uppercase text-brand-neon block animate-pulse">Comunidad de Fe</span>
-        <h4 class="font-black text-base sm:text-lg text-zinc-900 dark:text-white tracking-tight">
-            Nuestra señal no termina aquí, <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-brand-neon to-brand-neonPink">¡conéctate!</span>
+    <!-- Efecto de brillo de fondo decorativo -->
+    <div class="absolute -right-20 -top-20 w-48 h-48 bg-brand-neon/20 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Mensaje Persuasivo y de Alto Impacto -->
+    <div class="text-center lg:text-left space-y-2 relative z-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-neon/10 border border-brand-neon/30 text-brand-neon text-[11px] font-extrabold tracking-widest uppercase animate-pulse">
+            <span class="w-2 h-2 rounded-full bg-brand-neon"><span></span></span>
+            Comunidad Activa
+        </div>
+        <h4 class="font-black text-lg sm:text-xl text-zinc-900 dark:text-white tracking-tight leading-snug">
+            ¡Lleva la señal de fe contigo! <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-brand-neon to-brand-neonPink">No te pierdas ninguna transmisión.</span>
         </h4>
-        <p class="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium max-w-xs">
-            Acompáñanos diariamente en nuestras plataformas digitales para edificar tu vida.
+        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 font-medium max-w-md">
+            Únete a nuestra familia digital, recibe contenido edificante diario y sé parte de lo que Dios está haciendo.
         </p>
     </div>
 
-    <!-- Botones de Redes Sociales Alineados Horizontalmente -->
-    <div class="flex items-center gap-3 shrink-0 flex-wrap justify-center">
+    <!-- Botones de Redes Sociales Optimizados con identidad de marca -->
+    <div class="flex items-center gap-3.5 shrink-0 flex-wrap justify-center relative z-10">
+        
         <!-- Facebook -->
-        <a href="https://www.facebook.com/radioonlinefe418" target="_blank" title="Síguenos en Facebook y sé parte de nuestra comunidad"
-           class="w-11 h-11 bg-zinc-200 dark:bg-zinc-800/60 text-blue-600 dark:text-blue-400 rounded-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 border border-zinc-300 dark:border-zinc-700 shadow-sm hover:bg-blue-50 dark:hover:bg-blue-500/20 hover:border-blue-500 hover:shadow-blue-500/30 hover:shadow-lg">
-            <i class="fa-brands fa-facebook text-xl"></i>
+        <a href="https://www.facebook.com/radioonlinefe418" target="_blank" title="Síguenos en Facebook"
+           class="group w-12 h-12 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-zinc-300 dark:border-zinc-700/80 shadow-md hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-blue-500/40 hover:shadow-xl relative">
+            <i class="fa-brands fa-facebook text-xl transition-transform duration-300 group-hover:scale-110"></i>
+            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">Facebook</span>
         </a>
 
         <!-- Instagram -->
-        <a href="https://www.instagram.com/radiofe418/" target="_blank" title="Síguenos en Instagram para no perderte nada"
-           class="w-11 h-11 bg-zinc-200 dark:bg-zinc-800/60 text-pink-600 dark:text-pink-400 rounded-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 border border-zinc-300 dark:border-zinc-700 shadow-sm hover:bg-pink-50 dark:hover:bg-pink-500/20 hover:border-pink-500 hover:shadow-pink-500/30 hover:shadow-lg">
-            <i class="fa-brands fa-instagram text-xl"></i>
+        <a href="https://www.instagram.com/radiofe418/" target="_blank" title="Síguenos en Instagram"
+           class="group w-12 h-12 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-zinc-300 dark:border-zinc-700/80 shadow-md hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-pink-500/40 hover:shadow-xl relative">
+            <i class="fa-brands fa-instagram text-xl transition-transform duration-300 group-hover:scale-110"></i>
+            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">Instagram</span>
         </a>
 
         <!-- YouTube -->
-        <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" title="Suscríbete a nuestro canal de YouTube y activa la campana"
-           class="w-11 h-11 bg-zinc-200 dark:bg-zinc-800/60 text-red-600 dark:text-red-400 rounded-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 border border-zinc-300 dark:border-zinc-700 shadow-sm hover:bg-red-50 dark:hover:bg-red-500/20 hover:border-red-500 hover:shadow-red-500/30 hover:shadow-lg">
-            <i class="fa-brands fa-youtube text-xl"></i>
+        <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" title="Suscríbete a YouTube"
+           class="group w-12 h-12 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-zinc-300 dark:border-zinc-700/80 shadow-md hover:bg-red-600 hover:text-white hover:border-red-600 hover:shadow-red-500/40 hover:shadow-xl relative">
+            <i class="fa-brands fa-youtube text-xl transition-transform duration-300 group-hover:scale-110"></i>
+            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">YouTube</span>
         </a>
 
-        <!-- WhatsApp Channel -->
-        <a href="https://www.whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" title="Únete a nuestro canal oficial de WhatsApp"
-           class="w-11 h-11 bg-zinc-200 dark:bg-zinc-800/60 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 border border-zinc-300 dark:border-zinc-700 shadow-sm hover:bg-emerald-50 dark:hover:bg-emerald-500/20 hover:border-emerald-500 hover:shadow-emerald-500/30 hover:shadow-lg">
-            <i class="fa-brands fa-whatsapp text-xl"></i>
+        <!-- WhatsApp Channel (Destacado por ser canal de alta conversión directa) -->
+        <a href="https://www.whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" title="Únete al canal de WhatsApp"
+           class="group w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-emerald-400 shadow-lg shadow-emerald-500/30 hover:bg-emerald-600 hover:shadow-emerald-500/50 hover:shadow-2xl relative">
+            <i class="fa-brands fa-whatsapp text-2xl transition-transform duration-300 group-hover:scale-110"></i>
+            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">WhatsApp</span>
         </a>
+
     </div>
 
 </section>
+
 
 
 <!-- OPCIÓN 1: SECCIÓN DE PRESENTACIÓN EN EL CUERPO PRINCIPAL (MEJORADA Y PROFESIONAL) -->
@@ -697,7 +710,7 @@ html {
         <i class="fa-brands fa-whatsapp"></i>
     </a>
     <!-- YouTube -->
-    <a href="https://www.youtube.com/@EliubMarin" target="_blank" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg bg-zinc-200/60 dark:bg-zinc-800/50 hover:text-[#FF0000]">
+    <a href="https://youtu.be/bMQzPtCLbjA?si=txgh1SNd3GOcM1Hc" target="_blank" class="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded-lg bg-zinc-200/60 dark:bg-zinc-800/50 hover:text-[#FF0000]">
         <i class="fa-brands fa-youtube"></i>
     </a>
 </div>
@@ -895,20 +908,7 @@ html {
 
 </section>
 
-            <section class="w-full bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-5 transition-colors duration-300 neon-glow">
-    <h4 class="font-bold tracking-wide uppercase text-sm text-zinc-700 dark:text-zinc-300 mb-4 flex items-center">
-        <i class="fa-brands fa-youtube mr-2 text-red-500 text-base"></i> SHORTS RECOMENDADOS
-    </h4>
-    
-    <!-- Contenedor donde se cargarán los Shorts automáticamente -->
-    <div id="shorts-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-4">
-        <!-- Estado de carga inicial -->
-        <div class="col-span-full text-center py-4 text-xs text-zinc-500 dark:text-zinc-400 animate-pulse">
-            Cargando últimos Shorts...
-        </div>
-    </div>
-</section>
-
+           
 <!-- SECCIÓN ESPECIAL: PLAYLIST DE ENTREVISTAS CON LISTA VISIBLE -->
 <section id="matrimonios-playlist" class="w-full bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-5 sm:p-6 transition-colors duration-300 shadow-xl neon-glow">
     
@@ -1718,108 +1718,6 @@ document.addEventListener("DOMContentLoaded", async function () {
 </style>
 
 
-<section id="promo-youtube" class="w-full bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-5 sm:p-6 transition-all duration-300 shadow-xl">
-    
-    <!-- Encabezado de la Tarjeta -->
-    <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-200/60 dark:border-zinc-800/60 select-none">
-        <h4 class="font-black tracking-widest uppercase text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 flex items-center">
-            <i class="fa-brands fa-youtube mr-2.5 text-red-600 text-base animate-pulse"></i> 
-            Canal de YouTube <span class="mx-1 text-zinc-400 dark:text-zinc-600 font-light">|</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-neonPink">@EliaquinMarin</span>
-        </h4>
-        <span class="text-[9px] font-black uppercase tracking-widest px-2.5 py-0.5 rounded-md bg-zinc-200/50 dark:bg-zinc-900/50 border border-zinc-300/40 dark:border-zinc-800 text-zinc-500 dark:text-brand-neon font-mono">
-            Oficial
-        </span>
-    </div>
-
-    <!-- Contenido Principal / Llamado a la Acción -->
-    <div class="text-center py-2 mb-4">
-        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-medium leading-relaxed">
-            Únete a nuestra comunidad y edifica tu vida con cada video. ¡Tu apoyo hace la diferencia!
-        </p>
-    </div>
-
-    <!-- Botón Principal de Suscripción -->
-    <a href="https://www.youtube.com/@EliaquinMarin?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 mb-5 rounded-xl bg-red-600 hover:bg-red-700 text-white transition-all duration-300 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-red-600/20 hover:shadow-red-600/30 dynamic-bounce">
-        <i class="fa-brands fa-youtube text-sm"></i>
-        <span>Suscribirse al Canal</span>
-    </a>
-
-    <!-- Lista Interactiva de Acciones -->
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        
-        <div class="flex items-center gap-3 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/40 dark:bg-zinc-900/30">
-            <div class="w-8 h-8 rounded-lg bg-brand-neon/10 flex items-center justify-center text-brand-neon text-xs">
-                <i class="fa-solid fa-thumbs-up"></i>
-            </div>
-            <div>
-                <h5 class="text-[11px] font-black uppercase tracking-wider text-zinc-800 dark:text-zinc-200">Dale Me Gusta</h5>
-                <p class="text-[10px] text-zinc-500 dark:text-zinc-400">Apoya el contenido</p>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-3 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/40 dark:bg-zinc-900/30">
-            <div class="w-8 h-8 rounded-lg bg-brand-neonPink/10 flex items-center justify-center text-brand-neonPink text-xs">
-                <i class="fa-solid fa-comment-dots"></i>
-            </div>
-            <div>
-                <h5 class="text-[11px] font-black uppercase tracking-wider text-zinc-800 dark:text-zinc-200">Comenta</h5>
-                <p class="text-[10px] text-zinc-500 dark:text-zinc-400">Queremos leerte</p>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-3 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100/40 dark:bg-zinc-900/30 sm:col-span-1">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500 text-xs">
-                <i class="fa-solid fa-share-nodes"></i>
-            </div>
-            <div>
-                <h5 class="text-[11px] font-black uppercase tracking-wider text-zinc-800 dark:text-zinc-200">Comparte</h5>
-                <p class="text-[10px] text-zinc-500 dark:text-zinc-400">Llega a más personas</p>
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- SECCIÓN VERSÍCULO DEL DÍA (AUTOMATIZADO) -->
-<section class="bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-5 neon-glow transition-colors duration-300">
-    <div class="flex items-center justify-between mb-3">
-        <h4 class="font-bold tracking-wide uppercase text-sm text-zinc-700 dark:text-zinc-300 flex items-center">
-            <i class="fa-solid fa-book-open mr-2 text-brand-neon animate-pulse"></i> Pan de Vida
-        </h4>
-        <!-- Indicador de Versión Bíblica -->
-        <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-zinc-200/60 dark:bg-zinc-800/60 text-zinc-500 dark:text-zinc-400">
-            RVR1960
-        </span>
-    </div>
-    
-    <div class="p-4 rounded-2xl bg-zinc-100/50 dark:bg-zinc-800/30 border border-zinc-200 dark:border-zinc-800 text-center relative overflow-hidden group">
-        <!-- Esqueleto de Carga (Spinner) -->
-        <div id="verse-loader" class="py-4 flex flex-col items-center justify-center space-y-2">
-            <i class="fa-solid fa-circle-notch animate-spin text-brand-neon text-lg"></i>
-            <span class="text-xs text-zinc-400">Alimentando el espíritu...</span>
-        </div>
-
-        <!-- Contenido del Versículo (Oculto al inicio) -->
-        <div id="verse-content" class="hidden opacity-0 transition-opacity duration-500">
-            <p id="verse-text" class="text-xs sm:text-sm italic text-zinc-800 dark:text-gray-200 font-medium leading-relaxed">
-                <!-- Se inyecta dinámicamente -->
-            </p>
-            <span id="verse-ref" class="block text-[11px] uppercase font-black text-brand-neon mt-2 tracking-widest">
-                <!-- Se inyecta dinámicamente -->
-            </span>
-        </div>
-    </div>
-
-    <!-- Botón de Compartir Personalizado -->
-    <div class="mt-3">
-        <button id="btn-share-verse" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-zinc-100 dark:bg-zinc-800/50 border border-zinc-200 dark:border-zinc-800 text-xs font-bold uppercase tracking-wider text-zinc-700 dark:text-zinc-300 hover:bg-brand-neon hover:text-black hover:border-brand-neon dark:hover:bg-brand-neon dark:hover:text-black transition-all duration-300 shadow-sm cursor-pointer">
-            <i class="fa-solid fa-share-nodes"></i>
-            Compartir Bendición
-        </button>
-    </div>
-</section>
-
 <!-- SECCIÓN ARTISTAS DESTACADOS / LANZAMIENTOS -->
 <section id="artistas-destacados" class="w-full max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
     
@@ -1852,6 +1750,7 @@ document.addEventListener("DOMContentLoaded", async function () {
         <div id="artista-internacional"></div>
     </div>
 </section>
+
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
@@ -2192,13 +2091,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // TOP 5 MUSICAL (Lunes a Domingo)
     // Fin de semana adaptado al mediodía familiar
     // ==========================================
-  /* { dia: 1, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
+  { dia: 1, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 2, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 3, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 4, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 5, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 6, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
-    { dia: 0, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" }, */
+    { dia: 0, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
 
     // ==========================================
     // CONEXION 4:18 (Únicamente de Lunes a Viernes)
@@ -3323,13 +3222,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // TOP 5 MUSICAL (Lunes a Domingo)
     // Fin de semana adaptado al mediodía familiar
     // ==========================================
-   /* { dia: 1, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
+   { dia: 1, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 2, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 3, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 4, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 5, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
     { dia: 6, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
-    { dia: 0, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" }, */
+    { dia: 0, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
 
 
     // ==========================================
@@ -4913,13 +4812,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // TOP 5 MUSICAL (Lunes a Domingo)
     // Fin de semana exclusivo al mediodía (12:00)
     // ==========================================
-    /* { dia: 1, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno" },
+    { dia: 1, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno" },
     { dia: 2, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno" },
     { dia: 3, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno" },
     { dia: 4, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno" },
     { dia: 5, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno" },
     { dia: 6, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno" }, // Sábado Solo Música
-    { dia: 0, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno" }, // Domingo Solo Música */
+    { dia: 0, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno" }, // Domingo Solo Música
 
 
     // ==========================================
