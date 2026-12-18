@@ -310,21 +310,42 @@ html {
                 <img src="img/logo.png" alt="Logo Radio" class="h-10 w-auto object-contain">
             </div>
             <div>
-                <h1 class="text-xl font-black tracking-wider uppercase bg-gradient-to-r from-brand-neon to-brand-neonPink bg-clip-text text-transparent">FE 4:18</h1>
-                <p class="text-xs text-zinc-500 dark:text-zinc-400 font-medium tracking-widest uppercase">Radio OnLine</p>
-                <!-- Bloque de fecha y hora dinámico adaptado al diseño -->
-                <div id="header-clock" class="text-[10px] text-zinc-500 dark:text-zinc-400 font-bold tracking-wide uppercase font-mono flex items-center gap-1.5 mt-0.5">
-                    <i class="fa-regular fa-calendar-days text-brand-neon animate-pulse"></i>
-                    <span id="live-date-time">Fecha y Hora Actual</span>
-            </div>
+              <!-- Botones de Redes Sociales Optimizados con identidad de marca -->
+    <div class="flex items-center gap-3.5 shrink-0 flex-wrap justify-center relative z-10">
+        
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/radioonlinefe418" target="_blank" title="Síguenos en Facebook"
+           class="group w-10 h-10 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-zinc-300 dark:border-zinc-700/80 shadow-md hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-blue-500/40 hover:shadow-xl relative">
+            <i class="fa-brands fa-facebook text-xl transition-transform duration-300 group-hover:scale-110"></i>
+            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">Facebook</span>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/radiofe418/" target="_blank" title="Síguenos en Instagram"
+           class="group w-10 h-10 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-zinc-300 dark:border-zinc-700/80 shadow-md hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-pink-500/40 hover:shadow-xl relative">
+            <i class="fa-brands fa-instagram text-xl transition-transform duration-300 group-hover:scale-110"></i>
+            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">Instagram</span>
+        </a>
+
+        <!-- YouTube -->
+        <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" title="Suscríbete a YouTube"
+           class="group w-10 h-10 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-zinc-300 dark:border-zinc-700/80 shadow-md hover:bg-red-600 hover:text-white hover:border-red-600 hover:shadow-red-500/40 hover:shadow-xl relative">
+            <i class="fa-brands fa-youtube text-xl transition-transform duration-300 group-hover:scale-110"></i>
+            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">YouTube</span>
+        </a>
+
+        <!-- WhatsApp Channel (Destacado por ser canal de alta conversión directa) -->
+        <a href="https://www.whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" title="Únete al canal de WhatsApp"
+           class="group w-10 h-10 bg-emerald-500 text-white rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-emerald-400 shadow-lg shadow-emerald-500/30 hover:bg-emerald-600 hover:shadow-emerald-500/50 hover:shadow-2xl relative">
+            <i class="fa-brands fa-whatsapp text-2xl transition-transform duration-300 group-hover:scale-110"></i>
+            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">WhatsApp</span>
+        </a>
+
+    </div>
+
         </div>
             </div>
         <div class="flex items-center space-x-4 sm:space-x-5">
-          <!-- Botón de WhatsApp simplificado para el Header -->
-<a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" title="Únete al Canal de WhatsApp"
-   class="w-10 h-10 bg-zinc-200 dark:bg-zinc-800 text-green-500 dark:text-green-400 rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200 border border-zinc-300 dark:border-zinc-700 shadow-sm hover:bg-green-50 dark:hover:bg-green-500/10">
-    <i class="fa-brands fa-whatsapp text-xl"></i>
-</a>
 
            <button id="theme-toggle" class="w-10 h-10 bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 rounded-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer focus:outline-none border border-zinc-300 dark:border-zinc-700 shadow-sm">
                 <i id="theme-icon" class="fa-solid fa-moon"></i>
@@ -477,62 +498,6 @@ html {
         </button>
     </div>
 </section>
-
-<!-- SECCIÓN: COMUNIDAD DIGITAL (REDES SOCIALES) MEJORADA -->
-<section class="w-full bg-gradient-to-br from-brand-lightCard/90 via-brand-lightCard/70 to-brand-neon/5 dark:from-brand-card/90 dark:via-brand-card/70 dark:to-brand-neon/10 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800/80 rounded-3xl p-6 sm:p-8 transition-all duration-300 neon-glow flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl relative overflow-hidden">
-    
-    <!-- Efecto de brillo de fondo decorativo -->
-    <div class="absolute -right-20 -top-20 w-48 h-48 bg-brand-neon/20 rounded-full blur-3xl pointer-events-none"></div>
-
-    <!-- Mensaje Persuasivo y de Alto Impacto -->
-    <div class="text-center lg:text-left space-y-2 relative z-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-neon/10 border border-brand-neon/30 text-brand-neon text-[11px] font-extrabold tracking-widest uppercase animate-pulse">
-            <span class="w-2 h-2 rounded-full bg-brand-neon"><span></span></span>
-            Comunidad Activa
-        </div>
-        <h4 class="font-black text-lg sm:text-xl text-zinc-900 dark:text-white tracking-tight leading-snug">
-            ¡Lleva la señal de fe contigo! <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-brand-neon to-brand-neonPink">No te pierdas ninguna transmisión.</span>
-        </h4>
-        <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 font-medium max-w-md">
-            Únete a nuestra familia digital, recibe contenido edificante diario y sé parte de lo que Dios está haciendo.
-        </p>
-    </div>
-
-    <!-- Botones de Redes Sociales Optimizados con identidad de marca -->
-    <div class="flex items-center gap-3.5 shrink-0 flex-wrap justify-center relative z-10">
-        
-        <!-- Facebook -->
-        <a href="https://www.facebook.com/radioonlinefe418" target="_blank" title="Síguenos en Facebook"
-           class="group w-12 h-12 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-zinc-300 dark:border-zinc-700/80 shadow-md hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-blue-500/40 hover:shadow-xl relative">
-            <i class="fa-brands fa-facebook text-xl transition-transform duration-300 group-hover:scale-110"></i>
-            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">Facebook</span>
-        </a>
-
-        <!-- Instagram -->
-        <a href="https://www.instagram.com/radiofe418/" target="_blank" title="Síguenos en Instagram"
-           class="group w-12 h-12 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-zinc-300 dark:border-zinc-700/80 shadow-md hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:text-white hover:border-transparent hover:shadow-pink-500/40 hover:shadow-xl relative">
-            <i class="fa-brands fa-instagram text-xl transition-transform duration-300 group-hover:scale-110"></i>
-            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">Instagram</span>
-        </a>
-
-        <!-- YouTube -->
-        <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" title="Suscríbete a YouTube"
-           class="group w-12 h-12 bg-zinc-100 dark:bg-zinc-800/80 text-zinc-700 dark:text-zinc-300 rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-zinc-300 dark:border-zinc-700/80 shadow-md hover:bg-red-600 hover:text-white hover:border-red-600 hover:shadow-red-500/40 hover:shadow-xl relative">
-            <i class="fa-brands fa-youtube text-xl transition-transform duration-300 group-hover:scale-110"></i>
-            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">YouTube</span>
-        </a>
-
-        <!-- WhatsApp Channel (Destacado por ser canal de alta conversión directa) -->
-        <a href="https://www.whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" title="Únete al canal de WhatsApp"
-           class="group w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-300 border border-emerald-400 shadow-lg shadow-emerald-500/30 hover:bg-emerald-600 hover:shadow-emerald-500/50 hover:shadow-2xl relative">
-            <i class="fa-brands fa-whatsapp text-2xl transition-transform duration-300 group-hover:scale-110"></i>
-            <span class="absolute -bottom-8 opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-[10px] font-bold text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow pointer-events-none whitespace-nowrap">WhatsApp</span>
-        </a>
-
-    </div>
-
-</section>
-
 
 
 <!-- OPCIÓN 1: SECCIÓN DE PRESENTACIÓN EN EL CUERPO PRINCIPAL (MEJORADA Y PROFESIONAL) -->
@@ -829,166 +794,7 @@ html {
     </div>
 </section>
 
-<!-- SECCIÓN ESPECIAL: PLAYLIST DE MATRIMONIOS CON LISTA VISIBLE -->
-<section id="matrimonios-playlist" class="w-full bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-5 sm:p-6 transition-colors duration-300 shadow-xl neon-glow">
-    
-    <!-- Encabezado con Identidad y Badge -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-zinc-200/60 dark:border-zinc-800/60">
-        <div class="flex items-center space-x-3">
-            <div class="w-2 h-6 bg-gradient-to-b from-brand-neonPink to-pink-500 rounded-full"></div>
-            <h4 class="font-black tracking-widest uppercase text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 flex items-center gap-2">
-                <i class="fa-solid fa-heart text-brand-neonPink text-base animate-pulse"></i> 
-                Serie Especial <span class="text-zinc-400 dark:text-zinc-600 font-light">|</span> 
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPink to-pink-500">Para Matrimonios</span>
-            </h4>
-        </div>
-        <a href="https://www.youtube.com/playlist?list=PL8-D_cKVzYmKQtD4a05_xoAi1A5NtOa4O" 
-           target="_blank" 
-           rel="noopener noreferrer" 
-           class="inline-flex items-center gap-1.5 text-[9px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full border border-brand-neonPink/30 bg-brand-neonPink/10 text-brand-neonPink hover:bg-brand-neonPink hover:text-white transition-all duration-300">
-            <i class="fa-brands fa-youtube text-xs"></i> Ver Playlist en YouTube
-        </a>
-    </div>
-
-    <!-- Layout Grid: Reproductor Principal + Lista de Videos -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
-        
-        <!-- Reproductor Dinámico (Ocupa 2 columnas en PC) -->
-        <div class="lg:col-span-2 relative w-full overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 shadow-lg bg-black aspect-video">
-            <iframe 
-                id="main-matrimonio-player"
-                class="absolute top-0 left-0 w-full h-full" 
-                src="https://www.youtube.com/embed/UnbF5f45RSQ?si=izYTV2geNgIJU5y-" 
-                title="Playlist Especial para Matrimonios - Radio FE 4:18" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                allowfullscreen>
-            </iframe>
-        </div>
-
-        <!-- Lista de Reproducción Scrollable con Acceso Directo -->
-        <div class="lg:col-span-1 flex flex-col justify-between bg-zinc-100/60 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-3 max-h-[320px] lg:max-h-full overflow-y-auto space-y-2 custom-scrollbar">
-            <div class="text-[10px] font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400 px-2 pt-1 pb-2 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
-                <span>Lista de Temas</span>
-                <i class="fa-solid fa-list-ul text-brand-neonPink"></i>
-            </div>
-
-            <!-- Botones/Items de la lista -->
-            <button onclick="cambiarVideoMatrimonio('videoseries?list=PL8-D_cKVzYmKQtD4a05_xoAi1A5NtOa4O')" class="w-full text-left p-2.5 rounded-xl hover:bg-brand-neonPink/10 border border-transparent hover:border-brand-neonPink/30 transition-all duration-200 flex items-center gap-3 group">
-                <div class="w-7 h-7 rounded-lg bg-brand-neonPink/20 text-brand-neonPink flex items-center justify-center font-bold text-xs group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-play text-[10px]"></i>
-                </div>
-                <div class="overflow-hidden">
-                    <p class="text-xs font-bold text-zinc-800 dark:text-zinc-200 truncate">Reproducir Todo / Serie COMPLETA</p>
-                    <p class="text-[10px] text-zinc-500">Lista continua en orden</p>
-                </div>
-            </button>
-
-            <!-- Acceso directo para abrir la lista desplegada -->
-            <a href="https://www.youtube.com/playlist?list=PL8-D_cKVzYmKQtD4a05_xoAi1A5NtOa4O" 
-               target="_blank" 
-               class="w-full text-center p-3 rounded-xl bg-zinc-200/50 dark:bg-zinc-800/50 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 transition-colors flex items-center justify-center gap-2 mt-auto">
-                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-brand-neonPink"></i>
-                <span>Abrir la lista en YouTube</span>
-            </a>
-        </div>
-
-    </div>
-
-    <!-- Botón de Contacto por WhatsApp -->
-    <div class="pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 flex justify-center">
-        <a href="https://wa.me/584225183677?text=Hola,%20Dios%20les%20bendiga.%20Quisiera%20conversar%20sobre%20el%20contenido%20para%20matrimonios." 
-           target="_blank" 
-           rel="noopener noreferrer" 
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs font-black tracking-widest uppercase rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-all duration-300 shadow-md hover:shadow-emerald-500/20 active:scale-95 group">
-            <i class="fa-brands fa-whatsapp text-base transition-transform duration-300 group-hover:scale-110"></i>
-            <span>¿Quieres hablar o preguntar? Escríbenos</span>
-        </a>
-    </div>
-
-</section>
-
-           
-<!-- SECCIÓN ESPECIAL: PLAYLIST DE ENTREVISTAS CON LISTA VISIBLE -->
-<section id="matrimonios-playlist" class="w-full bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-5 sm:p-6 transition-colors duration-300 shadow-xl neon-glow">
-    
-    <!-- Encabezado con Identidad y Badge -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-zinc-200/60 dark:border-zinc-800/60">
-        <div class="flex items-center space-x-3">
-            <div class="w-2 h-6 bg-gradient-to-b from-brand-neonPink to-pink-500 rounded-full"></div>
-            <h4 class="font-black tracking-widest uppercase text-xs sm:text-sm text-zinc-800 dark:text-zinc-200 flex items-center gap-2">
-                <i class="fa-solid fa-microphone text-brand-neonPink text-base animate-pulse"></i> 
-                Serie Especial <span class="text-zinc-400 dark:text-zinc-600 font-light">|</span> 
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neonPink to-pink-500">ENTREVISTAS418</span>
-            </h4>
-        </div>
-        <a href="https://www.youtube.com/embed/videoseries?si=4TBbaR2r15_sjxct&amp;list=PLIjqDRnaTRqM" 
-           target="_blank" 
-           rel="noopener noreferrer" 
-           class="inline-flex items-center gap-1.5 text-[9px] font-extrabold tracking-widest uppercase px-3 py-1 rounded-full border border-brand-neonPink/30 bg-brand-neonPink/10 text-brand-neonPink hover:bg-brand-neonPink hover:text-white transition-all duration-300">
-            <i class="fa-brands fa-youtube text-xs"></i> Ver Playlist en YouTube
-        </a>
-    </div>
-
-    <!-- Layout Grid: Reproductor Principal + Lista de Videos -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-5">
-        
-        <!-- Reproductor Dinámico (Ocupa 2 columnas en PC) -->
-        <div class="lg:col-span-2 relative w-full overflow-hidden rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 shadow-lg bg-black aspect-video">
-            <iframe 
-                id="main-matrimonio-player"
-                class="absolute top-0 left-0 w-full h-full" 
-                src="https://www.youtube.com/embed/cxitXxAEvp0?si=Tghte1KoWgqBWoA9" 
-                title="Playlist Especial ENTREVISTAS418 - con Eliaquin Marin" 
-                frameborder="0" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                allowfullscreen>
-            </iframe>
-        </div>
-
-        <!-- Lista de Reproducción Scrollable con Acceso Directo -->
-        <div class="lg:col-span-1 flex flex-col justify-between bg-zinc-100/60 dark:bg-zinc-900/50 border border-zinc-200/60 dark:border-zinc-800/60 rounded-2xl p-3 max-h-[320px] lg:max-h-full overflow-y-auto space-y-2 custom-scrollbar">
-            <div class="text-[10px] font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400 px-2 pt-1 pb-2 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
-                <span>Lista de Temas</span>
-                <i class="fa-solid fa-list-ul text-brand-neonPink"></i>
-            </div>
-
-            <!-- Botones/Items de la lista -->
-            <button onclick="cambiarVideoMatrimonio('videoseries?list=PLIjqDRnaTRqM&si=4TBbaR2r15_sjxct')" class="w-full text-left p-2.5 rounded-xl hover:bg-brand-neonPink/10 border border-transparent hover:border-brand-neonPink/30 transition-all duration-200 flex items-center gap-3 group">
-                <div class="w-7 h-7 rounded-lg bg-brand-neonPink/20 text-brand-neonPink flex items-center justify-center font-bold text-xs group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-play text-[10px]"></i>
-                </div>
-                <div class="overflow-hidden">
-                    <p class="text-xs font-bold text-zinc-800 dark:text-zinc-200 truncate">Reproducir Todo / Serie COMPLETA</p>
-                    <p class="text-[10px] text-zinc-500">Lista continua en orden</p>
-                </div>
-            </button>
-
-            <!-- Acceso directo para abrir la lista desplegada -->
-            <a href="https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=4TBbaR2r15_sjxct" 
-               target="_blank" 
-               class="w-full text-center p-3 rounded-xl bg-zinc-200/50 dark:bg-zinc-800/50 hover:bg-zinc-200 dark:hover:bg-zinc-800 text-xs font-bold text-zinc-700 dark:text-zinc-300 transition-colors flex items-center justify-center gap-2 mt-auto">
-                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-brand-neonPink"></i>
-                <span>Abrir la lista en YouTube</span>
-            </a>
-        </div>
-
-    </div>
-
-    <!-- Botón de Contacto por WhatsApp -->
-    <div class="pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 flex justify-center">
-        <a href="https://wa.me/584225183677?text=Hola,%20Dios%20les%20bendiga.%20Quisiera%20conversar%20sobre%20el%20como%20lograr%20una%20ENTREVISTA%20con%20Ustedes.." 
-           target="_blank" 
-           rel="noopener noreferrer" 
-           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-xs font-black tracking-widest uppercase rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-all duration-300 shadow-md hover:shadow-emerald-500/20 active:scale-95 group">
-            <i class="fa-brands fa-whatsapp text-base transition-transform duration-300 group-hover:scale-110"></i>
-            <span>¿Quieres hablar o preguntar? Escríbenos</span>
-        </a>
-    </div>
-
-</section>
-
-
+   
         </div> 
        
         <div class="lg:col-span-5 space-y-6 w-full">
@@ -1533,7 +1339,7 @@ function obtenerImagenDestacada(post) {
             Recién Sonadas <span class="mx-1 text-zinc-400 dark:text-zinc-600 font-light">|</span> <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-neon to-brand-neonPink font-extrabold">Historial</span>
         </h4>
         <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg bg-zinc-200/50 dark:bg-zinc-900/50 border border-zinc-300 dark:border-zinc-800 text-zinc-500 dark:text-zinc-400 flex items-center gap-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-brand-neon animate-ping"></span> 4 Últimas
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-neon animate-ping"></span> 6 Últimas
         </span>
     </div>
 
@@ -1545,33 +1351,7 @@ function obtenerImagenDestacada(post) {
 </section>
 
 
-<!-- SECCIÓN: CINTILLO INFORMATIVO CON MOVIMIENTO AUTOMÁTICO -->
-<section class="w-full bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-4 transition-colors duration-300 shadow-lg neon-glow">
-    
-    <!-- Encabezado (Texto arriba) -->
-    <div class="flex items-center mb-3 pb-2 border-b border-zinc-200/50 dark:border-zinc-800/50">
-        <span class="flex h-2 w-2 relative mr-2">
-            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-neon opacity-75"></span>
-            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-neon"></span>
-        </span>
-        <h4 class="font-black tracking-widest uppercase text-xs text-zinc-800 dark:text-zinc-200 flex items-center">
-            Últimas Notas Contexto Media Group<span class="mx-1.5 text-brand-neonPink font-light">|</span>
-        </h4>
-    </div>
 
-    <!-- Zona del Cintillo en Movimiento (Abajo del texto) -->
-    <div class="relative w-full overflow-hidden bg-white/30 dark:bg-zinc-900/20 border border-zinc-200/60 dark:border-zinc-800/60 rounded-xl py-2">
-        <!-- El contenedor 'ticker-track' duplicará el contenido en JS para hacer el bucle infinito -->
-        <div id="rss-ticker" class="ticker-track flex items-center gap-8 w-max">
-            
-            <!-- Estado de carga inicial -->
-            <div id="rss-loader" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 animate-pulse px-4">
-                <i class="fa-solid fa-spinner fa-spin mr-2 text-brand-neon"></i> Sincronizando flujo de titulares...
-            </div>
-
-        </div>
-    </div>
-</section>
 
 <!-- ESTILOS DE ANIMACIÓN EN BUCLE CONTINUO -->
 <style>
@@ -1663,187 +1443,38 @@ document.addEventListener("DOMContentLoaded", async function () {
 </script>
 
 
-<div class="bg-zinc-50/60 dark:bg-zinc-900/40 backdrop-blur-md border border-zinc-200/60 dark:border-zinc-800/60 p-5 rounded-3xl transition-all duration-300 shadow-xl mt-4 relative overflow-hidden group">
-    
-    <!-- Efecto de destello al pasar el cursor -->
-    <div class="absolute -inset-y-0 -left-16 w-12 bg-gradient-to-r from-transparent via-white/20 dark:via-brand-neon/10 to-transparent skew-x-12 group-hover:animate-[shine_1.5s_ease-in-out_infinite] pointer-events-none"></div>
-
-    <div class="flex items-start space-x-4 relative z-10">
-        <!-- Contenedor del Ícono Animado -->
-        <div class="flex-shrink-0 relative mt-1">
-            <div class="absolute inset-0 bg-emerald-500/20 dark:bg-brand-neon/20 rounded-2xl animate-ping opacity-75"></div>
-            <div class="relative bg-gradient-to-br from-emerald-400 to-emerald-600 dark:from-brand-neon dark:to-emerald-600 text-white p-3 rounded-2xl shadow-md transform group-hover:scale-110 transition-transform duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.948 0c3.174.012 6.161 1.241 8.411 3.461 2.25 2.22 3.492 5.174 3.492 8.354 0 6.55-5.337 11.899-11.891 11.899-2.001-.001-3.973-.51-5.716-1.48L0 24zm6.59-4.846c1.6.95 3.198 1.451 4.752 1.452 5.4 0 9.794-4.402 9.797-9.817.002-2.624-1.022-5.09-2.885-6.957C16.4 1.966 13.93 .941 11.95 .942c-5.405 0-9.8 4.403-9.804 9.818a9.803 9.803 0 001.483 5.101l-.993 3.626 3.72-.975zm11.367-7.384c-.33-.164-1.951-.955-2.251-1.064-.3-.11-.518-.165-.736.164-.218.33-.846 1.064-1.037 1.282-.19.218-.382.245-.712.082-.33-.164-1.393-.512-2.653-1.635-.98-.873-1.643-1.953-1.835-2.28-.192-.327-.02-.504.145-.668.148-.148.33-.382.495-.572.165-.19.22-.327.33-.545.11-.218.055-.41-.028-.572-.082-.164-.736-1.759-1.009-2.426-.266-.64-.537-.552-.736-.562-.19-.01-.409-.011-.628-.011-.218 0-.573.082-.873.41-.3.327-1.146 1.118-1.146 2.727 0 1.609 1.172 3.164 1.336 3.382.164.218 2.307 3.522 5.59 4.943.78.337 1.39.539 1.864.69.784.248 1.497.213 2.062.128.63-.095 1.952-.797 2.225-1.567.272-.769.272-1.428.191-1.567-.082-.14-.299-.218-.63-.382z"/>
-                </svg>
-            </div>
-        </div>
-
-        <!-- Textos Profesionales e Institucionales -->
-        <div class="flex-1 space-y-1">
-            <div class="flex items-center space-x-2">
-                <span class="text-[10px] font-black uppercase tracking-wider text-emerald-500 dark:text-brand-neon font-mono bg-emerald-500/10 dark:bg-brand-neon/10 px-2 py-0.5 rounded-md border border-emerald-500/20 dark:border-brand-neon/20 animate-pulse">
-                    Espacio Informativo
-                </span>
-            </div>
-            <h4 class="text-sm font-extrabold text-zinc-800 dark:text-zinc-100 tracking-tight leading-snug">
-                Canal Oficial de Radio FE 4:18
-            </h4>
-            <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed max-w-sm">
-                Sintonice nuestra visión: un espacio diseñado para compartir nuestra programación diaria, reflexiones espirituales y devocionales edificantes. Al ser un canal estrictamente informativo, garantizamos una experiencia silenciosa, organizada y enteramente libre de spam.
-            </p>
-        </div>
-    </div>
-
-    <!-- Botón de Acción con Llamado a Activar Notificaciones -->
-    <div class="mt-4 pt-1">
-        <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" 
-           target="_blank" 
-           rel="noopener noreferrer" 
-           class="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 dark:from-brand-neon dark:to-emerald-600 text-white font-bold text-xs uppercase tracking-wider py-3 px-4 rounded-2xl shadow-lg shadow-emerald-500/20 dark:shadow-brand-neon/10 hover:shadow-xl transition-all duration-300 transform active:scale-[0.98]">
-            <span>Unirse y Activar Notificaciones</span>
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
-        </a>
-    </div>
-</div>
-
-<style>
-@keyframes shine {
-    100% {
-        left: 125%;
-    }
-}
-</style>
-
-
-<!-- SECCIÓN ARTISTAS DESTACADOS / LANZAMIENTOS -->
-<section id="artistas-destacados" class="w-full max-w-5xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
-    
-    <!-- Encabezado de Sección -->
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6">
-        <div class="flex items-center gap-3 w-full sm:w-auto">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-brand-neon to-brand-neonPink p-0.5 shadow-lg shadow-brand-neon/20 shrink-0">
-                <div class="w-full h-full bg-zinc-900 rounded-[14px] flex items-center justify-center text-brand-neon">
-                    <i class="fa-solid fa-compact-disc text-base sm:text-lg animate-spin-slow"></i>
-                </div>
-            </div>
-            <div>
-                <h2 class="text-base sm:text-lg font-black text-zinc-800 dark:text-zinc-100 uppercase tracking-wide leading-tight">
-                   Recomendados.
-                </h2>
-                <p class="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
-                    Lanzamientos destacados.
-                </p>
-            </div>
-        </div>
-        
-        <span id="mes-destacado-badge" class="self-start sm:self-auto px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold uppercase tracking-wider bg-brand-neon/10 text-brand-neon border border-brand-neon/20 shrink-0">
-            Top Del Mes
-        </span>
-    </div>
-
-    <!-- Contenedor Vertical de Tarjetas -->
-    <div class="flex flex-col gap-5 sm:gap-6 w-full">
-        <div id="artista-venezuela"></div>
-        <div id="artista-internacional"></div>
-    </div>
-</section>
-
-
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. Actualización automática del distintivo con el mes actual
-    const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-    const ahora = new Date();
-    const mesNombre = meses[ahora.getMonth()];
-    const anioActual = ahora.getFullYear();
-
-    const badge = document.getElementById("mes-destacado-badge");
-    if (badge) badge.textContent = ` ${mesNombre} ${anioActual}`;
-
-    // 2. DATOS MANUALES (Modifica directamente estos campos)
-    const artistasManuales = {
-        venezuela: {
-            trackName: "Rindo",
-            artistName: "Gaby Sampedro",
-            primaryGenreName: "#TCVFE418",
-            artistFoto: "img/recomendacion/venezolano.jpg",
-            youtubeUrl: "https://youtu.be/1UTJXMCdd4s?si=lb_Vzx76RNTA4aFo",
-                    },
-        internacional: {
-            trackName: "Que Bonita Navidad",
-            artistName: "Ricardo Rodriguez",
-            primaryGenreName: "#TCIFE418",
-            artistFoto: "img/recomendacion/internacional.jpg",
-            youtubeUrl: "https://youtu.be/LP0stFQDGiI?si=teiHVNmti8Av91FD",
-        }
-    };
-
-    // 3. Función para renderizar el HTML de cada tarjeta
-    function renderTarjeta(data, esVenezuela, containerId) {
-        const colorNeonText = esVenezuela ? "text-brand-neon" : "text-brand-neonPink";
-        const borderHover = esVenezuela ? "hover:border-brand-neon/50" : "hover:border-brand-neonPink/50";
-
-        const html = `
-        <div class="group relative bg-brand-lightCard/80 dark:bg-brand-card/80 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-800/80 rounded-2xl p-4 sm:p-5 ${borderHover} transition-all duration-300 shadow-xl flex flex-col sm:flex-row gap-4 sm:gap-6 items-center sm:items-start">
-            
-            <!-- Imagen del Artista / Portada -->
-            <div class="relative w-full max-w-[220px] sm:w-44 sm:max-w-none aspect-square rounded-xl overflow-hidden shrink-0 shadow-md transition-all bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/50">
-                <img src="${data.artistFoto}" 
-                     alt="${data.artistName}" 
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
-                     loading="lazy">
-            </div>
-
-            <!-- Información del Lanzamiento -->
-            <div class="flex-1 w-full flex flex-col justify-between h-full text-center sm:text-left">
-                <div>
-                    <div class="flex items-center justify-center sm:justify-start gap-2 mb-1 flex-wrap">
-                        <span class="text-[10px] font-black uppercase tracking-widest ${colorNeonText}">
-                            ${esVenezuela ? '🇻🇪 Venezuela' : '🌎 Internacional'}
-                        </span>
-                        <span class="text-zinc-400 dark:text-zinc-600">•</span>
-                        <span class="text-[10px] font-semibold text-zinc-400">${data.primaryGenreName}</span>
-                    </div>
-
-                    <h3 class="text-base sm:text-xl font-bold text-zinc-800 dark:text-zinc-100 transition-colors leading-snug">
-                        "${data.trackName}"
-                    </h3>
-
-                    <p class="text-xs sm:text-sm font-semibold text-zinc-700 dark:text-zinc-300 my-1">
-                        Grupo/Artista: <span class="text-zinc-800 dark:text-zinc-100 font-bold">${data.artistName}</span>
-                    </p>
-                </div>
-
-                <!-- Enlaces Directos a Plataformas -->
-                <div class="flex items-center justify-center sm:justify-start gap-2 pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 w-full">
-                    <span class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-zinc-400 mr-1">Ve el video Aqui:</span>
-                     <a href="${data.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all duration-300 active:scale-95" title="YouTube">
-                        <i class="fa-brands fa-youtube text-base"></i>
-                    </a>
-                       </div>
-            </div>
-        </div>
-        `;
-
-        const container = document.getElementById(containerId);
-        if (container) container.innerHTML = html;
-    }
-
-    // 4. Renderizado inmediato de los datos
-    renderTarjeta(artistasManuales.venezuela, true, 'artista-venezuela');
-    renderTarjeta(artistasManuales.internacional, false, 'artista-internacional');
-});
-</script>
 
 
 
  </div>
     </main>
+<!-- SECCIÓN: CINTILLO INFORMATIVO CON MOVIMIENTO AUTOMÁTICO -->
+<section class="w-full bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-2xl p-4 transition-colors duration-300 shadow-lg neon-glow">
+    
+    <!-- Encabezado (Texto arriba) -->
+    <div class="flex items-center mb-3 pb-2 border-b border-zinc-200/50 dark:border-zinc-800/50">
+        <span class="flex h-2 w-2 relative mr-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-neon opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-brand-neon"></span>
+        </span>
+        <h4 class="font-black tracking-widest uppercase text-xs text-zinc-800 dark:text-zinc-200 flex items-center">
+            Últimas Notas Contexto Media Group<span class="mx-1.5 text-brand-neonPink font-light">|</span>
+        </h4>
+    </div>
 
+    <!-- Zona del Cintillo en Movimiento (Abajo del texto) -->
+    <div class="relative w-full overflow-hidden bg-white/30 dark:bg-zinc-900/20 border border-zinc-200/60 dark:border-zinc-800/60 rounded-xl py-2">
+        <!-- El contenedor 'ticker-track' duplicará el contenido en JS para hacer el bucle infinito -->
+        <div id="rss-ticker" class="ticker-track flex items-center gap-8 w-max">
+            
+            <!-- Estado de carga inicial -->
+            <div id="rss-loader" class="text-[11px] font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 animate-pulse px-4">
+                <i class="fa-solid fa-spinner fa-spin mr-2 text-brand-neon"></i> Sincronizando flujo de titulares...
+            </div>
 
+        </div>
+    </div>
+</section>
 <!-- SECCIÓN: CANALES DE ATENCIÓN Y CONTACTO DIRECTO -->
 <section class="w-full max-w-7xl mx-auto mt-8 px-4 select-none animate-fade-in">
     <div class="relative w-full bg-brand-lightCard/70 dark:bg-zinc-950/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-5 sm:p-6 transition-all duration-300 shadow-xl neon-glow overflow-hidden">
@@ -2067,64 +1698,51 @@ document.addEventListener("DOMContentLoaded", () => {
         let programaActualData = null;
 
       const miProgramacion = [
-      // ==========================================
-    // BLOQUE MATUTINO DE ENSEÑANZA (Lunes a Viernes)
-    // ==========================================
-   
-    { dia: 1, horaInicio: "9:00", horaFin: "9:55", nombre: "NACIDO PARA SERVIR", dj: "ALEIZER PEREIRA", img: "img/programas/nacidoparaservir.png", youtube: "https://www.youtube.com/@PastorAleixerPereira", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20NACIDO%20PARA%20SERVIR" },
-       
-   
- { dia: 5, horaInicio: "10:00", horaFin: "10:55", nombre: "NACIDO PARA SERVIR", dj: "ALEIZER PEREIRA", img: "img/programas/nacidoparaservir.png", youtube: "https://www.youtube.com/@PastorAleixerPereira", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20NACIDO%20PARA%20SERVIR" },
+     // ==========================================
+  // DÍA 0 (Domingo)
+  // ==========================================
+  { dia: 0, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
 
- // ==========================================
-    // ESTRUCTURAS DIVINAS (Miercoles y Viernes)
-    // JOHANA CAMACHO DE GUIZA
-    // ==========================================
-   
-    { dia: 3, horaInicio: "08:00", horaFin: "08:55", nombre: "ESTRUCTURAS DIVINAS", dj: "Johana Camacho de Guiza", img: "img/programas/johanacamacho.jpg", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ESTRUCTURAS%20DIVINAS" },
-   
-    { dia: 5, horaInicio: "08:00", horaFin: "08:55", nombre: "ESTRUCTURAS DIVINAS", dj: "Johana Camacho de Guiza", img: "img/programas/johanacamacho.jpg", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ESTRUCTURAS%20DIVINAS" },
-   
-
-   
-    // ==========================================
-    // TOP 5 MUSICAL (Lunes a Domingo)
-    // Fin de semana adaptado al mediodía familiar
-    // ==========================================
+  // ==========================================
+  // DÍA 1 (Lunes)
+  // ==========================================
+  { dia: 1, horaInicio: "09:00", horaFin: "09:55", nombre: "NACIDO PARA SERVIR", dj: "ALEIZER PEREIRA", img: "img/programas/nacidoparaservir.png", youtube: "https://www.youtube.com/@PastorAleixerPereira", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20NACIDO%20PARA%20SERVIR" },
+  { dia: 1, horaInicio: "10:00", horaFin: "11:55", nombre: "MUJERES CON PROPOSITO", dj: "MUJERES CON PROPOSITO", img: "img/programas/mujeresconproposito.png", youtube: "https://www.youtube.com/@Mujeresconproposito-pv", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20MUJERES%20CON%20PROPOSITO" },
+  { dia: 1, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
   { dia: 1, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
-    { dia: 2, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
-    { dia: 3, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
-    { dia: 4, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
-    { dia: 5, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
-    { dia: 6, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
-    { dia: 0, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
 
-    // ==========================================
-    // CONEXION 4:18 (Únicamente de Lunes a Viernes)
-    // ==========================================
-    { dia: 1, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
-    { dia: 2, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
-    { dia: 3, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
-    { dia: 4, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
-    { dia: 5, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
+  // ==========================================
+  // DÍA 2 (Martes)
+  // ==========================================
+  { dia: 2, horaInicio: "08:00", horaFin: "08:55", nombre: "LAZOS DE VIDA", dj: "ELIAQUIN & DAMIANA", img: "img/programas/lazosdevida.png", youtube: "https://youtube.com/playlist?list=PL8-D_cKVzYmKQtD4a05_xoAi1A5NtOa4O&si=NESRaFB_JlR6_fWJ", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20LAZOS%20DE%20VIDA" },
+  { dia: 2, horaInicio: "10:00", horaFin: "11:55", nombre: "ESCUELA DE ENSEÑANZA PALABRA DE VIDA", dj: "ELIO FRANCO", img: "img/programas/eliofranco.png", youtube: "https://www.youtube.com/@Ap%C3%B3stolElioFranco", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ESCUELA%20DE%20ENSEÑANZA%20PALABRA%20DE%20VIDA" },
+  { dia: 2, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
 
-    // ==========================================
-    // EN SINTONIA CON TU PROPOSITO (Únicamente de Lunes a Viernes)
-    // ==========================================
-    { dia: 1, horaInicio: "17:00", horaFin: "17:55", nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
-    { dia: 2, horaInicio: "17:00", horaFin: "17:55",  nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
-    { dia: 3, horaInicio: "17:00", horaFin: "17:55",  nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
-    { dia: 4, horaInicio: "17:00", horaFin: "17:55",  nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
-    { dia: 5, horaInicio: "17:00", horaFin: "17:55",  nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
+  // ==========================================
+  // DÍA 3 (Miércoles)
+  // ==========================================
+  { dia: 3, horaInicio: "08:00", horaFin: "08:55", nombre: "ESTRUCTURAS DIVINAS", dj: "Johana Camacho de Guiza", img: "img/programas/johanacamacho.jpg", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ESTRUCTURAS%20DIVINAS" },
+  { dia: 3, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
+  { dia: 3, horaInicio: "17:00", horaFin: "17:55", nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
 
-// ==========================================
-    // ENTREVISTAS 4:18 (Únicamente de Lunes a Viernes)
-    // ==========================================
-    { dia: 1, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" },
-    { dia: 2, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" },
-    { dia: 3, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" },
-    { dia: 4, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" },
-    { dia: 5, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" }
+  // ==========================================
+  // DÍA 4 (Jueves)
+  // ==========================================
+  { dia: 4, horaInicio: "10:00", horaFin: "11:55", nombre: "HOMBRES DE VALOR", dj: "HOMBRES DE VALOR", img: "img/programas/hombresdevalor.png", youtube: "https://www.youtube.com/@HombresDevalorpv", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20HOMBREAS%20DE%20VALOR" },
+  { dia: 4, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
+
+  // ==========================================
+  // DÍA 5 (Viernes)
+  // ==========================================
+  { dia: 5, horaInicio: "08:00", horaFin: "08:55", nombre: "ESTRUCTURAS DIVINAS", dj: "Johana Camacho de Guiza", img: "img/programas/johanacamacho.jpg", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ESTRUCTURAS%20DIVINAS" },
+  { dia: 5, horaInicio: "10:00", horaFin: "10:55", nombre: "NACIDO PARA SERVIR", dj: "ALEIZER PEREIRA", img: "img/programas/nacidoparaservir.png", youtube: "https://www.youtube.com/@PastorAleixerPereira", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20NACIDO%20PARA%20SERVIR" },
+  { dia: 5, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" },
+  { dia: 5, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" },
+
+  // ==========================================
+  // DÍA 6 (Sábado)
+  // ==========================================
+  { dia: 6, horaInicio: "14:00", horaFin: "14:55", nombre: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20TOP%205%20MUSICAL" }
 ];
 
 // --- VARIABLES GLOBALES Y CONFIGURACIÓN INICIAL ---
@@ -3203,9 +2821,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // ==========================================
   
     { dia: 1, horaInicio: "9:00", horaFin: "9:55", nombre: "NACIDO PARA SERVIR", dj: "ALEIZER PEREIRA", img: "img/programas/nacidoparaservir.png", youtube: "https://www.youtube.com/@PastorAleixerPereira", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20NACIDO%20PARA%20SERVIR" },
-      
-    
- { dia: 5, horaInicio: "10:00", horaFin: "10:55", nombre: "NACIDO PARA SERVIR", dj: "ALEIZER PEREIRA", img: "img/programas/nacidoparaservir.png", youtube: "https://www.youtube.com/@PastorAleixerPereira", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20NACIDO%20PARA%20SERVIR" },
+       { dia: 1, horaInicio: "10:00", horaFin: "11:55", nombre: "MUJERES CON PROPOSITO", dj: "MUJERES CON PROPOSITO", img: "img/programas/mujeresconproposito.png", youtube: "https://www.youtube.com/@Mujeresconproposito-pv", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20MUJERES%20CON%20PROPOSITO" },
+       { dia: 2, horaInicio: "10:00", horaFin: "11:55", nombre: "ESCUELA DE ENSEÑANZA PALABRA DE VIDA", dj: "ELIO FRANCO", img: "img/programas/eliofranco.png", youtube: "https://www.youtube.com/@Ap%C3%B3stolElioFranco", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ESCUELA%20DE%20ENSEÑANZA%20PALABRA%20DE%20VIDA" },
+  { dia: 2, horaInicio: "8:00", horaFin: "8:55", nombre: "LAZOS DE VIDA", dj: "ELIAQUIN & DAMIANA", img: "img/programas/lazosdevida.png", youtube: "https://youtube.com/playlist?list=PL8-D_cKVzYmKQtD4a05_xoAi1A5NtOa4O&si=NESRaFB_JlR6_fWJ", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20LAZOS%20DE%20VIDA" },
+       { dia: 4, horaInicio: "10:00", horaFin: "11:55", nombre: "HOMBRES DE VALOR", dj: "HOMBRES DE VALOR", img: "img/programas/hombresdevalor.png", youtube: "https://www.youtube.com/@HombresDevalorpv", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20HOMBREAS%20DE%20VALOR" },
+     { dia: 5, horaInicio: "10:00", horaFin: "10:55", nombre: "NACIDO PARA SERVIR", dj: "ALEIZER PEREIRA", img: "img/programas/nacidoparaservir.png", youtube: "https://www.youtube.com/@PastorAleixerPereira", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20NACIDO%20PARA%20SERVIR" },
 
  // ==========================================
     // ESTRUCTURAS DIVINAS (Miercoles y Viernes)
@@ -3235,28 +2855,19 @@ document.addEventListener('DOMContentLoaded', () => {
     // CONEXION 4:18 (Únicamente de Lunes a Viernes)
     // ==========================================
     { dia: 1, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
-    { dia: 2, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
-    { dia: 3, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
-    { dia: 4, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
-    { dia: 5, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/COEXION418.png", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20CONEXION%204:18" },
+
 
     // ==========================================
     // EN SINTONIA CON TU PROPOSITO (Únicamente de Lunes a Viernes)
     // ==========================================
-    { dia: 1, horaInicio: "17:00", horaFin: "17:55", nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
-    { dia: 2, horaInicio: "17:00", horaFin: "17:55",  nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
+   
     { dia: 3, horaInicio: "17:00", horaFin: "17:55",  nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
-    { dia: 4, horaInicio: "17:00", horaFin: "17:55",  nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
-    { dia: 5, horaInicio: "17:00", horaFin: "17:55",  nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA", img: "img/programas/ENSINTONIA.JPG", youtube: "https://www.youtube.com/@EliaquinMarin", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20EN%20SINTONIA%20CON%20TU%20PROPOSITO" },
+
 
 // ==========================================
     // ENTREVISTAS 4:18 (Únicamente de Lunes a Viernes)
     // ==========================================
-    { dia: 1, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" },
-    { dia: 2, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" },
-    { dia: 3, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" },
-    { dia: 4, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" },
-    { dia: 5, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" }
+       { dia: 5, horaInicio: "20:00", horaFin: "20:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN", img: "img/programas/ENTREVISTAS418.png", youtube: "https://youtube.com/playlist?list=PLIjqDRnaTRqM&si=wGD5GWgJqvX-tDBm", whatsapp: "https://wa.me/584225183677?text=Hola!%20Estoy%20en%20sinton%C3%ADa%20del%20programa:%20ENTREVISTAS%204:18" }
 ];
 
         // Función auxiliar para convertir "17:00" a un formato legible "05:00 PM"
@@ -4571,8 +4182,8 @@ document.addEventListener("DOMContentLoaded", () => {
             .map(item => item.trim())
             .filter(item => item.length > 2);
 
-        // Forzar estrictamente las primeras 5 canciones obtenidas del desglose
-        let ultimasCuatro = canciones.slice(0, 5);
+        // Forzar estrictamente las primeras 6 canciones obtenidas del desglose
+        let ultimasCuatro = canciones.slice(0, 6);
 
         if (ultimasCuatro.length === 0) {
             displayContainer.innerHTML = `
@@ -4802,8 +4413,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
 
     { dia: 1, horaInicio: "9:00", horaFin: "9:55", nombre: "NACIDO PARA SERVIR", dj: "ALEIXER PEREIRA" },
-
-
+    { dia: 1, horaInicio: "10:00", horaFin: "11:55", nombre: "MUJERES CON PROPOSITO", dj: "MUJERES CON PROPOSITO" },
+    { dia: 2, horaInicio: "10:00", horaFin: "11:55", nombre: "ESCUELA DE ENSEÑANZA PALABRA DE VIDA", dj: "ELIO FRANCO" },
+    { dia: 2, horaInicio: "8:00", horaFin: "8:55", nombre: "LAZOS DE VIDA", dj: "ELIAQUIN & DAMIANA" },
+    { dia: 4, horaInicio: "10:00", horaFin: "11:55", nombre: "HOMBRES DE VALOR", dj: "HOMBRES DE VALOR" },
     { dia: 5, horaInicio: "10:00", horaFin: "10:55", nombre: "NACIDO PARA SERVIR", dj: "ALEIXER PEREIRA" },
 
 
@@ -4825,19 +4438,12 @@ document.addEventListener("DOMContentLoaded", () => {
     // CONEXION 4:18 (Únicamente Lunes a Viernes)
     // ==========================================
  { dia: 1, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN" },
- { dia: 2, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN" },
- { dia: 3, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN" },
- { dia: 4, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN" },
- { dia: 5, horaInicio: "12:00", horaFin: "12:55", nombre: "CONEXION 4:18", dj: "ELIAQUIN MARIN" },
+
 
  // ==========================================
     // EN SINTONIA CON TU PROPOSITO (Únicamente Lunes a Viernes)
-    // ==========================================
- { dia: 1, horaInicio: "17:00", horaFin: "17:55", nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA" },
- { dia: 2, horaInicio: "17:00", horaFin: "17:55", nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA" },
+ 
  { dia: 3, horaInicio: "17:00", horaFin: "17:55", nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA" },
- { dia: 4, horaInicio: "17:00", horaFin: "17:55", nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA" },
- { dia: 5, horaInicio: "17:00", horaFin: "17:55", nombre: "EN SINTONIA CON TU PROPOSITO", dj: "DAMIANA MEZA" },
 
 
     // ==========================================
@@ -4849,10 +4455,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // ==========================================
     // ENTREVISTAS 4:18 (Únicamente Lunes a Viernes)
     // ==========================================
- { dia: 1, horaInicio: "20:00", horaFin: "2O:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN" },
- { dia: 2, horaInicio: "20:00", horaFin: "2O:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN" },
- { dia: 3, horaInicio: "20:00", horaFin: "2O:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN" },
- { dia: 4, horaInicio: "20:00", horaFin: "2O:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN" },
+ 
  { dia: 5, horaInicio: "20:00", horaFin: "2O:55", nombre: "ENTREVISTAS 4:18", dj: "ELIAQUIN MARIN" }
 ];
 
