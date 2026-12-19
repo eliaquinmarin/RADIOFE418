@@ -4080,7 +4080,7 @@ document.addEventListener("DOMContentLoaded", () => {
             const data = await response.json();
             
             // Extraer la cantidad de oyentes del JSON que retorna SonicPanel
-            const oyentes = parseInt(data.listeners || data.unique_listeners || 0, 10);
+            const oyentes = parseInt(data.listeners || data.unique_listeners || 0, 3);
             
             actualizarUI(oyentes);
         } catch (error) {
