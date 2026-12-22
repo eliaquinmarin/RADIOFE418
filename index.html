@@ -1604,5 +1604,254 @@ attemptAutoplay();
   });
 })();
 </script>
+
+<script id="radiofe418-cover-guard">
+(() => {
+  if (window.__RADIOFE418_COVER_GUARD__) return;
+  window.__RADIOFE418_COVER_GUARD__ = true;
+
+  const STREAM_INFO_URL = "https://guri.tepuyserver.net/cp/get_info.php?p=8032";
+  const LASTFM_KEY = "b25b959554ed76058ac220b7b2e0a026";
+  const LOGO = "img/logo.png";
+  const FALLBACK = "img/caratula.png";
+  const MIN_SCORE = 0.74;
+
+  // Catálogo manual de prioridad máxima (evita fallos de API en temas locales/cristianos)
+  const CARATULAS_FIJAS = {
+    // "artista - cancion": "https://..." o "img/..."
+  };
+
+  // Mapeo de cuñas / patrocinios
+  const MAPA_AUDIOS = {
+    "CONTEXTO MEDIA GROUP": "img/contexto.jpg",
+    "DIRECTORIO UNISALUD": "img/unisalud.jpg",
+    "MICRO": "img/diaadia.jpg",
+    "SERVIAUTOS RORAIMA": "img/roraima.jpg",
+    "6AM": "img/oracion.jpg",
+    "3PM": "img/oracion.jpg",
+    "9PM": "img/oracion.jpg",
+    "CONCIENCIA": "img/CONCIENCIA.jpg"
+  };
+
+  const INSTITUCIONALES = [
+    "24 HORAS AL AIRE", "BUENA VIBRA", "CONECTANDO CON TU RITMO",
+    "IDE-SUAVE", "IDE SUAVE", "SOMOS FE 418", "SOMOS FE 4:18",
+    "IDENTIFICACION", "TU ESTACION DIGITAL", "SWEEPERS", "SWEEPER",
+    "REPORTA SINTONIA", "SITIO WEB", "LA SENAL QUE NO SE DETIENE",
+    "LA SEÑAL QUE NO SE DETIENE", "AL RITMO DE TU JORNADA"
+  ];
+
+  // Horarios de programas (en hora local del navegador)
+  const PROGRAMAS = [
+    { dia: 0, inicio: "14:00", fin: "14:55", titulo: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png" },
+    { dia: 1, inicio: "09:00", fin: "09:55", titulo: "NACIDO PARA SERVIR", dj: "Aleixer Pereira", img: "img/programas/nacidoparaservir.png" },
+    { dia: 1, inicio: "10:00", fin: "11:55", titulo: "MUJERES CON PROPOSITO", dj: "Mujeres con Propósito", img: "img/programas/mujeresconproposito.png" },
+    { dia: 1, inicio: "12:00", fin: "12:55", titulo: "CONEXION 4:18", dj: "Eliaquin Marín", img: "img/programas/COEXION418.png" },
+    { dia: 1, inicio: "14:00", fin: "14:55", titulo: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png" },
+    { dia: 2, inicio: "08:00", fin: "08:55", titulo: "LAZOS DE VIDA", dj: "Eliaquin & Damiana", img: "img/programas/lazosdevida.png" },
+    { dia: 2, inicio: "10:00", fin: "11:55", titulo: "ESCUELA DE ENSEÑANZA PALABRA DE VIDA", dj: "Elio Franco", img: "img/programas/eliofranco.png" },
+    { dia: 2, inicio: "14:00", fin: "14:55", titulo: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png" },
+    { dia: 3, inicio: "08:00", fin: "08:55", titulo: "ESTRUCTURAS DIVINAS", dj: "Johana Camacho de Guiza", img: "img/programas/johanacamacho.jpg" },
+    { dia: 3, inicio: "14:00", fin: "14:55", titulo: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png" },
+    { dia: 3, inicio: "17:00", fin: "17:55", titulo: "EN SINTONIA CON TU PROPOSITO", dj: "Damiana Meza", img: "img/programas/ENSINTONIA.jpg" },
+    { dia: 4, inicio: "10:00", fin: "11:55", titulo: "HOMBRES DE VALOR", dj: "Hombres de Valor", img: "img/programas/hombresdevalor.png" },
+    { dia: 4, inicio: "14:00", fin: "14:55", titulo: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png" },
+    { dia: 5, inicio: "08:00", fin: "08:55", titulo: "ESTRUCTURAS DIVINAS", dj: "Johana Camacho de Guiza", img: "img/programas/johanacamacho.jpg" },
+    { dia: 5, inicio: "10:00", fin: "10:55", titulo: "NACIDO PARA SERVIR", dj: "Aleixer Pereira", img: "img/programas/nacidoparaservir.png" },
+    { dia: 5, inicio: "14:00", fin: "14:55", titulo: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png" },
+    { dia: 5, inicio: "20:00", fin: "20:55", titulo: "ENTREVISTAS 4:18", dj: "Eliaquin Marín", img: "img/programas/ENTREVISTAS418.png" },
+    { dia: 6, inicio: "14:00", fin: "14:55", titulo: "TOP 5 MUSICAL", dj: "Andrea Moreno", img: "img/programas/andreatop.png" }
+  ];
+
+  const cache = new Map();
+  let lastRaw = "";
+  let token = 0;
+  let lockedSrc = "";
+
+  const toMin = (hhmm) => {
+    const [h, m] = hhmm.split(":").map(Number);
+    return h * 60 + m;
+  };
+
+  const limpiar = (s = "") => s
+    .replace(/\.(mp3|wav|aac|ogg|m4a|flac)$/gi, "")
+    .replace(/\[[^\]]*\]|\([^)]*\)/g, " ")
+    .replace(/\b(official|video|audio|lyric|lyrics|en vivo|live|hd|hq|remaster(ed)?|feat\.?|ft\.?)\b/gi, " ")
+    .replace(/[_-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const norm = (s = "") => limpiar(s)
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toUpperCase().replace(/[^A-Z0-9\s]/g, " ")
+    .replace(/\s+/g, " ").trim();
+
+  const esInstitucional = (raw = "") => {
+    const n = norm(raw);
+    return !!n && INSTITUCIONALES.some(k => n.includes(norm(k)));
+  };
+
+  const sim = (a, b) => {
+    const A = new Set(norm(a).split(" ").filter(Boolean));
+    const B = new Set(norm(b).split(" ").filter(Boolean));
+    if (!A.size || !B.size) return 0;
+    let inter = 0;
+    for (const x of A) if (B.has(x)) inter++;
+    return (2 * inter) / (A.size + B.size);
+  };
+
+  const scoreMatch = (artQ, titQ, artC, titC) => {
+    const aQ = norm(artQ), aC = norm(artC), tQ = norm(titQ), tC = norm(titC);
+    if (!aQ || !aC || !tQ || !tC) return 0;
+    const sA = (aQ === aC || aC.includes(aQ) || aQ.includes(aC)) ? 1 : sim(aQ, aC);
+    const sT = (tQ === tC || tC.includes(tQ) || tQ.includes(tC)) ? 1 : sim(tQ, tC);
+    if (sA < 0.55) return 0;
+    return sA * 0.55 + sT * 0.45;
+  };
+
+  const setCover = (src) => {
+    const img = document.getElementById("track-cover");
+    const bg = document.getElementById("ambient-background");
+    if (!img) return;
+    const probe = new Image();
+    probe.onload = () => {
+      lockedSrc = src;
+      if (img.getAttribute("src") !== src) img.src = src;
+      if (bg) bg.style.backgroundImage = `url('${src}')`;
+    };
+    probe.onerror = () => {
+      if (src !== FALLBACK) setCover(FALLBACK);
+    };
+    probe.src = src;
+  };
+
+  const programaActual = () => {
+    const now = new Date();
+    const min = now.getHours() * 60 + now.getMinutes();
+    return PROGRAMAS.find(p => p.dia === now.getDay() && min >= toMin(p.inicio) && min < toMin(p.fin)) || null;
+  };
+
+  async function buscarVerificada(artista, titulo) {
+    const key = `${norm(artista)}|${norm(titulo)}`;
+    if (cache.has(key)) return cache.get(key);
+
+    for (const [k, url] of Object.entries(CARATULAS_FIJAS)) {
+      const [ka, kt] = k.split(" - ");
+      if (scoreMatch(artista, titulo, ka, kt) >= 0.85) {
+        cache.set(key, url);
+        return url;
+      }
+    }
+
+    let best = null;
+    try {
+      const q = encodeURIComponent(`${limpiar(artista)} ${limpiar(titulo)}`);
+      const r = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&entity=song&limit=6`);
+      if (r.ok) {
+        const j = await r.json();
+        for (const it of j.results || []) {
+          const sc = scoreMatch(artista, titulo, it.artistName, it.trackName);
+          if (sc >= MIN_SCORE && (!best || sc > best.sc)) {
+            best = { sc, url: (it.artworkUrl100 || "").replace("100x100bb", "600x600bb") };
+          }
+        }
+      }
+    } catch (_) {}
+
+    if (!best?.url) {
+      try {
+        const r = await fetch(
+          `https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=${LASTFM_KEY}&artist=${encodeURIComponent(limpiar(artista))}&track=${encodeURIComponent(limpiar(titulo))}&autocorrect=0&format=json`
+        );
+        if (r.ok) {
+          const j = await r.json();
+          const tr = j.track;
+          const img = tr?.album?.image?.at(-1)?.["#text"];
+          if (tr && img && !/2a96cbd8b46e442fc41c2b86b821562f/i.test(img)) {
+            const sc = scoreMatch(artista, titulo, tr.artist?.name, tr.name);
+            if (sc >= MIN_SCORE) best = { sc, url: img };
+          }
+        }
+      } catch (_) {}
+    }
+
+    const res = best?.url || "";
+    cache.set(key, res);
+    return res;
+  }
+
+  async function sync() {
+    const prog = programaActual();
+    const titleEl = document.getElementById("sonic_title");
+    const artistEl = document.getElementById("sonic_artist");
+
+    if (prog) {
+      if (titleEl && titleEl.textContent.trim() !== prog.titulo) titleEl.textContent = prog.titulo;
+      if (artistEl && artistEl.textContent.trim() !== `Con ${prog.dj}`) artistEl.textContent = `Con ${prog.dj}`;
+      setCover(prog.img || FALLBACK);
+      return;
+    }
+
+    let raw = "";
+    try {
+      const r = await fetch(STREAM_INFO_URL, { cache: "no-store" });
+      if (r.ok) raw = ((await r.json()).title || "").trim();
+    } catch (_) {}
+
+    if (!raw) return;
+    if (esInstitucional(raw)) {
+      lastRaw = raw;
+      if (titleEl) titleEl.textContent = "Radio FE 4:18";
+      if (artistEl) artistEl.textContent = "Sonando por todo lo alto";
+      setCover(LOGO);
+      return;
+    }
+
+    const upper = norm(raw);
+    for (const [k, url] of Object.entries(MAPA_AUDIOS)) {
+      if (upper.includes(norm(k))) {
+        lastRaw = raw;
+        setCover(url);
+        return;
+      }
+    }
+
+    let artista = "Radio FE 4:18", titulo = raw;
+    if (raw.includes(" - ")) {
+      const parts = raw.split(" - ");
+      artista = parts[0].trim();
+      titulo = parts.slice(1).join(" - ").trim();
+    }
+
+    if (titleEl) titleEl.textContent = titulo;
+    if (artistEl) artistEl.textContent = artista;
+
+    if (raw === lastRaw && lockedSrc) return;
+    lastRaw = raw;
+
+    const myToken = ++token;
+    const verified = await buscarVerificada(artista, titulo);
+    if (myToken !== token) return;
+    setCover(verified || FALLBACK);
+  }
+
+  // Impide que otros scripts dejen una carátula distinta mientras está fijada
+  const armObserver = () => {
+    const img = document.getElementById("track-cover");
+    if (!img) return;
+    new MutationObserver(() => {
+      if (lockedSrc && img.getAttribute("src") !== lockedSrc) {
+        img.src = lockedSrc;
+      }
+    }).observe(img, { attributes: true, attributeFilter: ["src"] });
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    armObserver();
+    sync();
+    setInterval(sync, 5000);
+  });
+})();
+</script>
 </body>
 </html>
