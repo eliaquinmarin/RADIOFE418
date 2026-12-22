@@ -584,11 +584,11 @@
                 <div id="success-message" class="hidden mt-3 p-2.5 rounded-xl bg-green-500/20 text-green-500 text-center font-bold text-xs uppercase">¡Abriendo WhatsApp!</div>
             </section>
 
-            <!-- NOTAS & ENTÉRATE -->
+            <!-- NOTAS & Lanzamientos -->
             <section id="notas" class="w-full bg-brand-lightCard/70 dark:bg-brand-card/60 backdrop-blur-md border border-zinc-200 dark:border-zinc-800/80 rounded-3xl p-5 neon-glow">
                 <div class="flex items-center justify-between mb-4">
                     <h4 class="font-bold tracking-wide uppercase text-sm text-zinc-700 dark:text-zinc-300 flex items-center">
-                        <i class="fa-solid fa-newspaper mr-2 text-brand-neonPink"></i> Notas &amp; Entérate
+                        <i class="fa-solid fa-newspaper mr-2 text-brand-neonPink"></i> Notas &amp; Lanzamientos
                     </h4>
                 </div>
                 <div class="flex flex-col gap-4" id="contenedor-noticia">
@@ -1077,54 +1077,82 @@ const state = {
       async function loadNotas() {
     const box = $("contenedor-noticia");
     const ticker = $("rss-ticker");
-    try {
-        const res = await fetch(`${WP_API}/posts?per_page=12&_embed=1`);
-        const posts = await res.json();
+    const LANZAMIENTOS_URL = "https://www.contextomediagroup.com/lanzamientos/";
 
-        const esEnterate = (post) => {
-            const titulo = (post.title?.rendered || "").toLowerCase();
-            const link = (post.link || "").toLowerCase();
-            const terms = (post._embedded?.["wp:term"] || []).flat();
-            const matchTerm = terms.some(t =>
-                /enterate|entérate/i.test(t.name || "") || /enterate|entérate/i.test(t.slug || "")
-            );
-            return matchTerm || /enterate|entérate/.test(titulo) || /enterate|entérate/.test(link);
-        };
+    const extraerItemsDesdeHtml = (htmlText) => {
+        const doc = new DOMParser().parseFromString(htmlText, "text/html");
+        const cards = [...doc.querySelectorAll("article, .post, .elementor-post, .jet-listing-grid__item")];
+        const items = [];
 
-        const esLanzamiento = (post) => {
-            const titulo = (post.title?.rendered || "").toLowerCase();
-            const link = (post.link || "").toLowerCase();
-            const terms = (post._embedded?.["wp:term"] || []).flat();
-            const matchTerm = terms.some(t =>
-                /lanzamiento|lanzamientos|estreno|estrenos/i.test(t.name || "") ||
-                /lanzamiento|lanzamientos|estreno|estrenos/i.test(t.slug || "")
-            );
-            return matchTerm || /lanzamiento|estreno/.test(titulo) || /lanzamiento|estreno/.test(link);
-        };
+        for (const el of cards) {
+            const linkEl = el.querySelector("h1 a, h2 a, h3 a, h4 a, a[href]");
+            const href = linkEl?.getAttribute("href") || "";
+            const title = (linkEl?.textContent || el.querySelector("h1, h2, h3, h4")?.textContent || "").trim();
+            if (!title || !href || href.includes("/enterate")) continue;
 
-        const sinEnterate = posts.filter(p => !esEnterate(p));
-        const lanzamientos = sinEnterate.filter(esLanzamiento);
-        const items = (lanzamientos.length ? lanzamientos : sinEnterate).slice(0, 6);
-
-        if (box && items.length) {
-            box.innerHTML = items.slice(0, 2).map(p => {
-                const media = p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
-                const img = media ? `https://wsrv.nl/?url=${encodeURIComponent(media)}` : "";
-                return `
-                    <article class="p-3.5 rounded-2xl bg-zinc-100/70 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800">
-                        ${img ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-xl mb-2.5 aspect-video"><img src="${img}" alt="" class="w-full h-full object-cover" loading="lazy"></a>` : ""}
-                        <h3 class="font-bold text-sm leading-snug hover:text-brand-neonPink"><a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.title?.rendered || "Sin título"}</a></h3>
-                    </article>`;
-            }).join("");
+            const imgEl = el.querySelector("img");
+            const img = imgEl?.getAttribute("data-src") || imgEl?.getAttribute("src") || "";
+            items.push({ title, link: href, img });
         }
 
-        if (ticker && items.length) {
-            const html = items.map(p =>
-                `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold hover:text-brand-neon whitespace-nowrap">${p.title?.rendered || ""} <span class="mx-3 text-zinc-400">✦</span></a>`
-            ).join("");
-            ticker.innerHTML = html + html;
-        } else if (ticker) {
-            ticker.innerHTML = `<div class="text-[11px] font-bold uppercase text-zinc-400 px-4">Sin lanzamientos disponibles por ahora.</div>`;
+        // Deduplicar por enlace
+        return items.filter((item, idx, arr) => arr.findIndex(x => x.link === item.link) === idx);
+    };
+
+    try {
+        let items = [];
+
+        // 1. Intentar por categoría "lanzamientos" en WordPress REST API
+        const catRes = await fetch(`${WP_API}/categories?slug=lanzamientos`);
+        if (catRes.ok) {
+            const cats = await catRes.json();
+            const catId = cats?.[0]?.id;
+            if (catId) {
+                const postsRes = await fetch(`${WP_API}/posts?categories=${catId}&per_page=8&_embed=1`);
+                if (postsRes.ok) {
+                    const posts = await postsRes.json();
+                    items = posts.map(p => ({
+                        title: p.title?.rendered || "Sin título",
+                        link: p.link,
+                        img: p._embedded?.["wp:featuredmedia"]?.[0]?.source_url || ""
+                    }));
+                }
+            }
+        }
+
+        // 2. Respaldo: leer /lanzamientos/ vía proxy si la categoría no existe o viene vacía
+        if (!items.length) {
+            const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(LANZAMIENTOS_URL)}`;
+            const htmlRes = await fetch(proxyUrl);
+            if (htmlRes.ok) {
+                items = extraerItemsDesdeHtml(await htmlRes.text());
+            }
+        }
+
+        if (box) {
+            if (items.length) {
+                box.innerHTML = items.slice(0, 2).map(p => {
+                    const img = p.img ? `https://wsrv.nl/?url=${encodeURIComponent(p.img)}` : "";
+                    return `
+                        <article class="p-3.5 rounded-2xl bg-zinc-100/70 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800">
+                            ${img ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-xl mb-2.5 aspect-video"><img src="${img}" alt="" class="w-full h-full object-cover" loading="lazy"></a>` : ""}
+                            <h3 class="font-bold text-sm leading-snug hover:text-brand-neonPink"><a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.title}</a></h3>
+                        </article>`;
+                }).join("");
+            } else {
+                box.innerHTML = `<div class="text-xs text-zinc-500 text-center py-4">No hay lanzamientos disponibles en este momento.</div>`;
+            }
+        }
+
+        if (ticker) {
+            if (items.length) {
+                const html = items.map(p =>
+                    `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold hover:text-brand-neon whitespace-nowrap">${p.title} <span class="mx-3 text-zinc-400">✦</span></a>`
+                ).join("");
+                ticker.innerHTML = html + html;
+            } else {
+                ticker.innerHTML = `<div class="text-[11px] font-bold uppercase text-zinc-400 px-4">Sin lanzamientos disponibles</div>`;
+            }
         }
     } catch (_) {
         if (box) box.innerHTML = `<div class="text-xs text-zinc-500 text-center py-4">Lanzamientos no disponibles en este momento.</div>`;
