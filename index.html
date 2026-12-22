@@ -654,7 +654,7 @@
     </div>
 
 <!-- AUDIO -->
-<audio id="audio-player" src="https://guri.tepuyserver.net/8032/64kbps.acc" preload="none" crossorigin="anonymous"></audio>
+<audio id="audio-player" src="https://guri.tepuyserver.net/8032/64kbps.acc" preload="auto" crossorigin="anonymous"></audio>
 
     <!-- ÚNICO MODAL PWA -->
     <div id="install-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
@@ -809,7 +809,67 @@ const state = {
                 setPlayIcon(false);
             }
         }
+function syncPlayState() {
+            const isPlaying = Boolean(audio && !audio.paused);
+            setPlayIcon(isPlaying);
+        }
 
+        async function startStream(forceReload = false) {
+            if (!audio) return false;
+            initVisualizer();
+            if (state.audioCtx?.state === "suspended") {
+                await state.audioCtx.resume().catch(() => {});
+            }
+            if (forceReload || !audio.currentSrc) {
+                audio.src = `${state.currentStreamUrl}?t=${Date.now()}`;
+            }
+            try {
+                await audio.play();
+                setPlayIcon(true);
+                return true;
+            } catch (_) {
+                setPlayIcon(false);
+                return false;
+            }
+        }
+
+        async function togglePlayback() {
+            if (!audio) return;
+            if (audio.paused) {
+                await startStream(true);
+            } else {
+                audio.pause();
+                setPlayIcon(false);
+            }
+        }
+
+        function bindUnlockOnFirstInteraction() {
+            const unlock = async () => {
+                if (!audio || !audio.paused) return;
+                const ok = await startStream(true);
+                if (ok) {
+                    window.removeEventListener("pointerdown", unlock);
+                    window.removeEventListener("keydown", unlock);
+                    window.removeEventListener("touchstart", unlock);
+                }
+            };
+            window.addEventListener("pointerdown", unlock, { passive: true });
+            window.addEventListener("keydown", unlock, { passive: true });
+            window.addEventListener("touchstart", unlock, { passive: true });
+        }
+
+        function attemptAutoplay() {
+            if (!audio) return;
+            audio.addEventListener("play", () => setPlayIcon(true));
+            audio.addEventListener("pause", () => setPlayIcon(false));
+            audio.addEventListener("ended", () => setPlayIcon(false));
+            audio.addEventListener("error", () => setPlayIcon(false));
+
+            // Intento inmediato y reintento breve tras cargar widgets/red
+            startStream(true).then((ok) => {
+                if (!ok) bindUnlockOnFirstInteraction();
+            });
+        }
         function setQuality(url, activeBtn, inactiveBtn) {
             if (!audio || state.currentStreamUrl === url) return;
             const wasPlaying = !audio.paused;
@@ -1287,6 +1347,7 @@ const state = {
             initPWA();
             loadNotas();
             drawVisualizer();
+attemptAutoplay();
         });
     })();
     </script>
