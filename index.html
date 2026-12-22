@@ -740,6 +740,41 @@
             "CONCIENCIA": "img/CONCIENCIA.jpg"
         };
 
+const LOGO_RADIO = "img/logo.png";
+
+const AUDIOS_INSTITUCIONALES = [
+    "24 HORAS AL AIRE",
+    "BUENA VIBRA",
+    "CONECTANDO CON TU RITMO",
+    "IDE-SUAVE",
+    "IDE SUAVE",
+    "SOMOS FE 418",
+    "SOMOS FE 4:18",
+    "TU ESTACION DIGITAL",
+    "SWEEPERS",
+    "SWEEPER",
+    "REPORTA SINTONIA",
+    "SITIO WEB",
+    "LA SENAL QUE NO SE DETIENE",
+    "LA SEÑAL QUE NO SE DETIENE",
+    "AL RITMO DE TU JORNADA"
+];
+
+const normalizarAudio = (txt = "") =>
+    txt
+        .replace(/\.(mp3|wav|aac|ogg|m4a)$/gi, "")
+        .replace(/[_-]+/g, " ")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase()
+        .replace(/\s+/g, " ")
+        .trim();
+
+const esAudioInstitucional = (rawTitle = "") => {
+    const limpio = normalizarAudio(rawTitle);
+    if (!limpio) return false;
+    return AUDIOS_INSTITUCIONALES.some(clave => limpio.includes(normalizarAudio(clave)));
+};
         const ALIADOS = [
             { nombre: "CONTEXTO MEDIA GROUP", imagen: "img/partners/contexto.png", enlace: "https://www.contextomediagroup.com/" },
             { nombre: "SERVI AUTOS RORAIMA", imagen: "img/partners/roraima.png", enlace: "https://www.instagram.com/serviautosroraima/" },
@@ -963,7 +998,55 @@ function syncPlayState() {
             aplicarCaratula(CARATULA_DEFAULT);
         }
 
-       async function pollSonicPanel() {
+function aplicarLogoRadio(subtitulo = "Identificación Institucional") {
+    if ($("sonic_title")) $("sonic_title").textContent = "Radio FE 4:18";
+    if ($("sonic_artist")) $("sonic_artist").textContent = subtitulo;
+    aplicarCaratula(LOGO_RADIO);
+}
+
+async function resolverCaratula(titulo, artista) {
+    if (state.programaEnVivo) {
+        return aplicarCaratula(state.programaEnVivo.img || CARATULA_DEFAULT);
+    }
+    if (esAudioInstitucional(titulo) || esAudioInstitucional(artista)) {
+        return aplicarCaratula(LOGO_RADIO);
+    }
+
+    const upper = (titulo || "").toUpperCase();
+    for (const key in MAPA_AUDIOS) {
+        if (upper.includes(key)) return aplicarCaratula(MAPA_AUDIOS[key]);
+    }
+    if (!titulo || /RADIO FE|IDENTIFICACI|PUBLICIDAD|SONANDO/i.test(titulo)) {
+        return aplicarCaratula(LOGO_RADIO);
+    }
+
+    const cacheKey = `${artista}|${titulo}`.toLowerCase();
+    if (state.cacheCaratulas[cacheKey]) return aplicarCaratula(state.cacheCaratulas[cacheKey]);
+
+    try {
+        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(`${artista} ${titulo}`.trim())}&media=music&limit=1`);
+        const data = await res.json();
+        const art = data.results?.[0]?.artworkUrl100?.replace("100x100bb", "600x600bb");
+        if (art) {
+            state.cacheCaratulas[cacheKey] = art;
+            return aplicarCaratula(art);
+        }
+    } catch (_) {}
+
+    try {
+        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=${LASTFM_API_KEY}&artist=${encodeURIComponent(artista)}&track=${encodeURIComponent(titulo)}&format=json`);
+        const data = await res.json();
+        const img = data.track?.album?.image?.at(-1)?.["#text"];
+        if (img) {
+            state.cacheCaratulas[cacheKey] = img;
+            return aplicarCaratula(img);
+        }
+    } catch (_) {}
+
+    aplicarCaratula(CARATULA_DEFAULT);
+}
+
+async function pollSonicPanel() {
     try {
         const res = await fetch(SONIC_INFO_URL, { cache: "no-store" });
         if (!res.ok) return;
@@ -981,14 +1064,17 @@ function syncPlayState() {
         const rawTitle = (data.title || "").trim();
         if (!rawTitle) return;
 
-        // Guardamos siempre el último título real que viene del servidor
         const cambioCancion = rawTitle !== state.ultimaCancion;
         state.ultimaCancion = rawTitle;
 
-        // Si HAY programa al aire, NO actualizamos título ni artista ni carátula musical
         if (state.programaEnVivo) return;
 
-        // Si NO hay programa al aire, actualizamos (también sirve justo al terminar el programa)
+        // Si es un audio de emisora/sweeper/identificación: sin metadatos + logo de la radio
+        if (esAudioInstitucional(rawTitle)) {
+            aplicarLogoRadio("Sonando por todo lo alto");
+            return;
+        }
+
         if (!cambioCancion && $("sonic_title")?.textContent !== "Radio FE 4:18") {
             return;
         }
