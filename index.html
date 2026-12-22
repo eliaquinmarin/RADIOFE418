@@ -757,9 +757,20 @@ const AUDIOS_INSTITUCIONALES = [
     "SITIO WEB",
     "LA SENAL QUE NO SE DETIENE",
     "LA SEÑAL QUE NO SE DETIENE",
-    "AL RITMO DE TU JORNADA"
+    "AL RITMO DE TU JORNADA",
+    "IDENTIFICACION",
+    "IDENTIFICACIONES",
+    "JINGLE",
+    "CUNA",
+    "CUÑA"
 ];
 
+const esAudioInstitucional = (rawTitle = "") => {
+    const limpio = normalizarAudio(rawTitle);
+    if (!limpio) return false;
+    if (/^IDE\d*\b/i.test(limpio)) return true; // ej: ide6, ide1, ide-suave
+    return AUDIOS_INSTITUCIONALES.some(clave => limpio.includes(normalizarAudio(clave)));
+};
 const normalizarAudio = (txt = "") =>
     txt
         .replace(/\.(mp3|wav|aac|ogg|m4a)$/gi, "")
@@ -1002,48 +1013,6 @@ function aplicarLogoRadio(subtitulo = "Identificación Institucional") {
     if ($("sonic_title")) $("sonic_title").textContent = "Radio FE 4:18";
     if ($("sonic_artist")) $("sonic_artist").textContent = subtitulo;
     aplicarCaratula(LOGO_RADIO);
-}
-
-async function resolverCaratula(titulo, artista) {
-    if (state.programaEnVivo) {
-        return aplicarCaratula(state.programaEnVivo.img || CARATULA_DEFAULT);
-    }
-    if (esAudioInstitucional(titulo) || esAudioInstitucional(artista)) {
-        return aplicarCaratula(LOGO_RADIO);
-    }
-
-    const upper = (titulo || "").toUpperCase();
-    for (const key in MAPA_AUDIOS) {
-        if (upper.includes(key)) return aplicarCaratula(MAPA_AUDIOS[key]);
-    }
-    if (!titulo || /RADIO FE|IDENTIFICACI|PUBLICIDAD|SONANDO/i.test(titulo)) {
-        return aplicarCaratula(LOGO_RADIO);
-    }
-
-    const cacheKey = `${artista}|${titulo}`.toLowerCase();
-    if (state.cacheCaratulas[cacheKey]) return aplicarCaratula(state.cacheCaratulas[cacheKey]);
-
-    try {
-        const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(`${artista} ${titulo}`.trim())}&media=music&limit=1`);
-        const data = await res.json();
-        const art = data.results?.[0]?.artworkUrl100?.replace("100x100bb", "600x600bb");
-        if (art) {
-            state.cacheCaratulas[cacheKey] = art;
-            return aplicarCaratula(art);
-        }
-    } catch (_) {}
-
-    try {
-        const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=${LASTFM_API_KEY}&artist=${encodeURIComponent(artista)}&track=${encodeURIComponent(titulo)}&format=json`);
-        const data = await res.json();
-        const img = data.track?.album?.image?.at(-1)?.["#text"];
-        if (img) {
-            state.cacheCaratulas[cacheKey] = img;
-            return aplicarCaratula(img);
-        }
-    } catch (_) {}
-
-    aplicarCaratula(CARATULA_DEFAULT);
 }
 
 async function pollSonicPanel() {
