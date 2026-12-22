@@ -750,6 +750,7 @@ const AUDIOS_INSTITUCIONALES = [
     "IDE SUAVE",
     "SOMOS FE 418",
     "SOMOS FE 4:18",
+    "IDENTIFICACION",
     "TU ESTACION DIGITAL",
     "SWEEPERS",
     "SWEEPER",
@@ -757,20 +758,9 @@ const AUDIOS_INSTITUCIONALES = [
     "SITIO WEB",
     "LA SENAL QUE NO SE DETIENE",
     "LA SEÑAL QUE NO SE DETIENE",
-    "AL RITMO DE TU JORNADA",
-    "IDENTIFICACION",
-    "IDENTIFICACIONES",
-    "JINGLE",
-    "CUNA",
-    "CUÑA"
+    "AL RITMO DE TU JORNADA"
 ];
 
-const esAudioInstitucional = (rawTitle = "") => {
-    const limpio = normalizarAudio(rawTitle);
-    if (!limpio) return false;
-    if (/^IDE\d*\b/i.test(limpio)) return true; // ej: ide6, ide1, ide-suave
-    return AUDIOS_INSTITUCIONALES.some(clave => limpio.includes(normalizarAudio(clave)));
-};
 const normalizarAudio = (txt = "") =>
     txt
         .replace(/\.(mp3|wav|aac|ogg|m4a)$/gi, "")
