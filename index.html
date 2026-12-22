@@ -1242,6 +1242,38 @@ function syncLiveAndCountdown() {
     }
 }
 
+async function loadMusica2026Ticker() {
+    const ticker = $("ticker-content");
+    if (!ticker) return;
+
+    const fallback = [
+        { source: "Altar7", title: "Novedades 2026", link: "https://altar7.com/" },
+        { source: "ZonaVertical", title: "Lanzamientos 2026", link: "https://zonavertical.com/" },
+        { source: "Reactivoz", title: "Estrenos 2026", link: "https://reactivoz.com/" },
+        { source: "HeavenTurn", title: "Música 2026", link: "https://heaventurn.com/" }
+    ];
+
+    const paint = (items) => {
+        const list = items?.length ? items : fallback;
+        const chunk = list.map(it => {
+            const label = `<span class="text-brand-neonPink font-extrabold">${it.source}:</span> <span>${it.title}</span>`;
+            return it.link
+                ? `<a href="${it.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 whitespace-nowrap hover:text-brand-neon transition-colors"><i class="fa-solid fa-music text-[11px] text-brand-neonPink"></i>${label}</a>`
+                : `<span class="inline-flex items-center gap-2 whitespace-nowrap"><i class="fa-solid fa-music text-[11px] text-brand-neonPink"></i>${label}</span>`;
+        }).join("");
+        ticker.innerHTML = chunk + chunk;
+    };
+
+    try {
+        const res = await fetch("/api/musica2026", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP");
+        const data = await res.json();
+        paint(data.items);
+    } catch (_) {
+        paint(fallback);
+    }
+}
+
         // --- SUPABASE + FORMULARIO WHATSAPP ---
         function initContactForm() {
             const form = $("whatsapp-contact-form");
@@ -1357,7 +1389,8 @@ function syncLiveAndCountdown() {
                     tabs.appendChild(btn);
                 });
             }
-
+loadMusica2026Ticker();
+setInterval(loadMusica2026Ticker, 30 * 60 * 1000);
             renderSchedule(today);
             renderAliados();
             syncLiveAndCountdown();
