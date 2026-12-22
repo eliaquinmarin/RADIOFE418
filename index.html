@@ -309,15 +309,14 @@
                 </div>
 
                 <!-- Controles + Calidad 64k / 128k -->
-<!-- Controles -->
-<div class="w-full max-w-md grid grid-cols-12 gap-3 bg-zinc-100/50 dark:bg-black/20 p-2 border border-zinc-200/60 dark:border-zinc-800/50 rounded-2xl backdrop-blur-sm">
-    <button id="play-btn" type="button" aria-label="Reproducir o pausar" class="col-span-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl flex items-center justify-center text-brand-neon hover:text-white dark:hover:text-black hover:bg-gradient-to-tr hover:from-brand-neon hover:to-cyan-400 h-14 shadow-sm">
-        <i id="play-icon" class="fa-solid fa-play text-lg ml-0.5"></i>
-    </button>
-    <div class="col-span-8 bg-white/50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800/60 rounded-xl flex items-center px-4 py-2 shadow-inner">
-        <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen" class="w-full h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-brand-neon">
-    </div>
-</div>
+                <div class="w-full max-w-md grid grid-cols-12 gap-3 bg-zinc-100/50 dark:bg-black/20 p-2 border border-zinc-200/60 dark:border-zinc-800/50 rounded-2xl backdrop-blur-sm">
+                    <button id="play-btn" type="button" aria-label="Reproducir o pausar" class="col-span-4 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl flex items-center justify-center text-brand-neon hover:text-white dark:hover:text-black hover:bg-gradient-to-tr hover:from-brand-neon hover:to-cyan-400 h-14 shadow-sm">
+                        <i id="play-icon" class="fa-solid fa-play text-lg ml-0.5"></i>
+                    </button>
+                    <div class="col-span-8 bg-white/50 dark:bg-zinc-900/40 border border-zinc-200 dark:border-zinc-800/60 rounded-xl flex flex-col justify-center gap-1.5 px-4 py-2 shadow-inner">
+                        <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen" class="w-full h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-brand-neon">
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Contenedor oculto para SonicPanel widgets.js -->
@@ -703,6 +702,7 @@
         const RADIO_URL = "https://radiofe418.vercel.app/";
         const WA_CABINA = "584225183677";
         const SONIC_INFO_URL = "https://guri.tepuyserver.net/cp/get_info.php?p=8032";
+        const STREAM_128 = "https://guri.tepuyserver.net:8032/stream";
         const STREAM_64 = "https://guri.tepuyserver.net/8032/64kbps.acc";
         const CARATULA_DEFAULT = "img/caratula.png";
         const LASTFM_API_KEY = "b25b959554ed76058ac220b7b2e0a026";
@@ -1198,7 +1198,7 @@ const state = {
             if (audio && $("volume-slider")) audio.volume = Number($("volume-slider").value);
             $("play-btn")?.addEventListener("click", togglePlayback);
             $("volume-slider")?.addEventListener("input", (e) => { if (audio) audio.volume = Number(e.target.value); });
-           
+
 
             const tabs = $("tabs-container"), dias = ["DO", "LU", "MA", "MI", "JU", "VI", "SA"], today = new Date().getDay();
             if (tabs) {
