@@ -963,39 +963,48 @@ function syncPlayState() {
             aplicarCaratula(CARATULA_DEFAULT);
         }
 
-        async function pollSonicPanel() {
-            try {
-                const res = await fetch(SONIC_INFO_URL, { cache: "no-store" });
-                if (!res.ok) return;
-                const data = await res.json();
+       async function pollSonicPanel() {
+    try {
+        const res = await fetch(SONIC_INFO_URL, { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
 
-                const listeners = parseInt(data.listeners ?? data.unique_listeners ?? 0, 10);
-                const badge = $("live-listeners-icon"), span = $("sonic_listeners");
-                if (badge && span) {
-                    const show = Number.isFinite(listeners) && listeners >= 5;
-                    badge.classList.toggle("hidden", !show);
-                    badge.classList.toggle("inline-flex", show);
-                    span.textContent = show ? String(listeners) : "";
-                }
-
-                const rawTitle = (data.title || "").trim();
-                if (!rawTitle || rawTitle === state.ultimaCancion) return;
-                state.ultimaCancion = rawTitle;
-
-                let artista = "Radio FE 4:18", titulo = rawTitle;
-                if (rawTitle.includes(" - ")) {
-                    const parts = rawTitle.split(" - ");
-                    artista = parts[0].trim();
-                    titulo = parts.slice(1).join(" - ").trim();
-                }
-
-                if (!state.programaEnVivo) {
-                    if ($("sonic_title")) $("sonic_title").textContent = titulo;
-                    if ($("sonic_artist")) $("sonic_artist").textContent = artista;
-                }
-                resolverCaratula(titulo, artista);
-            } catch (_) {}
+        const listeners = parseInt(data.listeners ?? data.unique_listeners ?? 0, 10);
+        const badge = $("live-listeners-icon"), span = $("sonic_listeners");
+        if (badge && span) {
+            const show = Number.isFinite(listeners) && listeners >= 5;
+            badge.classList.toggle("hidden", !show);
+            badge.classList.toggle("inline-flex", show);
+            span.textContent = show ? String(listeners) : "";
         }
+
+        const rawTitle = (data.title || "").trim();
+        if (!rawTitle) return;
+
+        // Guardamos siempre el último título real que viene del servidor
+        const cambioCancion = rawTitle !== state.ultimaCancion;
+        state.ultimaCancion = rawTitle;
+
+        // Si HAY programa al aire, NO actualizamos título ni artista ni carátula musical
+        if (state.programaEnVivo) return;
+
+        // Si NO hay programa al aire, actualizamos (también sirve justo al terminar el programa)
+        if (!cambioCancion && $("sonic_title")?.textContent !== "Radio FE 4:18") {
+            return;
+        }
+
+        let artista = "Radio FE 4:18", titulo = rawTitle;
+        if (rawTitle.includes(" - ")) {
+            const parts = rawTitle.split(" - ");
+            artista = parts[0].trim();
+            titulo = parts.slice(1).join(" - ").trim();
+        }
+
+        if ($("sonic_title")) $("sonic_title").textContent = titulo;
+        if ($("sonic_artist")) $("sonic_artist").textContent = artista;
+        resolverCaratula(titulo, artista);
+    } catch (_) {}
+}
 
         // --- HISTORIAL ---
         function initHistoryObserver() {
@@ -1059,36 +1068,50 @@ function syncPlayState() {
             }).join("");
         }
 
-        function syncLiveAndCountdown() {
-            const now = new Date(), day = now.getDay(), nowMin = now.getHours() * 60 + now.getMinutes();
-            state.programaEnVivo = PARRILLA_RADIOFE418.find(p => p.dia === day && nowMin >= toMin(p.horaInicio) && nowMin < toMin(p.horaFin)) || null;
-            if (state.programaEnVivo) {
-                if ($("sonic_title")) $("sonic_title").textContent = state.programaEnVivo.nombre;
-                if ($("sonic_artist")) $("sonic_artist").textContent = `Con ${state.programaEnVivo.dj}`;
-                aplicarCaratula(state.programaEnVivo.img || CARATULA_DEFAULT);
-            }
-            let nextProg = null, minDiff = Infinity;
-            for (const p of PARRILLA_RADIOFE418) {
-                const [h, m] = p.horaInicio.split(":").map(Number);
-                const t = new Date(now);
-                let diffDays = p.dia - day;
-                t.setHours(h, m, 0, 0);
-                if (diffDays < 0 || (diffDays === 0 && t <= now)) diffDays += 7;
-                t.setDate(t.getDate() + diffDays);
-                const diff = t - now;
-                if (diff < minDiff) { minDiff = diff; nextProg = p; }
-            }
-            if (nextProg) {
-                const sec = Math.max(0, Math.floor(minDiff / 1000));
-                const hh = String(Math.floor(sec / 3600)).padStart(2, "0");
-                const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-                const ss = String(sec % 60).padStart(2, "0");
-                if ($("cintillo-program-title")) $("cintillo-program-title").textContent = `${nextProg.nombre} — CON ${nextProg.dj.toUpperCase()}`;
-                if ($("cintillo-program-time")) $("cintillo-program-time").textContent = `${hh}:${mm}:${ss}`;
-                if ($("cintillo-whatsapp-link")) $("cintillo-whatsapp-link").href = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`Hola! Esperando el programa ${nextProg.nombre} con ${nextProg.dj} en ${RADIO_URL}`)}`;
-            }
-        }
+function syncLiveAndCountdown() {
+    const now = new Date(), day = now.getDay(), nowMin = now.getHours() * 60 + now.getMinutes();
+    const programaAnterior = state.programaEnVivo;
+    state.programaEnVivo = PARRILLA_RADIOFE418.find(p => p.dia === day && nowMin >= toMin(p.horaInicio) && nowMin < toMin(p.horaFin)) || null;
 
+    if (state.programaEnVivo) {
+        // Forzar solo nombre del programa y locutor
+        if ($("sonic_title") && $("sonic_title").textContent !== state.programaEnVivo.nombre) {
+            $("sonic_title").textContent = state.programaEnVivo.nombre;
+        }
+        if ($("sonic_artist") && $("sonic_artist").textContent !== `Con ${state.programaEnVivo.dj}`) {
+            $("sonic_artist").textContent = `Con ${state.programaEnVivo.dj}`;
+        }
+        if (!programaAnterior || programaAnterior.nombre !== state.programaEnVivo.nombre) {
+            aplicarCaratula(state.programaEnVivo.img || CARATULA_DEFAULT);
+        }
+    } else if (programaAnterior && !state.programaEnVivo) {
+        // JUSTO AL FINALIZAR EL PROGRAMA: forzamos la actualización de títulos musicales
+        state.ultimaCancion = "";
+        pollSonicPanel();
+    }
+
+    // Contador del próximo programa (sin cambios)
+    let nextProg = null, minDiff = Infinity;
+    for (const p of PARRILLA_RADIOFE418) {
+        const [h, m] = p.horaInicio.split(":").map(Number);
+        const t = new Date(now);
+        let diffDays = p.dia - day;
+        t.setHours(h, m, 0, 0);
+        if (diffDays < 0 || (diffDays === 0 && t <= now)) diffDays += 7;
+        t.setDate(t.getDate() + diffDays);
+        const diff = t - now;
+        if (diff < minDiff) { minDiff = diff; nextProg = p; }
+    }
+    if (nextProg) {
+        const sec = Math.max(0, Math.floor(minDiff / 1000));
+        const hh = String(Math.floor(sec / 3600)).padStart(2, "0");
+        const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+        const ss = String(sec % 60).padStart(2, "0");
+        if ($("cintillo-program-title")) $("cintillo-program-title").textContent = `${nextProg.nombre} — CON ${nextProg.dj.toUpperCase()}`;
+        if ($("cintillo-program-time")) $("cintillo-program-time").textContent = `${hh}:${mm}:${ss}`;
+        if ($("cintillo-whatsapp-link")) $("cintillo-whatsapp-link").href = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`Hola! Esperando el programa ${nextProg.nombre} con ${nextProg.dj} en ${RADIO_URL}`)}`;
+    }
+}
         // --- ALIADOS ---
         function renderAliados() {
             const grid = $("aliados-grid");
@@ -1342,6 +1365,23 @@ function syncPlayState() {
             pollSonicPanel();
             setInterval(pollSonicPanel, 15000);
             initHistoryObserver();
+// Evita que SonicPanel widgets.js pise el nombre del programa mientras está al aire
+const protegerTituloPrograma = () => {
+    const titleEl = $("sonic_title");
+    const artistEl = $("sonic_artist");
+    if (!titleEl || !artistEl) return;
+
+    const obs = new MutationObserver(() => {
+        if (!state.programaEnVivo) return;
+        const nombre = state.programaEnVivo.nombre;
+        const dj = `Con ${state.programaEnVivo.dj}`;
+        if (titleEl.textContent.trim() !== nombre) titleEl.textContent = nombre;
+        if (artistEl.textContent.trim() !== dj) artistEl.textContent = dj;
+    });
+    obs.observe(titleEl, { childList: true, characterData: true, subtree: true });
+    obs.observe(artistEl, { childList: true, characterData: true, subtree: true });
+};
+protegerTituloPrograma();
             initRotator();
             initContactForm();
             initPWA();
