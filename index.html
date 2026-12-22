@@ -317,7 +317,25 @@
                         <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen" class="w-full h-1.5 bg-zinc-200 dark:bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-brand-neon">
                         </div>
                     </div>
+<!-- ESTADO DE SEÑAL + SLEEP TIMER -->
+<div class="w-full max-w-md mt-3 px-3 py-2.5 rounded-2xl bg-zinc-100/60 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-800/70 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+    <div class="flex items-center gap-2">
+        <span id="signal-dot" class="h-2 w-2 rounded-full bg-zinc-400"></span>
+        <span id="signal-status" class="font-black uppercase tracking-wider text-zinc-700 dark:text-zinc-200">Listo</span>
+        <span id="signal-bitrate" class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300">64K AAC</span>
+        <button id="reconnect-btn" type="button" class="hidden px-2 py-0.5 rounded-lg text-[10px] font-black uppercase bg-brand-neon/15 text-brand-neon hover:bg-brand-neon hover:text-black">
+            Reconectar
+        </button>
+    </div>
 
+    <div class="flex items-center gap-1" role="group" aria-label="Sleep timer">
+        <button type="button" data-sleep="15" class="sleep-btn px-2 py-1 rounded-lg font-mono text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink hover:text-white">15m</button>
+        <button type="button" data-sleep="30" class="sleep-btn px-2 py-1 rounded-lg font-mono text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink hover:text-white">30m</button>
+        <button type="button" data-sleep="60" class="sleep-btn px-2 py-1 rounded-lg font-mono text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink hover:text-white">60m</button>
+        <button id="sleep-cancel" type="button" class="hidden px-2 py-1 rounded-lg font-mono text-[10px] font-bold bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white">✕</button>
+        <span id="sleep-countdown" class="font-mono text-[10px] font-black text-brand-neonPink ml-1"></span>
+    </div>
+</div>
 
                 <!-- Contenedor oculto para SonicPanel widgets.js -->
                 <div id="sonic_history" style="display: none !important;"></div>
@@ -446,8 +464,32 @@
                 </div>
                 <div id="aliados-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 min-h-[60px]"></div>
             </section>
-        </div>
 
+<!-- ENVÍO DE DEMOS / MÚSICA -->
+<section class="w-full bg-brand-lightCard/80 dark:bg-zinc-950/80 backdrop-blur-2xl border border-zinc-200/80 dark:border-zinc-800/90 rounded-3xl p-5 sm:p-7 shadow-2xl">
+    <div class="flex items-center justify-between gap-3 mb-4 pb-3 border-b border-zinc-200/60 dark:border-zinc-800/80">
+        <div>
+            <h4 class="font-black tracking-wider uppercase text-sm sm:text-base text-zinc-900 dark:text-zinc-100">Envía tu Demo o Canción</h4>
+            <p class="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">Canal directo para artistas y bandas (separado de saludos y oración)</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-xl text-[10px] font-mono font-black uppercase bg-brand-neonPink/10 text-brand-neonPink border border-brand-neonPink/30">
+            Programación
+        </span>
+    </div>
+
+    <form id="demo-submit-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <input id="demo-artist" type="text" required placeholder="Artista, banda o ministerio..."
+               class="p-3 text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl outline-none focus:border-brand-neon">
+        <input id="demo-track" type="text" required placeholder="Título del tema / género..."
+               class="p-3 text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl outline-none focus:border-brand-neon">
+        <input id="demo-link" type="url" required placeholder="Enlace (YouTube, Drive, SoundCloud, Spotify)..."
+               class="sm:col-span-2 p-3 text-xs bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-xl outline-none focus:border-brand-neon">
+        <button type="submit" class="sm:col-span-2 py-3 bg-[#25D366] hover:bg-[#128C7E] text-white font-black uppercase text-xs rounded-xl flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp text-base"></i> Enviar Propuesta a Dirección Musical
+        </button>
+    </form>
+</section>
+    </div>
         <!-- COLUMNA DERECHA -->
         <div class="lg:col-span-5 space-y-6 w-full">
 
@@ -1850,6 +1892,110 @@ attemptAutoplay();
     armObserver();
     sync();
     setInterval(sync, 5000);
+  });
+})();
+</script>
+<script>
+(() => {
+  const WA = "584225183677";
+  const audio = document.getElementById("audio-player");
+  const dot = document.getElementById("signal-dot");
+  const statusEl = document.getElementById("signal-status");
+  const bitrateEl = document.getElementById("signal-bitrate");
+  const reconBtn = document.getElementById("reconnect-btn");
+  const countdownEl = document.getElementById("sleep-countdown");
+  const cancelBtn = document.getElementById("sleep-cancel");
+
+  let retryTimer = null;
+  let retries = 0;
+  let sleepInterval = null;
+  let sleepEndAt = 0;
+
+  const setSignal = (label, colorClass, showRetry = false) => {
+    if (statusEl) statusEl.textContent = label;
+    if (dot) dot.className = `h-2 w-2 rounded-full ${colorClass}`;
+    if (reconBtn) reconBtn.classList.toggle("hidden", !showRetry);
+    if (bitrateEl && audio?.currentSrc) {
+      bitrateEl.textContent = audio.currentSrc.includes("128") ? "128K MP3" : "64K AAC";
+    }
+  };
+
+  const reconnectStream = () => {
+    if (!audio) return;
+    clearTimeout(retryTimer);
+    const baseSrc = (audio.currentSrc || audio.getAttribute("src") || "").split("?")[0];
+    if (!baseSrc) return;
+    setSignal("Reconectando", "bg-amber-400 animate-pulse", false);
+    audio.src = `${baseSrc}?r=${Date.now()}`;
+    audio.play().catch(() => scheduleRetry());
+  };
+
+  const scheduleRetry = () => {
+    if (!navigator.onLine) {
+      setSignal("Sin red", "bg-red-500", true);
+      return;
+    }
+    retries = Math.min(retries + 1, 5);
+    setSignal("Reconectando", "bg-amber-400 animate-pulse", true);
+    clearTimeout(retryTimer);
+    retryTimer = setTimeout(reconnectStream, retries * 2500);
+  };
+
+  if (audio) {
+    audio.addEventListener("waiting", () => setSignal("Conectando", "bg-amber-400 animate-pulse", false));
+    audio.addEventListener("playing", () => { retries = 0; setSignal("En vivo", "bg-emerald-500 animate-ping", false); });
+    audio.addEventListener("pause", () => setSignal("Pausado", "bg-zinc-400", false));
+    audio.addEventListener("error", scheduleRetry);
+    audio.addEventListener("stalled", scheduleRetry);
+  }
+  window.addEventListener("online", reconnectStream);
+  window.addEventListener("offline", () => setSignal("Sin red", "bg-red-500", true));
+  reconBtn?.addEventListener("click", () => { retries = 0; reconnectStream(); });
+
+  const stopSleep = () => {
+    clearInterval(sleepInterval);
+    sleepInterval = null;
+    sleepEndAt = 0;
+    if (countdownEl) countdownEl.textContent = "";
+    cancelBtn?.classList.add("hidden");
+    document.querySelectorAll(".sleep-btn").forEach(b => b.classList.remove("ring-2", "ring-brand-neonPink"));
+  };
+
+  document.querySelectorAll(".sleep-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const mins = Number(btn.dataset.sleep || 0);
+      if (!mins) return;
+      stopSleep();
+      btn.classList.add("ring-2", "ring-brand-neonPink");
+      cancelBtn?.classList.remove("hidden");
+      sleepEndAt = Date.now() + mins * 60 * 1000;
+
+      const tick = () => {
+        const left = Math.max(0, Math.floor((sleepEndAt - Date.now()) / 1000));
+        if (left <= 0) {
+          audio?.pause();
+          stopSleep();
+          return;
+        }
+        const m = String(Math.floor(left / 60)).padStart(2, "0");
+        const s = String(left % 60).padStart(2, "0");
+        if (countdownEl) countdownEl.textContent = `${m}:${s}`;
+      };
+      tick();
+      sleepInterval = setInterval(tick, 1000);
+    });
+  });
+  cancelBtn?.addEventListener("click", stopSleep);
+
+  const demoForm = document.getElementById("demo-submit-form");
+  demoForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const artist = document.getElementById("demo-artist")?.value.trim() || "";
+    const track = document.getElementById("demo-track")?.value.trim() || "";
+    const link = document.getElementById("demo-link")?.value.trim() || "";
+    const text = `🎵 *DEMO / PROPUESTA MUSICAL - RADIO FE 4:18*\n🎤 *Artista/Banda:* ${artist}\n💿 *Tema/Género:* ${track}\n🔗 *Enlace:* ${link}`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    demoForm.reset();
   });
 })();
 </script>
