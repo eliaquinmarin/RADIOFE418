@@ -1074,31 +1074,62 @@ const state = {
         }
 
         // --- NOTICIAS Y TICKER CONTEXTO MEDIA GROUP ---
-        async function loadNotas() {
-            const box = $("contenedor-noticia");
-            const ticker = $("rss-ticker");
-            try {
-                const res = await fetch(`${WP_API}/posts?per_page=4&_embed=1`);
-                const posts = await res.json();
-                if (box && posts.length) {
-                    box.innerHTML = posts.slice(0, 2).map(p => {
-                        const media = p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
-                        const img = media ? `https://wsrv.nl/?url=${encodeURIComponent(media)}` : "";
-                        return `
-                            <article class="p-3.5 rounded-2xl bg-zinc-100/70 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800">
-                                ${img ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-xl mb-2.5 aspect-video"><img src="${img}" alt="" class="w-full h-full object-cover" loading="lazy"></a>` : ""}
-                                <h3 class="font-bold text-sm leading-snug hover:text-brand-neonPink"><a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.title?.rendered || "Sin título"}</a></h3>
-                            </article>`;
-                    }).join("");
-                }
-                if (ticker && posts.length) {
-                    const html = posts.map(p => `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold hover:text-brand-neon whitespace-nowrap">${p.title?.rendered || ""} <span class="mx-3 text-zinc-400">✦</span></a>`).join("");
-                    ticker.innerHTML = html + html;
-                }
-            } catch (_) {
-                if (box) box.innerHTML = `<div class="text-xs text-zinc-500 text-center py-4">Noticias no disponibles en este momento.</div>`;
-            }
+      async function loadNotas() {
+    const box = $("contenedor-noticia");
+    const ticker = $("rss-ticker");
+    try {
+        const res = await fetch(`${WP_API}/posts?per_page=12&_embed=1`);
+        const posts = await res.json();
+
+        const esEnterate = (post) => {
+            const titulo = (post.title?.rendered || "").toLowerCase();
+            const link = (post.link || "").toLowerCase();
+            const terms = (post._embedded?.["wp:term"] || []).flat();
+            const matchTerm = terms.some(t =>
+                /enterate|entérate/i.test(t.name || "") || /enterate|entérate/i.test(t.slug || "")
+            );
+            return matchTerm || /enterate|entérate/.test(titulo) || /enterate|entérate/.test(link);
+        };
+
+        const esLanzamiento = (post) => {
+            const titulo = (post.title?.rendered || "").toLowerCase();
+            const link = (post.link || "").toLowerCase();
+            const terms = (post._embedded?.["wp:term"] || []).flat();
+            const matchTerm = terms.some(t =>
+                /lanzamiento|lanzamientos|estreno|estrenos/i.test(t.name || "") ||
+                /lanzamiento|lanzamientos|estreno|estrenos/i.test(t.slug || "")
+            );
+            return matchTerm || /lanzamiento|estreno/.test(titulo) || /lanzamiento|estreno/.test(link);
+        };
+
+        const sinEnterate = posts.filter(p => !esEnterate(p));
+        const lanzamientos = sinEnterate.filter(esLanzamiento);
+        const items = (lanzamientos.length ? lanzamientos : sinEnterate).slice(0, 6);
+
+        if (box && items.length) {
+            box.innerHTML = items.slice(0, 2).map(p => {
+                const media = p._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+                const img = media ? `https://wsrv.nl/?url=${encodeURIComponent(media)}` : "";
+                return `
+                    <article class="p-3.5 rounded-2xl bg-zinc-100/70 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800">
+                        ${img ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-xl mb-2.5 aspect-video"><img src="${img}" alt="" class="w-full h-full object-cover" loading="lazy"></a>` : ""}
+                        <h3 class="font-bold text-sm leading-snug hover:text-brand-neonPink"><a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.title?.rendered || "Sin título"}</a></h3>
+                    </article>`;
+            }).join("");
         }
+
+        if (ticker && items.length) {
+            const html = items.map(p =>
+                `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold hover:text-brand-neon whitespace-nowrap">${p.title?.rendered || ""} <span class="mx-3 text-zinc-400">✦</span></a>`
+            ).join("");
+            ticker.innerHTML = html + html;
+        } else if (ticker) {
+            ticker.innerHTML = `<div class="text-[11px] font-bold uppercase text-zinc-400 px-4">Sin lanzamientos disponibles por ahora.</div>`;
+        }
+    } catch (_) {
+        if (box) box.innerHTML = `<div class="text-xs text-zinc-500 text-center py-4">Lanzamientos no disponibles en este momento.</div>`;
+    }
+}
 
         // --- SUPABASE + FORMULARIO WHATSAPP ---
         function initContactForm() {
