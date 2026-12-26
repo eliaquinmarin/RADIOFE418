@@ -164,17 +164,11 @@
             return { categoria: "MUSICA", esInstitucional: false, cover: null };
         }
 
-        // 1. Identificaciones radiales (ide1..ide6 o IDENTIFICACIÓN / IDENTIFICACIÓN RADIAL)
         const tokens = entrada.split(/\s+/);
         if (tokens.some((t) => IDE_PATRON.test(t)) || entrada.includes("IDENTIFICACION")) {
-            return {
-                categoria: "ID_RADIAL",
-                esInstitucional: true,
-                cover: CARATULA_DEFAULT
-            };
+            return { categoria: "ID_RADIAL", esInstitucional: true, cover: CARATULA_DEFAULT };
         }
 
-        // 2. Plan Nacional de Oración (franjas y etiquetas exactas de RadioBOSS/RadioDJ)
         if (/\b6\s*AM\b/.test(entrada) || entrada.includes("PASTORES Y LIDERES")) {
             return { categoria: "ORACION", franja: "6AM", esInstitucional: false, cover: MAPA_AUDIOS["6AM"] };
         }
@@ -188,24 +182,20 @@
             return { categoria: "ORACION", franja: null, esInstitucional: false, cover: MAPA_AUDIOS["PLAN DE ORACION"] };
         }
 
-        // 3. Microprogramas
         if (entrada.includes("MICRO") || entrada.includes("SAMUEL BALAUSTRE")) {
             return { categoria: "MICRO", esInstitucional: false, cover: MAPA_AUDIOS["MICRO"] };
         }
 
-        // 4. Cápsulas CONCIENCIA
         if (entrada.includes("CONCIENCIA")) {
             return { categoria: "CONCIENCIA", esInstitucional: false, cover: MAPA_AUDIOS["CONCIENCIA"] };
         }
 
-        // 5. Coincidencia directa en MAPA_AUDIOS (pautas / patrocinios)
         for (const [clave, cover] of Object.entries(MAPA_AUDIOS)) {
             if (entrada.includes(normalizar(clave))) {
                 return { categoria: "PAUTA", esInstitucional: false, cover };
             }
         }
 
-        // 6. Otros institucionales
         if (esInstitucional(entrada)) {
             return { categoria: "INSTITUCIONAL", esInstitucional: true, cover: CARATULA_DEFAULT };
         }
@@ -612,7 +602,7 @@
         setTimeout(render, 1200);
     }
 
-    // PARRILLA Y CONTEO REGRESIVO (HORA VET)
+    // PARRILLA (HORA VET)
     function renderSchedule(dayIndex) {
         const box = $("schedule-container");
         if (!box) return;
@@ -640,8 +630,7 @@
         }).join("");
     }
 
-    function syncLiveAndCountdown() {
-        const { day, nowMin } = getVetNow();
+    function syncLiveProgram() {
         const anterior = state.programaEnVivo;
         state.programaEnVivo = getProgramaActivoVET();
 
@@ -653,28 +642,6 @@
         } else if (anterior && !state.programaEnVivo) {
             state.ultimaCancion = "";
             pollSonicPanel();
-        }
-
-        const now = new Date();
-        let nextProg = null, minDiff = Infinity;
-        for (const p of PARRILLA_RADIOFE418) {
-            const [h, m] = p.horaInicio.split(":").map(Number);
-            const t = new Date(now);
-            let diffDays = p.dia - day;
-            t.setHours(h, m, 0, 0);
-            if (diffDays < 0 || (diffDays === 0 && t <= now)) diffDays += 7;
-            t.setDate(t.getDate() + diffDays);
-            const diff = t - now;
-            if (diff < minDiff) { minDiff = diff; nextProg = p; }
-        }
-        if (nextProg) {
-            const sec = Math.max(0, Math.floor(minDiff / 1000));
-            const hh = String(Math.floor(sec / 3600)).padStart(2, "0");
-            const mm = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
-            const ss = String(sec % 60).padStart(2, "0");
-            if ($("cintillo-program-title")) $("cintillo-program-title").textContent = `${nextProg.nombre} — ${nextProg.dj}`;
-            if ($("cintillo-program-time")) $("cintillo-program-time").textContent = `${hh}:${mm}:${ss}`;
-            if ($("cintillo-whatsapp-link")) $("cintillo-whatsapp-link").href = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`Hola! Esperando el programa ${nextProg.nombre} con ${nextProg.dj} en ${RADIO_URL}`)}`;
         }
     }
 
@@ -980,20 +947,24 @@
 
         const tabs = $("tabs-container"), dias = ["DO", "LU", "MA", "MI", "JU", "VI", "SA"], today = getVetNow().day;
         if (tabs) {
+            tabs.className = "flex sm:grid sm:grid-cols-7 items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar px-1 py-1";
+            const applyTabClasses = (btn, active) => {
+                btn.setAttribute("aria-selected", String(active));
+                btn.className = `px-3.5 sm:px-2 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 sm:shrink sm:w-full text-center snap-start ${
+                    active
+                        ? "bg-brand-neon text-black shadow-sm"
+                        : "bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700"
+                }`;
+            };
+
             dias.forEach((lbl, idx) => {
                 const btn = document.createElement("button");
                 btn.type = "button";
                 btn.setAttribute("role", "tab");
-                btn.setAttribute("aria-selected", String(idx === today));
                 btn.textContent = lbl;
-                btn.className = `px-3.5 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 ${idx === today ? "bg-brand-neon text-black" : "bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700"}`;
+                applyTabClasses(btn, idx === today);
                 btn.onclick = () => {
-                    [...tabs.children].forEach(b => {
-                        b.setAttribute("aria-selected", "false");
-                        b.className = "px-3.5 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700";
-                    });
-                    btn.setAttribute("aria-selected", "true");
-                    btn.className = "px-3.5 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 bg-brand-neon text-black";
+                    [...tabs.children].forEach((b, i) => applyTabClasses(b, i === idx));
                     renderSchedule(idx);
                 };
                 tabs.appendChild(btn);
@@ -1004,8 +975,8 @@
         setInterval(loadMusica2026Ticker, 30 * 60 * 1000);
         renderSchedule(today);
         renderAliados();
-        syncLiveAndCountdown();
-        setInterval(syncLiveAndCountdown, 1000);
+        syncLiveProgram();
+        setInterval(syncLiveProgram, 15000);
         pollSonicPanel();
         setInterval(pollSonicPanel, 15000);
         document.addEventListener("visibilitychange", () => { if (!document.hidden) pollSonicPanel(); });

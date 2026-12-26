@@ -164,6 +164,19 @@
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
+        /* Pestañas de Parrilla: scroll suave en móvil, sin cortes y con fade lateral */
+        #tabs-container {
+            scroll-snap-type: x proximity;
+            -webkit-overflow-scrolling: touch;
+            mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
+            -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12px, #000 calc(100% - 24px), transparent 100%);
+        }
+        #tabs-container > * {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            scroll-snap-align: start;
+        }
+
         .glass-panel {
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
@@ -371,29 +384,6 @@
                 </div>
             </header>
 
-            <!-- BARRA PRÓXIMO PROGRAMA -->
-            <div class="w-full bg-brand-neon/5 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60 py-2 overflow-hidden relative">
-                <div class="flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
-                    <a id="cintillo-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
-                       class="flex items-center justify-between sm:justify-start gap-3 w-full text-xs min-w-0 group">
-                        <div class="flex items-center gap-2.5 min-w-0">
-                            <span class="bg-emerald-500 text-white text-[10px] font-black tracking-widest uppercase flex items-center gap-1.5 px-2.5 py-1 rounded-md shrink-0 shadow-sm">
-                                <span class="relative flex h-2 w-2">
-                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
-                                </span>
-                                Próximo Programa
-                            </span>
-                            <span id="cintillo-program-title" class="font-bold truncate text-zinc-800 dark:text-zinc-200 group-hover:text-brand-neon transition-colors">Sincronizando...</span>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0 sm:ml-auto">
-                            <span class="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-zinc-400">Inicia en:</span>
-                            <span id="cintillo-program-time" class="font-mono font-black text-brand-neon bg-zinc-200/60 dark:bg-zinc-800/80 px-2.5 py-0.5 rounded-md">00:00:00</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-
             <!-- CONTENIDO PRINCIPAL -->
             <main id="inicio" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
 
@@ -577,19 +567,19 @@
 
                 <!-- PARRILLA DE PROGRAMACIÓN + DIRECTIVA -->
                 <section id="parrilla" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div class="lg:col-span-8 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <h3 class="text-lg font-black tracking-tight">Parrilla de <span class="text-brand-neonPink">Programación</span></h3>
+                    <div class="lg:col-span-8 min-w-0 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <h3 class="text-lg font-black tracking-tight truncate">Parrilla de <span class="text-brand-neonPink">Programación</span></h3>
                                 <p class="text-xs text-zinc-500">Horarios de programas al aire (Hora Venezuela)</p>
                             </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800 text-[10px] font-mono font-bold text-brand-neonPink uppercase">VET</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800 text-[10px] font-mono font-bold text-brand-neonPink uppercase shrink-0">VET</span>
                         </div>
-                        <div id="tabs-container" role="tablist" aria-label="Días de programación" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                        <div id="tabs-container" role="tablist" aria-label="Días de programación" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-1 py-1"></div>
                         <div id="schedule-container" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
                     </div>
 
-                    <div class="lg:col-span-4 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+                    <div class="lg:col-span-4 min-w-0 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
                         <div>
                             <h3 class="text-lg font-black tracking-tight">Directiva</h3>
                             <p class="text-xs text-zinc-500">Bajo la dirección de Dios</p>
