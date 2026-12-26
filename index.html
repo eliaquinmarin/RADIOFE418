@@ -201,115 +201,80 @@
             transform: scale(1.25);
         }
 :root {
-    /* Se sobrescriben al instante con los colores reales de la carátula */
     --art-1: #06b6d4;
     --art-2: #ec4899;
     --art-3: #22d3ee;
-    --art-bg-dark: #071318;
-    --art-surface-dark: #0d222b;
-    --art-bg-light: #e6f6fa;
-    --art-surface-light: #f4fbfd;
-    --art-border: rgba(34, 211, 238, 0.35);
-    --art-glow: rgba(6, 182, 212, 0.32);
-    --art-ink-on-1: #041014;
-    --art-ink-on-2: #ffffff;
+    --art-bg: #e6f6fa;
+    --art-surface: #f4fbfd;
+    --art-border: rgba(6, 182, 212, 0.35);
+    --art-glow: rgba(6, 182, 212, 0.28);
+    --art-ink-1: #041014;
+    --art-ink-2: #ffffff;
+    --vol-pct: 80%;
+    --vol-empty: rgba(15, 23, 42, 0.14);
 }
 
-/* Fondo base y superficies sin grises neutros */
+html.dark {
+    --art-bg: #071318;
+    --art-surface: #0d222b;
+    --vol-empty: rgba(255, 255, 255, 0.16);
+}
+
 body {
-    background-color: var(--art-bg-light) !important;
-    transition: background-color 0.75s ease, color 0.5s ease;
-}
-html.dark body {
-    background-color: var(--art-bg-dark) !important;
+    background-color: var(--art-bg);
+    transition: background-color 0.6s ease, color 0.4s ease;
 }
 
+.glass-panel,
 aside,
 header.sticky,
-section,
-.glass-panel,
-.fixed.bottom-0,
-#install-modal > div,
-#donate-modal > div {
-    background-color: color-mix(in srgb, var(--art-surface-light) 84%, var(--art-1) 16%) !important;
-    border-color: var(--art-border) !important;
-    box-shadow: 0 18px 45px -18px var(--art-glow) !important;
-    transition: background-color 0.75s ease, border-color 0.75s ease, box-shadow 0.75s ease;
+.fixed.bottom-0 {
+    border-color: var(--art-border);
+    box-shadow: 0 16px 40px -20px var(--art-glow);
+    transition: border-color 0.6s ease, box-shadow 0.6s ease, background-color 0.6s ease;
 }
 
-html.dark aside,
-html.dark header.sticky,
-html.dark section,
-html.dark .glass-panel,
-html.dark .fixed.bottom-0,
-html.dark #install-modal > div,
-html.dark #donate-modal > div {
-    background-color: color-mix(in srgb, var(--art-surface-dark) 82%, var(--art-1) 18%) !important;
-}
-
-/* Capas de degradado sobre el fondo ambiental */
-.fixed.inset-0.z-0.bg-gradient-to-b {
-    background-image: linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--art-1) 22%, transparent),
-        color-mix(in srgb, var(--art-bg-light) 78%, var(--art-2) 22%),
-        var(--art-bg-light)
-    ) !important;
-}
-html.dark .fixed.inset-0.z-0.bg-gradient-to-b {
-    background-image: linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--art-1) 24%, transparent),
-        color-mix(in srgb, var(--art-bg-dark) 78%, var(--art-2) 22%),
-        var(--art-bg-dark)
-    ) !important;
-}
-
-/* Utilidades brand-* y acentos en todo el sitio */
-.text-brand-neon { color: var(--art-1) !important; }
-.text-brand-neonPink { color: var(--art-2) !important; }
-.bg-brand-neon { background-color: var(--art-1) !important; color: var(--art-ink-on-1) !important; }
-.bg-brand-neonPink { background-color: var(--art-2) !important; color: var(--art-ink-on-2) !important; }
-.border-brand-neon { border-color: var(--art-1) !important; }
-.border-brand-neonPink { border-color: var(--art-2) !important; }
-
-/* Botones principales, enlaces activos, inputs y sliders */
 #hero-play-btn {
-    background-image: linear-gradient(135deg, var(--art-1), var(--art-3)) !important;
-    color: var(--art-ink-on-1) !important;
+    background-image: linear-gradient(135deg, var(--art-1), var(--art-3));
+    color: var(--art-ink-1);
 }
 
-nav a.bg-zinc-200\/70,
-html.dark nav a.bg-zinc-800\/80 {
-    background-color: color-mix(in srgb, var(--art-1) 22%, var(--art-surface-light)) !important;
-    color: var(--art-1) !important;
-}
-html.dark nav a.bg-zinc-800\/80 {
-    background-color: color-mix(in srgb, var(--art-1) 24%, var(--art-surface-dark)) !important;
-}
-
-input,
-textarea,
-.sleep-btn {
-    background-color: color-mix(in srgb, var(--art-surface-light) 70%, var(--art-2) 30%) !important;
-    border-color: var(--art-border) !important;
-}
-html.dark input,
-html.dark textarea,
-html.dark .sleep-btn {
-    background-color: color-mix(in srgb, var(--art-surface-dark) 72%, var(--art-2) 28%) !important;
+input[type="range"]#volume-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
 }
 
 input[type="range"]#volume-slider::-webkit-slider-runnable-track {
-    background: color-mix(in srgb, var(--art-2) 35%, var(--art-1) 65%) !important;
-}
-input[type="range"]#volume-slider::-webkit-slider-thumb {
-    background: var(--art-3) !important;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        var(--art-1) 0%,
+        var(--art-3) var(--vol-pct),
+        var(--vol-empty) var(--vol-pct),
+        var(--vol-empty) 100%
+    );
 }
 
-/* Scrollbar adaptativo */
-::-webkit-scrollbar-thumb {
-    background: color-mix(in srgb, var(--art-1) 55%, var(--art-2) 45%) !important;
+input[type="range"]#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 14px;
+    width: 14px;
+    margin-top: -4px;
+    border-radius: 999px;
+    background: var(--art-2);
+    border: 2px solid var(--art-3);
+    box-shadow: 0 0 10px var(--art-glow);
+    transition: transform 0.15s ease;
+}
+
+input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
+    transform: scale(1.2);
 }
     </style>
 </head>
