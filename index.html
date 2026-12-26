@@ -1,2086 +1,898 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Iglesia Bautista FE 4:18 | Barinas</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- SEO & Metadatos -->
-    <meta name="description" content="Bienvenido a la Iglesia Bautista FE 4:18 en Barinas, Venezuela. Un lugar de fe, oración y comunidad. ¡Te invitamos a nuestras reuniones!">
-    <meta name="keywords" content="Iglesia Bautista, FE 4:18, Barinas, Iglesia Cristiana, oración, comunidad cristiana Venezuela">
-    <meta name="author" content="Iglesia Bautista FE 4:18">
-    <meta name="robots" content="index, follow">
-    <meta name="theme-color" id="metaThemeColor" content="#0f172a">
-    <meta name="geo.region" content="VE-E">
-    <meta name="geo.placename" content="Barinas">
-    <meta name="geo.position" content="8.6226;-70.2075">
-    <meta name="ICBM" content="8.6226, -70.2075">
+    <!-- Título Optimizado para SEO Local y Temático -->
+    <title>Radio FE 4:18 | Emisora Cristiana Online en Vivo desde Barinas, Venezuela</title>
 
-    <!-- Soporte PWA & iOS -->
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="img/logo.png">
-    <link rel="apple-touch-icon" href="img/logo.png">
+    <!-- Indexación para Buscadores -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+
+    <!-- Google Search Console Verification -->
+    <meta name="google-site-verification" content="x5ACL0utjQDJuLoCP4VaMhkzfghU-y4e-kOxq2KicDU">
+
+    <!-- Preconexiones para Optimizar Carga -->
+    <link rel="dns-prefetch" href="https://guri.tepuyserver.net">
+    <link rel="preconnect" href="https://guri.tepuyserver.net">
+    <link rel="canonical" href="https://radiofe418.vercel.app/">
+
+    <!-- Favicon e Identidad Visual -->
+    <link rel="icon" type="image/png" href="img/icon.png">
+    <link rel="author" href="humans.txt">
+    <meta name="theme-color" content="#071318" id="meta-theme-color">
+
+    <!-- Web App / PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="FE 4:18">
+    <meta name="apple-mobile-web-app-title" content="RADIO FE 4:18">
+    <link rel="apple-touch-icon" href="https://radiofe418.vercel.app/img/icon.png">
+    <link rel="manifest" href="manifest.json">
 
-    <!-- Open Graph / Redes Sociales -->
+    <!-- Meta Etiquetas SEO -->
+    <meta name="description" content="Escucha Radio FE 4:18 en vivo, emisora cristiana en Barinas, Venezuela. Transmisión 24/7 de música cristiana, alabanzas, reflexiones bíblicas y programación especial en alta fidelidad.">
+    <meta name="keywords" content="Radio FE 4:18, radio cristiana Barinas, radio en vivo Venezuela, musica cristiana online, alabanzas 24/7, emisora cristiana Barinas, escuchar radio cristiana en vivo">
+    <meta name="geo.region" content="VE-E">
+    <meta name="geo.placename" content="Barinas">
+
+    <!-- Open Graph (WhatsApp, Facebook, Telegram) -->
+    <meta property="og:locale" content="es_VE">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://ib-fe418.vercel.app/">
-    <meta property="og:title" content="Iglesia Bautista FE 4:18 - Barinas">
-    <meta property="og:description" content="No mirando las cosas que se ven, sino las que no se ven. Únete a nuestra congregación en Barinas.">
-    <meta property="og:image" content="https://i.ibb.co/8nC7T2CX/PORTADA-REDES.png">
+    <meta property="og:title" content="Radio FE 4:18 | Sonando por todo lo alto">
+    <meta property="og:description" content="Emisora cristiana transmitiendo en vivo las 24 horas desde Barinas, Venezuela. Alabanzas, reflexiones y mensajes de fe.">
+    <meta property="og:url" content="https://radiofe418.vercel.app/">
+    <meta property="og:site_name" content="Radio FE 4:18">
+    <meta property="og:image" content="https://i.ibb.co/zVTV9vRt/poratda-2027.jpg">
+    <meta property="og:image:secure_url" content="https://i.ibb.co/zVTV9vRt/poratda-2027.jpg">
+    <meta property="og:image:type" content="image/jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Logotipo Oficial de Radio FE 4:18">
+
+    <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Iglesia Bautista FE 4:18">
-    <meta name="twitter:description" content="Conoce nuestros horarios, ubicación y peticiones de oración en Barinas.">
-    <meta name="twitter:image" content="https://i.ibb.co/8nC7T2CX/PORTADA-REDES.png">
+    <meta name="twitter:title" content="Radio FE 4:18 | Emisora Cristiana Online">
+    <meta name="twitter:description" content="Transmitiendo mensajes de fe y música cristiana las 24 horas desde Barinas, Venezuela.">
+    <meta name="twitter:image" content="https://i.ibb.co/zVTV9vRt/poratda-2027.jpg">
 
-    <!-- Fuentes e Iconos -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <!-- Datos Estructurados Google -->
+    <!-- Datos Estructurados Schema.org (JSON-LD) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Church",
-      "name": "Iglesia Bautista FE 4:18",
-      "url": "https://ib-fe418.vercel.app/",
-      "logo": "https://i.ibb.co/8nC7T2CX/PORTADA-REDES.png",
-      "description": "Iglesia Bautista FE 4:18 en Barinas, Venezuela. Servicios los domingos de 09:00 a 12:00.",
+      "@type": "RadioStation",
+      "name": "Radio FE 4:18",
+      "url": "https://radiofe418.vercel.app/",
+      "logo": "https://radiofe418.vercel.app/img/logo.png",
+      "image": "https://i.ibb.co/zVTV9vRt/poratda-2027.jpg",
+      "description": "Estación de radio cristiana transmitiendo señal digital en vivo las 24 horas desde Barinas, Venezuela.",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Barrio Corocito Calle 17 entre Av 3 y 4. Casa #64-20",
         "addressLocality": "Barinas",
         "addressRegion": "Barinas",
-        "postalCode": "5201",
         "addressCountry": "VE"
       },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 8.6226,
-        "longitude": -70.2075
+      "broadcaster": {
+        "@type": "BroadcastService",
+        "name": "Radio FE 4:18 Live Stream",
+        "broadcastDisplayName": "Radio FE 4:18",
+        "broadcastTimezone": "America/Caracas"
       },
-      "openingHours": "Su 09:00-12:00",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "telephone": "+584225183677",
-        "contactType": "Peticiones de Oración"
-      }
+      "genre": ["Christian", "Gospel", "Religious Radio"],
+      "priceRange": "Free",
+      "sameAs": [
+        "https://www.facebook.com/radioonlinefe418",
+        "https://www.instagram.com/radiofe418/",
+        "https://www.youtube.com/@EliaquinMarin",
+        "https://t.me/radiofe418"
+      ]
     }
+    </script>
+
+    <!-- Fuentes, Tailwind y FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            dark: '#09090b',
+                            surface: '#121215',
+                            card: '#18181b',
+                            lightBg: '#f4f4f5',
+                            lightCard: '#ffffff',
+                            neon: '#06b6d4',
+                            neonPink: '#ec4899'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script>
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
     </script>
 
     <style>
         :root {
-            --bg-gradient: radial-gradient(circle at top left, #dbeafe, #f1f5f9 45%, #e2e8f0 100%);
-            --surface: #ffffff;
-            --surface-soft: #f8fafc;
-            --surface-row: #ffffff;
-            --primary: #0f172a;
-            --accent: #2563eb;
-            --accent-hover: #1d4ed8;
-            --badge-bg: #eff6ff;
-            --badge-text: #1e40af;
-            --badge-border: #bfdbfe;
-            --gold: #d97706;
-            --gold-surface: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-            --gold-border: #f59e0b;
-            --gold-tag-bg: #fde68a;
-            --gold-tag-text: #78350f;
-            --special-surface: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
-            --special-border: #fde68a;
-            --text-main: #0f172a;
-            --text-muted: #64748b;
-            --border: #e2e8f0;
-            --border-row: #e2e8f0;
-            --whatsapp: #16a34a;
-            --footer-bg: #0f172a;
-            --footer-text: #e2e8f0;
-            --footer-muted: #cbd5e1;
-            --footer-card-bg: rgba(255, 255, 255, 0.05);
-            --footer-card-border: rgba(255, 255, 255, 0.1);
-            --share-bg: #0ea5e9;
-            --share-hover: #0284c7;
-            --radius: clamp(16px, 2.4vw, 28px);
-            --shadow: 0 24px 48px -15px rgba(15, 23, 42, 0.14);
+            --art-1: #06b6d4;
+            --art-2: #ec4899;
+            --art-3: #22d3ee;
+            --art-bg: #e6f6fa;
+            --art-surface: #f4fbfd;
+            --art-border: rgba(6, 182, 212, 0.35);
+            --art-glow: rgba(6, 182, 212, 0.28);
+            --art-ink-1: #041014;
+            --art-ink-2: #ffffff;
+            --vol-pct: 80%;
+            --vol-empty: rgba(15, 23, 42, 0.14);
         }
 
-        [data-theme="dark"] {
-            --bg-gradient: radial-gradient(circle at top left, #1e293b, #090d16 55%, #020617 100%);
-            --surface: #0f172a;
-            --surface-soft: #1e293b;
-            --surface-row: #0f172a;
-            --primary: #f8fafc;
-            --accent: #3b82f6;
-            --accent-hover: #60a5fa;
-            --badge-bg: rgba(59, 130, 246, 0.16);
-            --badge-text: #93c5fd;
-            --badge-border: rgba(59, 130, 246, 0.35);
-            --gold: #f59e0b;
-            --gold-surface: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(120, 53, 15, 0.24) 100%);
-            --gold-border: rgba(245, 158, 11, 0.55);
-            --gold-tag-bg: rgba(245, 158, 11, 0.25);
-            --gold-tag-text: #fde68a;
-            --special-surface: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, #0f172a 100%);
-            --special-border: rgba(245, 158, 11, 0.35);
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border: #334155;
-            --border-row: #334155;
-            --footer-bg: #020617;
-            --footer-text: #f1f5f9;
-            --footer-muted: #cbd5e1;
-            --footer-card-bg: rgba(255, 255, 255, 0.04);
-            --footer-card-border: rgba(148, 163, 184, 0.2);
-            --share-bg: #0284c7;
-            --share-hover: #38bdf8;
-            --shadow: 0 24px 54px -15px rgba(0, 0, 0, 0.65);
+        html.dark {
+            --art-bg: #071318;
+            --art-surface: #0d222b;
+            --vol-empty: rgba(255, 255, 255, 0.16);
         }
 
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-        }
-
+        html, body { scroll-behavior: smooth; }
         body {
-            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-gradient);
-            color: var(--text-main);
-            min-height: 100vh;
-            min-height: 100dvh;
-            width: 100%;
+            background-color: var(--art-bg);
+            transition: background-color 0.6s ease, color 0.4s ease;
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.25); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(6, 182, 212, 0.6); }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .glass-panel,
+        aside,
+        header.sticky,
+        .dock-bar {
+            border-color: var(--art-border);
+            box-shadow: 0 16px 40px -20px var(--art-glow);
+            transition: border-color 0.6s ease, box-shadow 0.6s ease, background-color 0.6s ease;
+        }
+
+        @keyframes pulse-slow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-pulse-slow { animation: pulse-slow 3s infinite ease-in-out; }
+
+        .ticker-track {
             display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            padding-top: max(12px, env(safe-area-inset-top));
-            padding-bottom: max(24px, env(safe-area-inset-bottom));
-            padding-left: max(10px, env(safe-area-inset-left));
-            padding-right: max(10px, env(safe-area-inset-right));
-            line-height: 1.5;
-            overflow-x: clip;
-            transition: background 0.3s ease, color 0.3s ease;
+            width: max-content;
+            will-change: transform;
+            animation: ticker-scroll 60s linear infinite;
+        }
+        .ticker-track:hover { animation-play-state: paused; }
+        @keyframes ticker-scroll {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
         }
 
-        /* --- Tarjeta Principal --- */
-        .profile-card {
-            width: 100%;
-            max-width: min(1280px, 100%);
-            background: var(--surface);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            border: 1px solid var(--border);
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            animation: fadeUp 0.45s ease-out;
+        #track-cover { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; }
+        .hero-art-wrap:hover #track-cover { transform: scale(1.04); }
+
+        #hero-play-btn {
+            background-image: linear-gradient(135deg, var(--art-1), var(--art-3));
+            color: var(--art-ink-1);
         }
 
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- Columna Lateral --- */
-        .card-header-col {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .card-banner {
-            height: clamp(132px, 24vw, 196px);
-            background: linear-gradient(135deg, rgba(15, 23, 42, 0.82), rgba(37, 99, 235, 0.72)), url('img/portada.png') center/cover no-repeat;
-            position: relative;
-        }
-
-        .banner-actions {
-            position: absolute;
-            top: clamp(8px, 2vw, 14px);
-            right: clamp(8px, 2vw, 14px);
-            left: clamp(8px, 2vw, 14px);
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: flex-end;
-            gap: 6px;
-        }
-
-        .icon-glass-btn {
-            min-height: 36px;
-            padding: 6px 11px;
-            border-radius: 50px;
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            background: rgba(15, 23, 42, 0.56);
-            backdrop-filter: blur(8px);
-            color: #ffffff;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            font-size: clamp(0.72rem, 1.4vw, 0.82rem);
-            font-weight: 700;
-            font-family: inherit;
-            transition: all 0.2s;
-            white-space: nowrap;
-        }
-
-        .icon-glass-btn:hover {
-            transform: translateY(-1px);
-            background: rgba(15, 23, 42, 0.78);
-        }
-
-        .icon-glass-btn.share-highlight {
-            background: var(--share-bg);
-            border-color: rgba(255, 255, 255, 0.45);
-            box-shadow: 0 8px 20px rgba(2, 132, 199, 0.45);
-        }
-
-        #btnInstallTop {
-            display: none;
-            background: var(--accent);
-            border-color: rgba(255, 255, 255, 0.35);
-        }
-
-        .profile-info {
-            padding: 0 clamp(14px, 3vw, 20px) clamp(18px, 3vw, 22px);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: 12px;
-            flex: 1;
-        }
-
-        .logo-wrapper {
-            width: clamp(82px, 18vw, 106px);
-            height: clamp(82px, 18vw, 106px);
-            margin: calc(clamp(82px, 18vw, 106px) / -2) auto 2px;
-            border-radius: 24px;
-            background: var(--surface);
-            padding: 5px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
-            border: 1px solid var(--border);
-            position: relative;
-            z-index: 2;
-        }
-
-        .logo-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 19px;
-            display: block;
-        }
-
-        .title {
-            font-size: clamp(1.2rem, 3vw, 1.54rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: var(--primary);
-        }
-
-        .subtitle {
-            font-size: clamp(0.84rem, 1.8vw, 0.92rem);
-            color: var(--accent);
-            font-weight: 600;
-        }
-
-        .verse {
-            font-size: clamp(0.79rem, 1.6vw, 0.86rem);
-            color: var(--text-muted);
-            font-style: italic;
-            max-width: 36ch;
-            margin: 0 auto;
-        }
-
-        .service-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-self: center;
-            background: var(--badge-bg);
-            color: var(--badge-text);
-            border: 1px solid var(--badge-border);
-            padding: 7px 14px;
-            border-radius: 50px;
-            font-size: clamp(0.74rem, 1.5vw, 0.82rem);
-            font-weight: 700;
-        }
-
-        /* --- Horarios de la Semana en Columna Lateral --- */
-        .sidebar-schedule {
-            background: var(--surface-row);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 13px;
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .sidebar-schedule-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.72rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.07em;
-            color: var(--text-muted);
-            padding-bottom: 5px;
-            border-bottom: 1px solid var(--border-row);
-        }
-
-        .sidebar-schedule-list {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        .sidebar-day-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            padding: 8px 10px;
-            border-radius: 11px;
-            background: var(--surface-soft);
-            border: 1px solid var(--border-row);
-        }
-
-        .sidebar-day-row.is-sunday {
-            background: var(--badge-bg);
-            border-color: var(--badge-border);
-        }
-
-        .sidebar-day-main {
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .sidebar-day-name {
-            font-size: 0.82rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .sidebar-day-activity {
-            font-size: 0.74rem;
-            color: var(--text-muted);
-            overflow-wrap: anywhere;
-        }
-
-        .sidebar-day-time {
-            font-size: 0.7rem;
-            font-weight: 800;
-            color: var(--badge-text);
-            background: var(--surface);
-            border: 1px solid var(--badge-border);
-            padding: 3px 8px;
+        input[type="range"]#volume-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
             border-radius: 999px;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        /* --- Apoyo y Ofrendas al Final de la Columna Lateral --- */
-        .sidebar-offering {
-            background: var(--gold-surface);
-            border: 2px solid var(--gold-border);
-            border-radius: 18px;
-            padding: 14px;
-            text-align: left;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: auto;
-            box-shadow: 0 12px 24px -12px rgba(217, 119, 6, 0.28);
-        }
-
-        .offering-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 6px;
-        }
-
-        .offering-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            background: var(--gold-tag-bg);
-            color: var(--gold-tag-text);
-            font-size: 0.68rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            padding: 4px 9px;
-            border-radius: 999px;
-        }
-
-        .offering-verse {
-            font-size: 0.74rem;
-            font-weight: 700;
-            color: var(--gold);
-        }
-
-        .offering-title {
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1.25;
-        }
-
-        .offering-copy {
-            font-size: 0.8rem;
-            color: var(--text-main);
-            opacity: 0.92;
-        }
-
-        .offering-details {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 6px;
-        }
-
-        .offering-detail-box {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 11px;
-            padding: 7px 10px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 0.78rem;
-        }
-
-        .offering-detail-box span {
-            color: var(--text-muted);
-            font-size: 0.68rem;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-
-        .offering-detail-box strong {
-            color: var(--primary);
-            font-size: 0.82rem;
-            text-align: right;
-        }
-
-        .offering-actions {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .btn-gold {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: none;
-            background: linear-gradient(135deg, #d97706, #b45309);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            text-decoration: none;
-            transition: transform 0.2s, filter 0.2s;
-        }
-
-        .btn-gold:hover {
-            transform: translateY(-1px);
-            filter: brightness(1.06);
-        }
-
-        .btn-gold-outline {
-            width: 100%;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1.5px solid var(--gold-border);
-            background: var(--surface);
-            color: var(--primary);
-            font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            text-decoration: none;
-            transition: transform 0.2s, background 0.2s;
-        }
-
-        .share-hero-btn {
-            width: 100%;
-            padding: clamp(11px, 2vw, 13px) 16px;
-            border-radius: 15px;
-            border: none;
-            background: linear-gradient(135deg, #0284c7, #2563eb);
-            color: #ffffff;
-            font-family: inherit;
-            font-size: clamp(0.85rem, 1.6vw, 0.94rem);
-            font-weight: 800;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.28);
-            transition: transform 0.2s, filter 0.2s;
-        }
-
-        .share-hero-btn:hover {
-            transform: translateY(-2px);
-            filter: brightness(1.06);
-        }
-
-        /* --- Columna Principal --- */
-        .card-actions-col {
-            padding: clamp(14px, 3vw, 30px);
-            display: flex;
-            flex-direction: column;
-            gap: clamp(18px, 2.4vw, 24px);
-            min-width: 0;
-        }
-
-        .section-block {
-            min-width: 0;
-        }
-
-        .section-label {
-            font-size: clamp(0.72rem, 1.3vw, 0.78rem);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            margin-bottom: 10px;
-            text-align: left;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .section-label-left {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .mini-actions {
-            display: inline-flex;
-            gap: 5px;
-            flex-wrap: wrap;
-        }
-
-        .mini-btn {
-            border: 1px solid var(--border);
-            background: var(--surface-soft);
-            color: var(--primary);
-            border-radius: 999px;
-            padding: 3px 9px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            cursor: pointer;
-            font-family: inherit;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .mini-btn:hover {
-            border-color: var(--accent);
-        }
-
-        /* --- Accesos Rápidos y Redes Sociales --- */
-        .actions-list {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
-        }
-
-        .social-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 10px;
-        }
-
-        @media (max-width: 780px) {
-            .actions-list {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-        }
-
-        @media (max-width: 560px) {
-            .actions-list,
-            .social-list {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        .btn-action {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            width: 100%;
-            height: 100%;
-            padding: 12px 14px;
-            border-radius: 16px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: clamp(0.85rem, 1.5vw, 0.94rem);
-            border: 1px solid var(--border);
-            background: var(--surface-row);
-            color: var(--text-main);
-            cursor: pointer;
-            font-family: inherit;
-            transition: all 0.2s ease;
-            min-width: 0;
-        }
-
-        .btn-action:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
-            border-color: var(--accent);
-        }
-
-        .btn-action.share-card-action {
-            border-color: var(--share-bg);
-            background: var(--badge-bg);
-        }
-
-        .btn-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-align: left;
-            min-width: 0;
-        }
-
-        .btn-left span {
-            overflow-wrap: anywhere;
-        }
-
-        .btn-icon {
-            width: 38px;
-            height: 38px;
-            flex-shrink: 0;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.06rem;
-            color: #ffffff;
-        }
-
-        .icon-wa { background: var(--whatsapp); }
-        .icon-pray { background: var(--accent); }
-        .icon-share { background: var(--share-bg); }
-        .icon-fb { background: #1877f2; }
-        .icon-ig { background: #e1306c; }
-        .icon-yt { background: #ff0000; }
-        .icon-gallery { background: #4f46e5; }
-
-        .btn-arrow {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            flex-shrink: 0;
-        }
-
-        /* --- Actividades Especiales --- */
-        .special-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        @media (max-width: 900px) {
-            .special-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        .special-card {
-            background: var(--special-surface);
-            border: 1px solid var(--special-border);
-            border-radius: 16px;
-            padding: 15px;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 12px;
-            min-width: 0;
-        }
-
-        .special-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .special-tag {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--gold-tag-text);
-            background: var(--gold-tag-bg);
-            padding: 4px 9px;
-            border-radius: 999px;
-        }
-
-        .special-date {
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        .special-title {
-            font-size: 0.96rem;
-            font-weight: 800;
-            color: var(--primary);
-            margin-top: 8px;
-        }
-
-        .special-meta {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        .special-link {
-            align-self: flex-start;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: var(--whatsapp);
-            text-decoration: none;
-        }
-
-        .special-link:hover {
-            text-decoration: underline;
-        }
-
-        /* --- Bloques Pastorales --- */
-        .pastoral-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        @media (max-width: 720px) {
-            .pastoral-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        .pastoral-card {
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 16px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            min-width: 0;
-        }
-
-        .pastoral-card h3 {
-            font-size: 0.98rem;
-            font-weight: 800;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pastoral-card p {
-            font-size: 0.84rem;
-            color: var(--text-muted);
-        }
-
-        .verse-quote {
-            background: var(--surface-row);
-            border-left: 3px solid var(--accent);
-            border-radius: 10px;
-            padding: 11px 13px;
-            font-size: 0.88rem;
-            font-style: italic;
-            color: var(--primary);
-        }
-
-        .verse-day-label {
-            font-size: 0.72rem;
-            font-weight: 700;
-            color: var(--accent);
-        }
-
-        .prayer-slots {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 6px;
-        }
-
-        .prayer-slot {
-            background: var(--surface-row);
-            border: 1px solid var(--border-row);
-            border-radius: 10px;
-            padding: 8px 6px;
-            text-align: center;
-        }
-
-        .prayer-slot strong {
-            display: block;
-            font-size: 0.82rem;
-            color: var(--accent);
-        }
-
-        .prayer-slot span {
-            font-size: 0.7rem;
-            color: var(--text-muted);
-        }
-
-        .ministry-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-        }
-
-        .ministry-pill {
-            background: var(--badge-bg);
-            color: var(--badge-text);
-            border: 1px solid var(--badge-border);
-            border-radius: 999px;
-            padding: 5px 11px;
-            font-size: 0.76rem;
-            font-weight: 700;
-        }
-
-        .pastoral-btn {
-            margin-top: auto;
-            align-self: flex-start;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 9px 13px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--surface-row);
-            color: var(--primary);
-            font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-decoration: none;
-            cursor: pointer;
-            transition: border-color 0.2s, transform 0.2s;
-        }
-
-        .pastoral-btn:hover {
-            border-color: var(--accent);
-            transform: translateY(-1px);
-        }
-
-        .pastoral-btn.primary {
-            background: var(--accent);
-            color: #ffffff;
-            border-color: var(--accent);
-        }
-
-        /* --- Galería de Fotos Destacada --- */
-        .gallery-hero {
-            background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(37, 99, 235, 0.08)), var(--surface-soft);
-            border: 1.5px solid rgba(79, 70, 229, 0.35);
-            border-radius: 20px;
-            padding: clamp(16px, 2.5vw, 22px);
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            box-shadow: 0 12px 26px -16px rgba(79, 70, 229, 0.35);
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        [data-theme="dark"] .gallery-hero {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(37, 99, 235, 0.12)), var(--surface-soft);
-            border-color: rgba(129, 140, 248, 0.45);
-        }
-
-        .gallery-hero:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-        }
-
-        .gallery-top {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .gallery-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
-
-        .gallery-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 0.7rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: #4338ca;
-            background: rgba(79, 70, 229, 0.14);
-            border: 1px solid rgba(79, 70, 229, 0.28);
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 4px;
-        }
-
-        [data-theme="dark"] .gallery-badge {
-            color: #c7d2fe;
-            background: rgba(99, 102, 241, 0.25);
-        }
-
-        .gallery-title {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1.2;
-        }
-
-        .gallery-desc {
-            font-size: 0.83rem;
-            color: var(--text-muted);
-        }
-
-        .gallery-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 11px 16px;
-            border-radius: 13px;
-            background: linear-gradient(135deg, #4f46e5, #2563eb);
-            color: #ffffff;
-            font-size: 0.86rem;
-            font-weight: 800;
-            text-decoration: none;
-            white-space: nowrap;
-            box-shadow: 0 10px 20px -8px rgba(79, 70, 229, 0.55);
-            transition: filter 0.2s ease, transform 0.2s ease;
-        }
-
-        .gallery-cta:hover {
-            filter: brightness(1.08);
-            transform: translateY(-1px);
-        }
-
-        .gallery-highlights {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 8px;
-        }
-
-        @media (max-width: 640px) {
-            .gallery-highlights {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        .gallery-chip {
-            background: var(--surface-row);
-            border: 1px solid var(--border-row);
-            border-radius: 12px;
-            padding: 9px 11px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-
-        .gallery-chip i {
-            color: #4f46e5;
-            font-size: 0.9rem;
-        }
-
-        /* --- Cierre Pastoral en Columna Derecha --- */
-        .closing-strip {
-            margin-top: auto;
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            border-radius: 18px;
-            padding: 16px 18px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .closing-copy strong {
-            display: block;
-            font-size: 0.94rem;
-            color: var(--primary);
-        }
-
-        .closing-copy span {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
-
-        .closing-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        /* --- Footer --- */
-        .site-footer {
-            grid-column: 1 / -1;
-            background: var(--footer-bg);
-            color: var(--footer-text);
-            padding: clamp(18px, 3vw, 30px) clamp(14px, 3.5vw, 36px);
-            border-top: 1px solid var(--border);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 16px;
-        }
-
-        @media (max-width: 720px) {
-            .footer-grid {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        .footer-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            color: var(--footer-muted);
-            text-decoration: none;
-            font-size: clamp(0.82rem, 1.45vw, 0.9rem);
-            padding: 12px 14px;
-            border-radius: 14px;
-            background: var(--footer-card-bg);
-            border: 1px solid var(--footer-card-border);
-            transition: background 0.2s, border-color 0.2s, transform 0.2s;
-            overflow-wrap: anywhere;
-            min-width: 0;
-        }
-
-        .footer-item:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.25);
-            transform: translateY(-2px);
-        }
-
-        .footer-item i {
-            color: #60a5fa;
-            font-size: 1.05rem;
-            margin-top: 3px;
-            width: 18px;
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        .footer-item strong {
-            color: #ffffff;
-            display: block;
-            margin-bottom: 2px;
-            font-size: 0.9rem;
-        }
-
-        .footer-bottom {
-            border-top: 1px solid var(--footer-card-border);
-            padding-top: 14px;
-            text-align: center;
-            font-size: clamp(0.74rem, 1.35vw, 0.82rem);
-            color: var(--text-muted);
-        }
-
-        /* --- Banner Flotante de Instalación PWA --- */
-        .pwa-toast {
-            position: fixed;
-            bottom: max(12px, env(safe-area-inset-bottom));
-            left: 50%;
-            transform: translateX(-50%) translateY(140px);
-            width: calc(100% - max(20px, env(safe-area-inset-left) + env(safe-area-inset-right)));
-            max-width: 440px;
-            background: var(--surface);
-            color: var(--primary);
-            border: 1px solid var(--border);
-            padding: 12px 14px;
-            border-radius: 18px;
-            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            z-index: 1500;
-            opacity: 0;
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-            pointer-events: none;
-        }
-
-        .pwa-toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .pwa-toast-left {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            min-width: 0;
-        }
-
-        .pwa-toast-left img {
-            width: 42px;
-            height: 42px;
-            flex-shrink: 0;
-            border-radius: 10px;
-            background: #ffffff;
-            padding: 2px;
-        }
-
-        .pwa-toast-text strong {
-            display: block;
-            font-size: 0.88rem;
-        }
-
-        .pwa-toast-text span {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        .pwa-toast-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        .btn-pwa-install {
-            background: var(--accent);
-            color: #ffffff;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-weight: 700;
-            font-size: 0.8rem;
-            cursor: pointer;
-            font-family: inherit;
-        }
-
-        .btn-pwa-close {
             background: transparent;
-            color: var(--text-muted);
-            border: none;
-            font-size: 1.15rem;
-            padding: 4px 6px;
             cursor: pointer;
         }
-
-        /* --- Escritorio --- */
-        @media (min-width: 960px) {
-            body {
-                justify-content: center;
-                padding: clamp(20px, 3vw, 36px) clamp(16px, 3vw, 32px);
-            }
-
-            .profile-card {
-                grid-template-columns: clamp(325px, 29vw, 385px) minmax(0, 1fr);
-                align-items: stretch;
-            }
-
-            .card-header-col {
-                background: var(--surface-soft);
-                border-right: 1px solid var(--border);
-            }
+        input[type="range"]#volume-slider::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 999px;
+            background: linear-gradient(
+                90deg,
+                var(--art-1) 0%,
+                var(--art-3) var(--vol-pct),
+                var(--vol-empty) var(--vol-pct),
+                var(--vol-empty) 100%
+            );
+        }
+        input[type="range"]#volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 14px;
+            width: 14px;
+            margin-top: -4px;
+            border-radius: 999px;
+            background: var(--art-2);
+            border: 2px solid var(--art-3);
+            box-shadow: 0 0 10px var(--art-glow);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
+            transform: scale(1.2);
         }
 
-        /* --- Modales --- */
-        .modal-overlay {
+        .toast-msg {
             position: fixed;
-            inset: 0;
-            background: rgba(2, 6, 23, 0.72);
-            backdrop-filter: blur(5px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            z-index: 2000;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-            animation: fadeIn 0.2s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .modal-box {
-            background: var(--surface);
-            color: var(--text-main);
-            border: 1px solid var(--border);
-            width: 100%;
-            max-width: 440px;
-            max-height: min(90dvh, 720px);
-            overflow-y: auto;
-            border-radius: 22px;
-            padding: clamp(18px, 3vw, 26px);
-            position: relative;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            border: none;
-            background: var(--surface-soft);
-            color: var(--text-muted);
-            cursor: pointer;
-            font-size: 1.1rem;
-        }
-
-        .modal-box h3 {
-            font-size: 1.2rem;
-            margin-bottom: 6px;
-            color: var(--primary);
-        }
-
-        .modal-box p.modal-desc {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-bottom: 18px;
-        }
-
-        .bank-card {
-            background: var(--surface-soft);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 16px;
-            font-size: 0.9rem;
-            margin-bottom: 14px;
-        }
-
-        .form-input, .form-textarea {
-            width: 100%;
-            padding: 12px 14px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--surface-soft);
-            color: var(--text-main);
-            font-family: inherit;
-            font-size: 0.9rem;
-            margin-bottom: 12px;
-            outline: none;
-            transition: border 0.2s;
-        }
-
-        .form-input:focus, .form-textarea:focus {
-            border-color: var(--accent);
-        }
-
-        .btn-primary {
-            width: 100%;
-            padding: 13px;
-            border-radius: 12px;
-            border: none;
-            background: var(--accent);
-            color: #ffffff;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-            font-family: inherit;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            transition: background 0.2s;
-        }
-
-        .btn-primary:hover { background: var(--accent-hover); }
-        .btn-wa-submit { background: var(--whatsapp); }
-        .btn-wa-submit:hover { background: #15803d; }
-
-        /* Toast de notificación */
-        .toast {
-            position: fixed;
-            top: max(14px, env(safe-area-inset-top));
+            bottom: 6.5rem;
             left: 50%;
-            transform: translateX(-50%) translateY(-80px);
-            background: var(--primary);
-            color: var(--surface);
-            padding: 10px 20px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 700;
+            transform: translateX(-50%) translateY(16px);
+            z-index: 120;
             opacity: 0;
-            transition: all 0.3s ease;
-            z-index: 3000;
-            max-width: calc(100% - 24px);
-            text-align: center;
-            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
-
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
+        .toast-msg.show {
             opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
     </style>
 </head>
-<body>
+<body class="bg-brand-lightBg dark:bg-brand-dark text-zinc-900 dark:text-zinc-100 font-sans antialiased selection:bg-brand-neon selection:text-black min-h-screen flex flex-col transition-colors duration-300">
 
-    <main class="profile-card">
-        <!-- Columna Lateral / Perfil + Horarios + Apoyo y Ofrendas -->
-        <section class="card-header-col">
-            <div class="card-banner">
-                <div class="banner-actions">
-                    <button id="btnInstallTop" class="icon-glass-btn" onclick="instalarPWA()">
-                        <i class="fas fa-download"></i> Instalar App
-                    </button>
-                    <button class="icon-glass-btn share-highlight" onclick="compartirTarjeta()" title="Compartir tarjeta">
-                        <i class="fas fa-share-nodes"></i> Compartir
-                    </button>
-                    <button id="themeToggleBtn" class="icon-glass-btn" onclick="alternarTema()" title="Cambiar modo claro/oscuro">
-                        <i id="themeIcon" class="fas fa-moon"></i> <span id="themeLabel">Oscuro</span>
-                    </button>
-                </div>
-            </div>
+    <!-- Fondo Ambiental Dinámico -->
+    <div id="ambient-background" class="fixed inset-0 z-0 opacity-20 dark:opacity-25 pointer-events-none transition-all duration-1000 scale-125 bg-cover bg-center" style="background-image: url('img/caratula.png'); filter: blur(90px);"></div>
+    <div class="fixed inset-0 z-0 bg-gradient-to-b from-transparent via-brand-lightBg/75 to-brand-lightBg dark:via-brand-dark/80 dark:to-brand-dark pointer-events-none"></div>
 
-            <div class="profile-info">
-                <div class="logo-wrapper">
-                    <img src="img/logo.png" alt="Logo Iglesia Bautista FE 4:18">
-                </div>
+    <!-- ESTRUCTURA PRINCIPAL APP -->
+    <div class="relative z-10 flex flex-1 min-h-screen">
 
-                <h1 class="title">Iglesia Bautista FE 4:18</h1>
-                <p class="subtitle">Pastores Eliaquin &amp; Damiana Marín</p>
-                <p class="verse">“No mirando nosotros las cosas que se ven, sino las que no se ven…” — 2 Corintios 4:18</p>
-
-                <div class="service-badge">
-                    <i class="far fa-calendar-check"></i> Domingos 9:00 AM – 12:00 PM
-                </div>
-
-                <!-- Horarios de la Semana -->
-                <div class="sidebar-schedule" id="horarios">
-                    <div class="sidebar-schedule-header">
-                        <span><i class="far fa-clock"></i> Horarios de la Semana</span>
-                        <span>Barinas</span>
-                    </div>
-                    <div class="sidebar-schedule-list">
-                        <div class="sidebar-day-row">
-                            <div class="sidebar-day-main">
-                                <span class="sidebar-day-name">Lunes</span>
-                                <span class="sidebar-day-activity">Visitas (Previa consulta)</span>
-                            </div>
-                            <span class="sidebar-day-time">Previa cita</span>
-                        </div>
-                        <div class="sidebar-day-row">
-                            <div class="sidebar-day-main">
-                                <span class="sidebar-day-name">Martes</span>
-                                <span class="sidebar-day-activity">Oración • WhatsApp</span>
-                            </div>
-                            <span class="sidebar-day-time">7:00 PM</span>
-                        </div>
-                        <div class="sidebar-day-row">
-                            <div class="sidebar-day-main">
-                                <span class="sidebar-day-name">Miércoles</span>
-                                <span class="sidebar-day-activity">Reconciliación y Oracion</span>
-                            </div>
-                            <span class="sidebar-day-time">7:00 PM</span>
-                        </div>
-                        <div class="sidebar-day-row">
-                            <div class="sidebar-day-main">
-                                <span class="sidebar-day-name">Jueves</span>
-                                <span class="sidebar-day-activity">Unión Femenil y Varonil</span>
-                            </div>
-                            <span class="sidebar-day-time">5:00 PM</span>
-                        </div>
-                        <div class="sidebar-day-row">
-                            <div class="sidebar-day-main">
-                                <span class="sidebar-day-name">Viernes</span>
-                                <span class="sidebar-day-activity">Discipulado</span>
-                            </div>
-                            <span class="sidebar-day-time">6:00 PM</span>
-                        </div>
-                        <div class="sidebar-day-row">
-                            <div class="sidebar-day-main">
-                                <span class="sidebar-day-name">Sábado</span>
-                                <span class="sidebar-day-activity">Nacidos para Vencer</span>
-                            </div>
-                            <span class="sidebar-day-time">9:00 AM</span>
-                        </div>
-                        <div class="sidebar-day-row is-sunday">
-                            <div class="sidebar-day-main">
-                                <span class="sidebar-day-name">Domingo</span>
-                                <span class="sidebar-day-activity">Escuela Bíblica y Culto</span>
-                            </div>
-                            <span class="sidebar-day-time">9:00 AM</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Apoyo y Ofrendas al final de la columna lateral -->
-                <div class="sidebar-offering" id="apoyo-ofrendas">
-                    <div class="offering-header">
-                        <span class="offering-pill"><i class="fas fa-sparkles"></i> Apoyo y Ofrendas</span>
-                        <span class="offering-verse">2 Corintios 9:7</span>
+        <!-- SIDEBAR ESCRITORIO -->
+        <aside class="hidden lg:flex flex-col w-64 shrink-0 sticky top-0 h-screen border-r border-zinc-200/70 dark:border-zinc-800/70 bg-white/60 dark:bg-brand-surface/70 glass-panel p-5 justify-between">
+            <div class="space-y-7">
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-neon to-brand-neonPink flex items-center justify-center p-1.5 shadow-lg shadow-brand-neon/20 group-hover:scale-105 transition-transform">
+                        <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-full w-auto object-contain">
                     </div>
                     <div>
-                        <h2 class="offering-title">¡Sé parte de lo que Dios hace en Barinas!</h2>
-                        <p class="offering-copy">Cada diezmo, ofrenda o aporte misionero sostiene la obra local y la ayuda social.</p>
+                        <h1 class="font-black text-base tracking-tight leading-none">RADIO FE 4:18</h1>
+                        <p class="text-[10px] font-bold text-brand-neon uppercase tracking-widest mt-1">En Vivo • 24/7</p>
                     </div>
-                    <div class="offering-details">
-                        <div class="offering-detail-box">
-                            <span>Banco</span>
-                            <strong>BANCARIBE (0114)</strong>
-                        </div>
-                        <div class="offering-detail-box">
-                            <span>Cédula</span>
-                            <strong>15691313</strong>
-                        </div>
-                        <div class="offering-detail-box">
-                            <span>Pago Móvil</span>
-                            <strong>04225183677</strong>
-                        </div>
-                    </div>
-                    <div class="offering-actions">
-                        <button class="btn-gold" onclick="copiarPagoMovil()">
-                            <i class="far fa-copy"></i> Copiar Datos de Pago Móvil
-                        </button>
-                        <a href="https://wa.me/584225183677?text=Hola%2C%20bendiciones.%20Quiero%20reportar%20mi%20ofrenda%20o%20aporte%20para%20la%20Iglesia%20Bautista%20FE%204%3A18." target="_blank" rel="noopener noreferrer" class="btn-gold-outline">
-                            <i class="fab fa-whatsapp"></i> Reportar Aporte
-                        </a>
-                    </div>
-                </div>
+                </a>
 
-                <button class="share-hero-btn" onclick="compartirTarjeta()">
-                    <i class="fas fa-share-nodes"></i> Compartir esta Tarjeta con Alguien
-                </button>
-            </div>
-        </section>
-
-        <!-- Columna Principal -->
-        <section class="card-actions-col">
-            <!-- Accesos Rápidos -->
-            <div class="section-block">
-                <div class="section-label">
-                    <span class="section-label-left"><i class="fas fa-bolt"></i> Accesos Rápidos</span>
-                </div>
-                <div class="actions-list">
-                    <a href="https://whatsapp.com/channel/0029VaQ05S3CBtx7jtDfnE0f" target="_blank" rel="noopener noreferrer" class="btn-action">
-                        <div class="btn-left">
-                            <div class="btn-icon icon-wa"><i class="fab fa-whatsapp"></i></div>
-                            <span>Canal Oficial de WhatsApp</span>
-                        </div>
-                        <i class="fas fa-chevron-right btn-arrow"></i>
+                <nav class="space-y-1.5 text-sm font-semibold" aria-label="Navegación principal">
+                    <a href="#inicio" class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-900 dark:text-white transition-colors">
+                        <i class="fa-solid fa-house w-5 text-center text-brand-neon"></i> Inicio
                     </a>
+                    <a href="#top5" class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                        <i class="fa-solid fa-ranking-star w-5 text-center"></i> Top 5 Musical
+                    </a>
+                    <a href="#parrilla" class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                        <i class="fa-solid fa-calendar-days w-5 text-center"></i> Programación
+                    </a>
+                    <a href="#oracion" class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                        <i class="fa-solid fa-hands-praying w-5 text-center"></i> Plan 6-3-9
+                    </a>
+                    <a href="#comunidad" class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                        <i class="fa-solid fa-comment-dots w-5 text-center"></i> Cabina &amp; Demos
+                    </a>
+                    <a href="#aliados" class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                        <i class="fa-solid fa-handshake w-5 text-center"></i> Aliados
+                    </a>
+                    <a href="#notas" class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                        <i class="fa-solid fa-newspaper w-5 text-center"></i> Lanzamientos
+                    </a>
+                </nav>
+            </div>
 
-                    <button class="btn-action" onclick="abrirModal('modalOracion')">
-                        <div class="btn-left">
-                            <div class="btn-icon icon-pray"><i class="fas fa-hands-praying"></i></div>
-                            <span>Enviar Petición de Oración</span>
-                        </div>
-                        <i class="fas fa-chevron-right btn-arrow"></i>
+            <div class="space-y-4">
+                <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" rel="noopener noreferrer"
+                   class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ea952] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Canal Oficial
+                </a>
+                <div class="flex items-center justify-center gap-2">
+                    <a href="https://www.facebook.com/radioonlinefe418" target="_blank" rel="noopener noreferrer" title="Facebook"
+                       class="w-9 h-9 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-blue-600 hover:text-white transition-all"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/radiofe418/" target="_blank" rel="noopener noreferrer" title="Instagram"
+                       class="w-9 h-9 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-pink-600 hover:text-white transition-all"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" rel="noopener noreferrer" title="YouTube"
+                       class="w-9 h-9 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-red-600 hover:text-white transition-all"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://t.me/radiofe418" target="_blank" rel="noopener noreferrer" title="Telegram"
+                       class="w-9 h-9 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-sky-500 hover:text-white transition-all"><i class="fa-brands fa-telegram"></i></a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ÁREA PRINCIPAL -->
+        <div class="flex-1 flex flex-col min-w-0 pb-40 lg:pb-28">
+
+            <!-- BARRA SUPERIOR STICKY -->
+            <header class="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-3 bg-white/75 dark:bg-brand-dark/70 glass-panel border-b border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between gap-4">
+                <div class="flex lg:hidden items-center gap-2.5 shrink-0">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-neon to-brand-neonPink flex items-center justify-center p-1">
+                        <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-full w-auto object-contain">
+                    </div>
+                    <span class="font-black text-sm tracking-tight">FE 4:18</span>
+                </div>
+
+                <!-- Acciones Derecha -->
+                <div class="flex items-center gap-2 shrink-0 ml-auto">
+                    <div class="flex items-center gap-1.5 mr-1">
+                        <a href="https://www.facebook.com/radioonlinefe418" target="_blank" rel="noopener noreferrer" title="Facebook"
+                           class="w-8 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-blue-600 hover:text-white transition-all">
+                            <i class="fa-brands fa-facebook-f text-xs"></i>
+                        </a>
+                        <a href="https://www.instagram.com/radiofe418/" target="_blank" rel="noopener noreferrer" title="Instagram"
+                           class="w-8 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:text-white transition-all">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" rel="noopener noreferrer" title="YouTube"
+                           class="w-8 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-red-600 hover:text-white transition-all">
+                            <i class="fa-brands fa-youtube text-xs"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" rel="noopener noreferrer" title="Canal de WhatsApp"
+                           class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </a>
+                        <a href="https://t.me/radiofe418" target="_blank" rel="noopener noreferrer" title="Telegram"
+                           class="hidden sm:flex w-8 h-8 rounded-full bg-sky-500/15 text-sky-500 hover:bg-sky-500 hover:text-white items-center justify-center transition-all">
+                            <i class="fa-brands fa-telegram text-sm"></i>
+                        </a>
+                    </div>
+
+                    <div class="hidden sm:block h-5 w-px bg-zinc-300/60 dark:bg-zinc-700/60 mx-1"></div>
+
+                    <button id="donate-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-neonPink/10 text-brand-neonPink hover:bg-brand-neonPink hover:text-white border border-brand-neonPink/30 text-xs font-extrabold transition-all">
+                        <i class="fa-solid fa-heart text-[11px]"></i> Apoyar
                     </button>
-
-                    <button class="btn-action share-card-action" onclick="compartirTarjeta()">
-                        <div class="btn-left">
-                            <div class="btn-icon icon-share"><i class="fas fa-share-nodes"></i></div>
-                            <span>Compartir Tarjeta de la Iglesia</span>
-                        </div>
-                        <i class="fas fa-chevron-right btn-arrow"></i>
+                    <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="w-9 h-9 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center hover:scale-105 transition-transform">
+                        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+                    <button id="share-btn" type="button" aria-label="Compartir radio" class="w-9 h-9 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-share-nodes text-sm"></i>
                     </button>
                 </div>
-            </div>
+            </header>
 
-            <!-- Actividades Especiales -->
-            <div class="section-block" id="actividades-especiales">
-                <div class="section-label">
-                    <span class="section-label-left"><i class="fas fa-star"></i> Actividades Especiales</span>
-                </div>
-                <div class="special-grid">
-                    <article class="special-card">
-                        <div>
-                            <div class="special-top">
-                                <span class="special-tag"><i class="fas fa-hands-praying"></i> U.F. JIREH</span>
-                                <span class="special-date">Mar 2027</span>
-                            </div>
-                            <h2 class="special-title">DULCE TARDE</h2>
-                            <p class="special-meta">Actividad de Mujeres para Mujeres.</p>
+            <!-- BARRA PRÓXIMO PROGRAMA -->
+            <div class="w-full bg-brand-neon/5 dark:bg-zinc-900/60 border-b border-zinc-200/60 dark:border-zinc-800/60 py-2 overflow-hidden relative">
+                <div class="flex items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+                    <a id="cintillo-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-between sm:justify-start gap-3 w-full text-xs min-w-0 group">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <span class="bg-emerald-500 text-white text-[10px] font-black tracking-widest uppercase flex items-center gap-1.5 px-2.5 py-1 rounded-md shrink-0 shadow-sm">
+                                <span class="relative flex h-2 w-2">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                                </span>
+                                Próximo Programa
+                            </span>
+                            <span id="cintillo-program-title" class="font-bold truncate text-zinc-800 dark:text-zinc-200 group-hover:text-brand-neon transition-colors">Sincronizando...</span>
                         </div>
-                        <a href="https://wa.me/584225183677?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20la%20Dulce%20de%20Tarde." target="_blank" rel="noopener noreferrer" class="special-link">
-                            Consultar por WhatsApp <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </article>
-
-                    <article class="special-card">
-                        <div>
-                            <div class="special-top">
-                                <span class="special-tag"><i class="fas fa-church"></i> Nacidos para Vencer</span>
-                                <span class="special-date">Ago 2027</span>
-                            </div>
-                            <h2 class="special-title">Escuela Biblica Vacacional</h2>
-                            <p class="special-meta">Para Niños y Adolescentes de 5 años a 16 años.</p>
+                        <div class="flex items-center gap-2 shrink-0 sm:ml-auto">
+                            <span class="hidden sm:inline text-[10px] font-bold uppercase tracking-wider text-zinc-400">Inicia en:</span>
+                            <span id="cintillo-program-time" class="font-mono font-black text-brand-neon bg-zinc-200/60 dark:bg-zinc-800/80 px-2.5 py-0.5 rounded-md">00:00:00</span>
                         </div>
-                        <a href="https://wa.me/584225183677?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Escuela%20Biblica%20de%20Vacaciones." target="_blank" rel="noopener noreferrer" class="special-link">
-                            Consultar por WhatsApp <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </article>
-
-                    <article class="special-card">
-                        <div>
-                            <div class="special-top">
-                                <span class="special-tag"><i class="fas fa-cake-candles"></i> Celebración</span>
-                                <span class="special-date">Dic 2027</span>
-                            </div>
-                            <h2 class="special-title">Aniversario XXIV - FE 4:18</h2>
-                            <p class="special-meta">Sabado 4 de Diciembre En el Templo</p>
-                        </div>
-                        <a href="https://wa.me/584225183677?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Aniversario%20XXIV%20de%20FE%204%3A18." target="_blank" rel="noopener noreferrer" class="special-link">
-                            Consultar por WhatsApp <i class="fas fa-arrow-right"></i>
-                        </a>
-                    </article>
+                    </a>
                 </div>
             </div>
 
-            <!-- Vida de Iglesia -->
-            <div class="section-block" id="vida-iglesia">
-                <div class="section-label">
-                    <span class="section-label-left"><i class="fas fa-seedling"></i> Vida de Iglesia</span>
-                </div>
-                <div class="pastoral-grid">
-                    <article class="pastoral-card">
-                        <h3><i class="fas fa-door-open" style="color: var(--accent);"></i> ¿Es tu primera vez?</h3>
-                        <p>Te esperamos los domingos de <strong>9:00 AM a 12:00 PM</strong> en un ambiente familiar y de sana enseñanza bíblica. No necesitas experiencia previa; ven tal como eres.</p>
-                        <a href="https://wa.me/584225183677?text=Hola%2C%20bendiciones.%20Me%20gustar%C3%ADa%20visitar%20la%20Iglesia%20Bautista%20FE%204%3A18%20por%20primera%20vez." target="_blank" rel="noopener noreferrer" class="pastoral-btn primary">
-                            <i class="fab fa-whatsapp"></i> Avisar mi Visita
-                        </a>
-                    </article>
+            <!-- CONTENIDO PRINCIPAL -->
+            <main id="inicio" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
 
-                    <article class="pastoral-card">
-                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
-                            <h3><i class="fas fa-book-bible" style="color: var(--gold);"></i> Palabra del Día</h3>
-                            <div class="mini-actions">
-                                <button type="button" class="mini-btn" onclick="rotarVersiculo()">Siguiente</button>
-                                <button type="button" class="mini-btn" onclick="copiarVersiculo()"><i class="far fa-copy"></i> Copiar</button>
-                                <button type="button" class="mini-btn" onclick="compartirVersiculo()"><i class="fas fa-share-nodes"></i> Compartir</button>
+                <!-- HERO REPRODUCTOR -->
+                <section class="relative overflow-hidden rounded-3xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel p-6 sm:p-8 shadow-2xl">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        <!-- Carátula Hero -->
+                        <div class="md:col-span-5 lg:col-span-4 flex justify-center">
+                            <div id="sonic_art_container" class="hero-art-wrap relative w-56 h-56 sm:w-64 sm:h-64 md:w-full md:aspect-square max-w-[280px] rounded-2xl overflow-hidden shadow-2xl border border-white/10">
+                                <img id="track-cover" src="img/caratula.png" alt="Carátula" class="w-full h-full object-cover" decoding="async">
+                                <div class="absolute bottom-3 left-3 flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider">
+                                    <span id="signal-dot" class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    <span id="signal-status" aria-live="polite">Al Aire</span>
+                                </div>
                             </div>
                         </div>
-                        <span id="verseDayLabel" class="verse-day-label">Versículo de hoy</span>
-                        <div id="verseQuoteBox" class="verse-quote">
-                            “Porque por fe andamos, no por vista.” — 2 Corintios 5:7
-                        </div>
-                        <p>Comparte esta promesa junto con el enlace de nuestra iglesia en tus estados o redes.</p>
-                    </article>
 
-                    <article class="pastoral-card">
-                        <h3><i class="fas fa-hands-praying" style="color: var(--accent);"></i> Plan Nacional de Oración</h3>
-                        <p>Nos unimos cada día en intercesión por nuestros pastores, Venezuela y los hogares:</p>
-                        <div class="prayer-slots">
-                            <div class="prayer-slot">
-                                <strong>6:00 AM</strong>
-                                <span>Pastores</span>
+                        <!-- Info & Controles Hero -->
+                        <div class="md:col-span-7 lg:col-span-8 flex flex-col justify-between text-center md:text-left space-y-4">
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                                <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-brand-neon/15 text-brand-neon border border-brand-neon/30">
+                                    Emisora Cristiana • Barinas
+                                </span>
+                                <span id="live-listeners-icon" class="hidden items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-mono font-black bg-zinc-200/80 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200">
+                                    <i class="fa-solid fa-headphones text-brand-neonPink"></i>
+                                    <span id="sonic_listeners">0</span> oyentes
+                                </span>
+                                <span id="signal-bitrate" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-zinc-200/60 dark:bg-zinc-800/80 text-zinc-500">#radiofe418</span>
+                                <button id="reconnect-btn" type="button" class="hidden px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-amber-500/20 text-amber-500 hover:bg-amber-500 hover:text-black transition-all">
+                                    <i class="fa-solid fa-rotate-right mr-1"></i> Reconectar
+                                </button>
                             </div>
-                            <div class="prayer-slot">
-                                <strong>3:00 PM</strong>
-                                <span>Venezuela</span>
-                            </div>
-                            <div class="prayer-slot">
-                                <strong>9:00 PM</strong>
-                                <span>Familias</span>
-                            </div>
-                        </div>
-                        <button type="button" class="pastoral-btn" onclick="abrirModal('modalOracion')">
-                            <i class="fas fa-paper-plane"></i> Pedir Oración Ahora
-                        </button>
-                    </article>
 
-                    <article class="pastoral-card">
-                        <h3><i class="fas fa-people-group" style="color: var(--whatsapp);"></i> Ministerios y Ubicación</h3>
-                        <div class="ministry-pills">
-                            <span class="ministry-pill">Escuela Bíblica</span>
-                            <span class="ministry-pill">Unión Femenil</span>
-                            <span class="ministry-pill">Unión Varonil</span>
-                            <span class="ministry-pill">Nacidos para Vencer</span>
-                            <span class="ministry-pill">Discipulado</span>
-                        </div>
-                        <p><strong>Punto de encuentro:</strong> Barrio Corocito, Calle 17 entre Av. 3 y 4, Casa #64-20, Barinas.</p>
-                        <a href="https://maps.google.com/?q=8.591956,-70.187083" target="_blank" rel="noopener noreferrer" class="pastoral-btn">
-                            <i class="fas fa-location-dot"></i> Abrir en Google Maps
-                        </a>
-                    </article>
-                </div>
-            </div>
-
-            <!-- Galería de Fotos Destacada -->
-            <div class="section-block" id="galeria-fotos">
-                <div class="section-label">
-                    <span class="section-label-left"><i class="fas fa-images"></i> Galería de Fotos</span>
-                </div>
-                <div class="gallery-hero">
-                    <div class="gallery-top">
-                        <div class="gallery-brand">
-                            <div class="btn-icon icon-gallery" style="width:46px; height:46px; font-size:1.2rem; border-radius:14px;">
-                                <i class="fas fa-photo-film"></i>
-                            </div>
                             <div>
-                                <span class="gallery-badge"><i class="fab fa-facebook-f"></i> Álbumes Oficiales</span>
-                                <h2 class="gallery-title">Revive los momentos de nuestra congregación</h2>
-                                <p class="gallery-desc">Cultos dominicales, vigilias, aniversarios y encuentros en Barinas.</p>
+                                <h2 id="sonic_title" aria-live="polite" class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight">Radio FE 4:18</h2>
+                                <p id="sonic_artist" class="text-brand-neon font-bold text-sm sm:text-base mt-1.5 tracking-wide uppercase">Sonando por todo lo alto</p>
+                            </div>
+
+                            <!-- Mensaje Dinámico Rotativo -->
+                            <div class="w-full max-w-md mx-auto md:mx-0">
+                                <a id="dynamic-link" href="#" class="block">
+                                    <div id="dynamic-message" class="text-[11px] font-bold py-1.5 px-4 rounded-full border border-brand-neon/20 bg-zinc-100/80 dark:bg-zinc-800/60 text-zinc-600 dark:text-zinc-300 transition-opacity duration-500 opacity-0 inline-block"></div>
+                                </a>
+                            </div>
+
+                            <!-- Botones Acción Principales (Primero) -->
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+                                <button id="hero-play-btn" type="button" class="px-7 py-3.5 rounded-full hover:brightness-110 font-black text-sm uppercase tracking-wider flex items-center gap-2.5 shadow-lg shadow-brand-neon/25 active:scale-95 transition-all">
+                                    <i id="hero-play-icon" class="fa-solid fa-play"></i> <span id="hero-play-label">Escuchar en Vivo</span>
+                                </button>
+                                <a href="https://wa.me/584225183677?text=Hola,%20un%20saludo%20Director.%20Estoy%20sintonizando%20Radio%20FE%204:18." target="_blank" rel="noopener noreferrer"
+                                   class="px-5 py-3.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 transition-all">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Cabina en Vivo
+                                </a>
+                                <button id="share-track-btn" type="button"
+                                   class="px-4 py-3.5 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-brand-neon hover:text-black text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 transition-all">
+                                    <i class="fa-solid fa-music"></i> Compartir Tema
+                                </button>
+                                <button type="button" onclick="document.getElementById('donate-btn')?.click()"
+                                   class="sm:hidden px-4 py-3.5 rounded-full bg-brand-neonPink/15 text-brand-neonPink text-xs font-extrabold uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-heart"></i> Apoyar
+                                </button>
+                            </div>
+
+                            <!-- Redes Sociales -->
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-3 border-t border-zinc-200/50 dark:border-zinc-800/60">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-zinc-400 mr-1">Síguenos:</span>
+                                <a href="https://www.facebook.com/radioonlinefe418" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800/70 hover:bg-blue-600 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-facebook-f"></i> Facebook
+                                </a>
+                                <a href="https://www.instagram.com/radiofe418/" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800/70 hover:bg-gradient-to-r hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-instagram"></i> Instagram
+                                </a>
+                                <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800/70 hover:bg-red-600 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-youtube"></i> YouTube
+                                </a>
+                                <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                                </a>
+                                <a href="https://t.me/radiofe418" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-500 hover:bg-sky-500 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-telegram"></i> Telegram
+                                </a>
                             </div>
                         </div>
-                        <a href="https://www.facebook.com/FE418/photos_albums" target="_blank" rel="noopener noreferrer" class="gallery-cta">
-                            Ver Álbumes <i class="fas fa-arrow-up-right-from-square"></i>
-                        </a>
                     </div>
-                    <div class="gallery-highlights">
-                        <div class="gallery-chip"><i class="fas fa-church"></i> Servicios y Alabanza</div>
-                        <div class="gallery-chip"><i class="fas fa-cake-candles"></i> Aniversarios y Vigilias</div>
-                        <div class="gallery-chip"><i class="fas fa-people-group"></i> Familia y Ministerios</div>
-                    </div>
-                </div>
-            </div>
+                </section>
 
-            <!-- Redes Sociales -->
-            <div class="section-block">
-                <div class="section-label">
-                    <span class="section-label-left"><i class="fas fa-share-nodes"></i> Redes Sociales</span>
-                </div>
-                <div class="social-list">
-                    <a href="https://www.facebook.com/FE418" target="_blank" rel="noopener noreferrer" class="btn-action">
-                        <div class="btn-left">
-                            <div class="btn-icon icon-fb"><i class="fab fa-facebook-f"></i></div>
-                            <span>Facebook</span>
+                <!-- GRID CENTRAL: TOP 5 + RECIÉN SONADAS -->
+                <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div id="top5" class="lg:col-span-7 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-center justify-between mb-5">
+                            <div>
+                                <h3 class="text-lg font-black tracking-tight flex items-center gap-2">
+                                    <i class="fa-solid fa-ranking-star text-brand-neon"></i> Top 5 Musical
+                                </h3>
+                                <p class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Diciembre 2026</p>
+                            </div>
                         </div>
-                        <i class="fas fa-chevron-right btn-arrow"></i>
-                    </a>
-
-                    <a href="https://www.instagram.com/fe4.18/" target="_blank" rel="noopener noreferrer" class="btn-action">
-                        <div class="btn-left">
-                            <div class="btn-icon icon-ig"><i class="fab fa-instagram"></i></div>
-                            <span>Instagram</span>
+                        <div class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60">
+                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
+                                <span class="w-6 text-center text-lg font-black text-brand-neon">1</span>
+                                <img src="img/top5/IMAGEN1.png" alt="QUIEN ES" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
+                                <div class="flex-1 min-w-0">
+                                    <h5 class="font-bold text-sm truncate group-hover:text-brand-neon transition-colors">QUIEN ES</h5>
+                                    <p class="text-xs text-zinc-500 truncate">Samu Robles</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20QUIEN%20ES%20-%20Samu%20Robles" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://youtu.be/htKBWVSeuB8?si=plfRmNtvwyntz0BN" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
+                                </div>
+                            </div>
+                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
+                                <span class="w-6 text-center text-lg font-black text-brand-neonPink">2</span>
+                                <img src="img/top5/IMAGEN2.png" alt="TE ALABO" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
+                                <div class="flex-1 min-w-0">
+                                    <h5 class="font-bold text-sm truncate group-hover:text-brand-neonPink transition-colors">TE ALABO</h5>
+                                    <p class="text-xs text-zinc-500 truncate">Eliezer Boyer</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20TE%20ALABO%20-%20Eliezer%20Boyer" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://youtu.be/loTTDwfBo3M?si=FUijLasznjGb8HbJ" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
+                                </div>
+                            </div>
+                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
+                                <span class="w-6 text-center text-lg font-black text-zinc-400">3</span>
+                                <img src="img/top5/IMAGEN3.png" alt="Mil Veces" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
+                                <div class="flex-1 min-w-0">
+                                    <h5 class="font-bold text-sm truncate">Mil Veces</h5>
+                                    <p class="text-xs text-zinc-500 truncate">Eliud Marin</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20Mil%20Veces%20-%20Eliud%20Marin" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://youtu.be/bMQzPtCLbjA?si=txgh1SNd3GOcM1Hc" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
+                                </div>
+                            </div>
+                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
+                                <span class="w-6 text-center text-lg font-black text-zinc-400">4</span>
+                                <img src="img/top5/IMAGEN4.png" alt="JUGUETES ROTOS" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
+                                <div class="flex-1 min-w-0">
+                                    <h5 class="font-bold text-sm truncate">JUGUETES ROTOS</h5>
+                                    <p class="text-xs text-zinc-500 truncate">Evan Craft</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20JUGUETES%20ROTOS%20-%20Evan%20Craft" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://youtu.be/cYMcE-zlur8?si=dgA4oqb_zqFyliew" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
+                                </div>
+                            </div>
+                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
+                                <span class="w-6 text-center text-lg font-black text-zinc-400">5</span>
+                                <img src="img/top5/IMAGEN5.png" alt="VALE LA PENA" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
+                                <div class="flex-1 min-w-0">
+                                    <h5 class="font-bold text-sm truncate">VALE LA PENA</h5>
+                                    <p class="text-xs text-zinc-500 truncate">Living</p>
+                                </div>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20VALE%20LA%20PENA%20-%20Living" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://youtu.be/ZDyzh8nnnKc?si=NA8VS0tCWyiWiMmx" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
+                                </div>
+                            </div>
                         </div>
-                        <i class="fas fa-chevron-right btn-arrow"></i>
-                    </a>
+                    </div>
 
-                    <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" rel="noopener noreferrer" class="btn-action">
-                        <div class="btn-left">
-                            <div class="btn-icon icon-yt"><i class="fab fa-youtube"></i></div>
-                            <span>YouTube</span>
+                    <div class="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-200/60 dark:border-zinc-800/60">
+                            <h3 class="text-base font-black tracking-tight flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-brand-neonPink"></i> Recién Sonadas
+                            </h3>
+                            <span class="text-[10px] font-bold uppercase text-zinc-400">6 Últimas</span>
                         </div>
-                        <i class="fas fa-chevron-right btn-arrow"></i>
-                    </a>
-
-                    <a href="https://wa.me/584225183677" target="_blank" rel="noopener noreferrer" class="btn-action">
-                        <div class="btn-left">
-                            <div class="btn-icon icon-wa"><i class="fab fa-whatsapp"></i></div>
-                            <span>WhatsApp Directo</span>
+                        <div id="historial-canciones-display" class="flex flex-col space-y-2.5 w-full">
+                            <div class="text-center py-8 text-xs font-medium text-zinc-400">Esperando historial de canciones...</div>
                         </div>
-                        <i class="fas fa-chevron-right btn-arrow"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Cierre Pastoral para rematar sin vacíos -->
-            <div class="closing-strip">
-                <div class="closing-copy">
-                    <strong>Te esperamos este domingo • 9:00 AM – 12:00 PM</strong>
-                    <span>Iglesia Bautista FE 4:18 • Barrio Corocito, Barinas.</span>
-                </div>
-                <div class="closing-actions">
-                    <button type="button" class="pastoral-btn" onclick="abrirModal('modalOracion')">
-                        <i class="fas fa-hands-praying"></i> Petición de Oración
-                    </button>
-                    <a href="https://maps.google.com/?q=8.591956,-70.187083" target="_blank" rel="noopener noreferrer" class="pastoral-btn primary">
-                        <i class="fas fa-location-dot"></i> Cómo Llegar
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="site-footer">
-            <div class="footer-grid">
-                <a href="https://maps.google.com/?q=8.591956,-70.187083" target="_blank" rel="noopener noreferrer" class="footer-item">
-                    <i class="fas fa-location-dot"></i>
-                    <div>
-                        <strong>Ubicación en Barinas</strong>
-                        Barrio Corocito, Calle 17 entre Av. 3 y 4. Casa #64-20.
+                        <div id="sonic_history" style="display: none !important;"></div>
                     </div>
-                </a>
+                </section>
 
-                <a href="https://wa.me/584225183677" target="_blank" rel="noopener noreferrer" class="footer-item">
-                    <i class="fas fa-phone"></i>
-                    <div>
-                        <strong>Teléfono / WhatsApp</strong>
-                        +58 422-5183677
+                <!-- PARRILLA DE PROGRAMACIÓN + DIRECTIVA -->
+                <section id="parrilla" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-8 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-lg font-black tracking-tight">Parrilla de <span class="text-brand-neonPink">Programación</span></h3>
+                                <p class="text-xs text-zinc-500">Horarios de programas al aire (Hora Venezuela)</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800 text-[10px] font-mono font-bold text-brand-neonPink uppercase">VET</span>
+                        </div>
+                        <div id="tabs-container" role="tablist" aria-label="Días de programación" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                        <div id="schedule-container" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
                     </div>
-                </a>
 
-                <a href="mailto:iglesiabautistafe418@gmail.com" class="footer-item">
-                    <i class="fas fa-envelope"></i>
-                    <div>
-                        <strong>Correo Electrónico</strong>
-                        iglesiabautistafe418@gmail.com
+                    <div class="lg:col-span-4 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+                        <div>
+                            <h3 class="text-lg font-black tracking-tight">Directiva</h3>
+                            <p class="text-xs text-zinc-500">Bajo la dirección de Dios</p>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <div class="p-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-800/50 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img src="img/directiva/director.webp" alt="Eliaquin Marín" class="w-11 h-11 rounded-full object-cover shrink-0" loading="lazy" decoding="async">
+                                    <div class="min-w-0">
+                                        <h5 class="text-sm font-bold truncate">Eliaquin Marín</h5>
+                                        <p class="text-[10px] font-bold text-brand-neon uppercase">Director General</p>
+                                    </div>
+                                </div>
+                                <a href="https://wa.me/584225183677?text=Hola%20Eliaquin,%20me%20comunico%20con%20Direcci%C3%B3n." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-800/50 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img src="img/directiva/administradora.webp" alt="Damiana Meza" class="w-11 h-11 rounded-full object-cover shrink-0" loading="lazy" decoding="async">
+                                    <div class="min-w-0">
+                                        <h5 class="text-sm font-bold truncate">Damiana Meza</h5>
+                                        <p class="text-[10px] font-bold text-purple-400 uppercase">Administración</p>
+                                    </div>
+                                </div>
+                                <a href="https://wa.me/584225183677?text=Hola%20Damiana,%20me%20comunico%20con%20Administraci%C3%B3n." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                            </div>
+                            <div class="p-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-800/50 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img src="img/directiva/vozoficial.webp" alt="Andrea Moreno" class="w-11 h-11 rounded-full object-cover shrink-0" loading="lazy" decoding="async">
+                                    <div class="min-w-0">
+                                        <h5 class="text-sm font-bold truncate">Andrea Moreno</h5>
+                                        <p class="text-[10px] font-bold text-brand-neonPink uppercase">Voz Oficial</p>
+                                    </div>
+                                </div>
+                                <a href="https://wa.me/584225183677?text=Hola%20Andrea,%20solicito%20informaci%C3%B3n%20de%20Voz%20Over." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
+                            </div>
+                        </div>
                     </div>
-                </a>
-            </div>
+                </section>
 
-            <div class="footer-bottom">
-                &copy; 2026 Iglesia Bautista FE 4:18 • Barinas, Venezuela
-            </div>
-        </footer>
-    </main>
+                <!-- PLAN DE ORACIÓN 6-3-9 & NUESTRA MISIÓN -->
+                <section id="oracion" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-base font-black tracking-tight flex items-center gap-2">
+                                <i class="fa-solid fa-hands-praying text-brand-neon"></i> Plan de Oración 6 - 3 - 9
+                            </h3>
+                            <span class="text-[10px] font-bold uppercase text-zinc-400">1 Tes. 5:17</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="p-4 bg-zinc-100/70 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 rounded-2xl flex flex-col justify-between gap-3">
+                                <div>
+                                    <span class="font-mono font-black text-xs text-brand-neon">06:00 AM</span>
+                                    <p class="font-bold text-xs mt-1">Pastores y Líderes</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="enviarOracionWhatsapp('6:00 AM')" class="w-1/2 py-1.5 bg-green-500/15 hover:bg-green-500 text-green-500 hover:text-white rounded-lg transition-colors"><i class="fa-brands fa-whatsapp"></i></button>
+                                    <button type="button" onclick="descargarRecordatorio(6, 'Oración por Pastores y Líderes')" class="w-1/2 py-1.5 bg-zinc-200/70 dark:bg-zinc-700 rounded-lg hover:bg-brand-neon hover:text-black transition-colors"><i class="fa-regular fa-bell"></i></button>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-zinc-100/70 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 rounded-2xl flex flex-col justify-between gap-3">
+                                <div>
+                                    <span class="font-mono font-black text-xs text-brand-neonPink">03:00 PM</span>
+                                    <p class="font-bold text-xs mt-1">Nuestra Nación, Venezuela</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="enviarOracionWhatsapp('3:00 PM')" class="w-1/2 py-1.5 bg-green-500/15 hover:bg-green-500 text-green-500 hover:text-white rounded-lg transition-colors"><i class="fa-brands fa-whatsapp"></i></button>
+                                    <button type="button" onclick="descargarRecordatorio(15, 'Oración por Venezuela')" class="w-1/2 py-1.5 bg-zinc-200/70 dark:bg-zinc-700 rounded-lg hover:bg-brand-neonPink hover:text-white transition-colors"><i class="fa-regular fa-bell"></i></button>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-zinc-100/70 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 rounded-2xl flex flex-col justify-between gap-3">
+                                <div>
+                                    <span class="font-mono font-black text-xs text-zinc-500 dark:text-zinc-300">09:00 PM</span>
+                                    <p class="font-bold text-xs mt-1">Las Familias</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="enviarOracionWhatsapp('9:00 PM')" class="w-1/2 py-1.5 bg-green-500/15 hover:bg-green-500 text-green-500 hover:text-white rounded-lg transition-colors"><i class="fa-brands fa-whatsapp"></i></button>
+                                    <button type="button" onclick="descargarRecordatorio(21, 'Oración por las Familias')" class="w-1/2 py-1.5 bg-zinc-200/70 dark:bg-zinc-700 rounded-lg hover:bg-zinc-400 hover:text-black transition-colors"><i class="fa-regular fa-bell"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-    <!-- Banner Flotante de Instalación PWA -->
-    <div id="pwaBanner" class="pwa-toast">
-        <div class="pwa-toast-left">
-            <img src="img/logo.png" alt="Logo FE 4:18">
-            <div class="pwa-toast-text">
-                <strong>Instalar FE 4:18</strong>
-                <span id="pwaSubtext">Accede más rápido desde tu pantalla</span>
-            </div>
-        </div>
-        <div class="pwa-toast-actions">
-            <button id="btnPwaAction" class="btn-pwa-install" onclick="instalarPWA()">Instalar</button>
-            <button class="btn-pwa-close" onclick="cerrarBannerPWA()" title="Cerrar">&times;</button>
+                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-black tracking-tight bg-gradient-to-r from-brand-neon to-brand-neonPink bg-clip-text text-transparent">Nuestra Misión y Señal</h3>
+                            <span class="text-[10px] font-black uppercase text-brand-neonPink animate-pulse-slow"><i class="fa-solid fa-volume-high mr-1"></i>24/7</span>
+                        </div>
+                        <div class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            <p>Bienvenidos a <strong class="text-zinc-900 dark:text-zinc-100">Radio FE 4:18</strong>, una estación de radio cristiana que transmite de forma digital desde Barinas, Venezuela. Nuestro compromiso es ser un faro de luz en internet, impulsando el <strong class="text-brand-neon">talento cristiano venezolano</strong> a nivel global.</p>
+                            <p>Ofrecemos una <strong class="text-zinc-900 dark:text-zinc-100">programación variada</strong> las 24 horas del día, con música cristiana contemporánea, urbana y tradicional, acompañada de <strong class="text-zinc-900 dark:text-zinc-100">reflexiones bíblicas</strong> y espacios comunitarios.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- COMUNIDAD: WHATSAPP & ENVÍO DE DEMOS -->
+                <section id="comunidad" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+                        <h3 class="text-base font-black tracking-tight mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-comment-dots text-brand-neon"></i> Comunícate con Cabina
+                        </h3>
+                        <form id="whatsapp-contact-form" class="space-y-3">
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="msg_type" value="oracion" checked class="sr-only peer">
+                                    <div class="p-2.5 text-center rounded-xl border border-zinc-200 dark:border-zinc-700 peer-checked:border-brand-neonPink peer-checked:bg-brand-neonPink/10 peer-checked:text-brand-neonPink transition-all">
+                                        <i class="fa-solid fa-hands-praying block text-sm mb-0.5"></i>
+                                        <span class="text-[10px] font-bold uppercase">Oración</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="msg_type" value="saludo" class="sr-only peer">
+                                    <div class="p-2.5 text-center rounded-xl border border-zinc-200 dark:border-zinc-700 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
+                                        <i class="fa-solid fa-microphone block text-sm mb-0.5"></i>
+                                        <span class="text-[10px] font-bold uppercase">Saludo</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="msg_type" value="cancion" class="sr-only peer">
+                                    <div class="p-2.5 text-center rounded-xl border border-zinc-200 dark:border-zinc-700 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
+                                        <i class="fa-solid fa-music block text-sm mb-0.5"></i>
+                                        <span class="text-[10px] font-bold uppercase">Canción</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <input type="text" id="form-name" required placeholder="Tu nombre..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
+                            <textarea id="form-message" rows="3" required placeholder="Escribe tu mensaje aquí..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon resize-none"></textarea>
+                            <button type="submit" class="w-full py-3 bg-[#25D366] hover:bg-[#1ea952] text-white font-extrabold uppercase text-xs rounded-xl flex items-center justify-center gap-2 transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Enviar por WhatsApp
+                            </button>
+                        </form>
+                        <div id="success-message" class="hidden mt-3 p-2.5 rounded-xl bg-green-500/20 text-green-500 text-center font-bold text-xs uppercase">¡Abriendo WhatsApp!</div>
+                    </div>
+
+                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <div>
+                                <h3 class="text-base font-black tracking-tight">Envía tu Demo o Canción</h3>
+                                <p class="text-xs text-zinc-500">Canal directo para artistas y ministerios</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-black uppercase bg-brand-neonPink/10 text-brand-neonPink">Programación</span>
+                        </div>
+                        <form id="demo-submit-form" class="space-y-3">
+                            <input id="demo-artist" type="text" required placeholder="Artista, banda o ministerio..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
+                            <input id="demo-track" type="text" required placeholder="Título del tema / género..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
+                            <input id="demo-link" type="url" required placeholder="Enlace (YouTube, Drive, SoundCloud, Spotify)..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
+                            <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-neonPink to-pink-500 hover:brightness-110 text-white font-extrabold uppercase text-xs rounded-xl flex items-center justify-center gap-2 transition-all">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Enviar Propuesta Musical
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- ALIADOS & NOTAS -->
+                <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div id="aliados" class="lg:col-span-7 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-center justify-between gap-3 mb-5">
+                            <div>
+                                <h3 class="text-lg font-black tracking-tight">Nuestros Aliados</h3>
+                                <p class="text-xs text-zinc-500">Marcas y proyectos que confían en nuestra señal</p>
+                            </div>
+                            <a id="btn-pedir-info" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[10px] font-black tracking-wider uppercase rounded-full border border-brand-neon text-brand-neon bg-brand-neon/10 hover:bg-brand-neon hover:text-black transition-all">
+                                <i class="fa-brands fa-whatsapp text-xs"></i> Anúnciate
+                            </a>
+                        </div>
+                        <div id="aliados-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
+                    </div>
+
+                    <div id="notas" class="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+                        <h3 class="text-lg font-black tracking-tight mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-newspaper text-brand-neonPink"></i> Notas &amp; Lanzamientos
+                        </h3>
+                        <div id="contenedor-noticia" class="flex flex-col gap-4">
+                            <div class="py-6 text-center text-xs text-zinc-500 animate-pulse">Cargando noticias...</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- CINTILLO CONTEXTO MEDIA GROUP -->
+                <section class="bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-2xl p-4 shadow-lg">
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="font-black tracking-widest uppercase text-[11px] text-zinc-700 dark:text-zinc-300">Últimas Notas Contexto Media Group</h4>
+                    </div>
+                    <div class="relative w-full overflow-hidden bg-zinc-100/60 dark:bg-zinc-800/40 rounded-xl py-2">
+                        <div id="rss-ticker" class="ticker-track flex items-center gap-8 w-max">
+                            <div class="text-[11px] font-bold uppercase text-zinc-400 px-4">Sincronizando titulares...</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="pt-6 border-t border-zinc-200/60 dark:border-zinc-800/60 text-zinc-500 dark:text-zinc-400">
+                    <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6 text-center md:text-left">
+                        <div>
+                            <p class="text-xs font-black tracking-widest text-zinc-800 dark:text-zinc-200 uppercase">© <span id="footer-year">2026</span> Radio FE 4:18</p>
+                            <p class="text-[11px] mt-1">Estación Cristiana Digital • Barinas, Venezuela.</p>
+                        </div>
+                        <div class="flex justify-center">
+                            <a href="https://www.dmca.com/Protection/Status.aspx?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe" target="_blank" rel="noopener noreferrer" title="DMCA.com Protection Status" class="dmca-badge">
+                                <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe" alt="DMCA.com Protection Status" class="h-5 w-auto" loading="lazy">
+                            </a>
+                        </div>
+                        <div class="md:text-right">
+                            <p class="text-[11px] font-mono font-bold uppercase">2 Corintios 4:18</p>
+                            <p class="text-xs mt-1">Desarrollado por <a href="https://wa.me/584225183677" target="_blank" rel="noopener noreferrer" class="font-extrabold text-zinc-800 dark:text-zinc-100 hover:text-brand-neon">@EliaquinMarin</a></p>
+                        </div>
+                    </div>
+                </footer>
+            </main>
         </div>
     </div>
 
-    <!-- MODAL: Petición de Oración -->
-    <div id="modalOracion" class="modal-overlay" onclick="cerrarSiFondo(event, 'modalOracion')">
-        <div class="modal-box">
-            <button class="modal-close" onclick="cerrarModal('modalOracion')">&times;</button>
-            <h3>Petición de Oración</h3>
-            <p class="modal-desc">Cuéntanos tu necesidad. Nuestro equipo orará por ti.</p>
-            <form id="prayerForm">
-                <input type="text" id="prayerName" class="form-input" placeholder="Tu nombre" required>
-                <textarea id="prayerMessage" class="form-textarea" rows="4" placeholder="¿Por qué podemos orar?" required></textarea>
-                <button type="submit" class="btn-primary btn-wa-submit">
-                    <i class="fab fa-whatsapp"></i> Enviar a WhatsApp
+    <!-- DOCK REPRODUCTOR FIJO INFERIOR -->
+    <div class="dock-bar fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-zinc-950/90 glass-panel border-t border-zinc-200/80 dark:border-zinc-800/80 px-4 sm:px-6 py-2.5 lg:py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0 flex-1 max-w-xs">
+                <img id="dock-cover" src="img/caratula.png" alt="Carátula" class="w-11 h-11 rounded-lg object-cover shrink-0 shadow">
+                <div class="min-w-0">
+                    <p id="dock-title" class="font-bold text-xs sm:text-sm truncate text-zinc-900 dark:text-white">Radio FE 4:18</p>
+                    <p id="dock-artist" class="text-[11px] text-brand-neon truncate">Sonando por todo lo alto</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+                <canvas id="visualizer" class="block w-16 sm:w-28 h-7 sm:h-8 opacity-95"></canvas>
+                <button id="play-btn" type="button" aria-label="Reproducir o pausar" class="w-11 h-11 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-transform shadow-lg">
+                    <i id="play-icon" class="fa-solid fa-play text-base ml-0.5"></i>
                 </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL: Instrucciones iPhone / iPad -->
-    <div id="modalIOS" class="modal-overlay" onclick="cerrarSiFondo(event, 'modalIOS')">
-        <div class="modal-box">
-            <button class="modal-close" onclick="cerrarModal('modalIOS')">&times;</button>
-            <h3>Instalar en iPhone / iPad</h3>
-            <p class="modal-desc">Para agregar la app de FE 4:18 a tu pantalla de inicio:</p>
-            <div class="bank-card" style="line-height: 1.7;">
-                1. Pulsa el botón <strong>Compartir</strong> <i class="fas fa-arrow-up-from-bracket"></i> en la barra inferior de Safari.<br>
-                2. Selecciona <strong>"Agregar a inicio"</strong> <i class="far fa-square-plus"></i>.<br>
-                3. Pulsa <strong>Agregar</strong> en la esquina superior derecha.
             </div>
-            <button class="btn-primary" onclick="cerrarModal('modalIOS')">Entendido</button>
+
+            <div class="hidden md:flex items-center justify-end gap-3 flex-1 max-w-sm">
+                <div class="flex items-center gap-1" role="group" aria-label="Sleep timer">
+                    <button type="button" data-sleep="15" class="sleep-btn px-2 py-1 rounded-md font-mono text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink hover:text-white transition-colors">15m</button>
+                    <button type="button" data-sleep="30" class="sleep-btn px-2 py-1 rounded-md font-mono text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink hover:text-white transition-colors">30m</button>
+                    <button type="button" data-sleep="60" class="sleep-btn px-2 py-1 rounded-md font-mono text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink hover:text-white transition-colors">60m</button>
+                    <button id="sleep-cancel" type="button" class="hidden px-2 py-1 rounded-md font-mono text-[10px] font-bold bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white">✕</button>
+                    <span id="sleep-countdown" class="font-mono text-[10px] font-black text-brand-neonPink ml-1"></span>
+                </div>
+                <div class="flex items-center gap-2 w-28">
+                    <button id="mute-btn" type="button" aria-label="Silenciar o activar audio" class="text-zinc-500 hover:text-brand-neon transition-colors">
+                        <i id="mute-icon" class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                    <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen" class="w-full">
+                </div>
+            </div>
+        </div>
+
+        <nav class="lg:hidden flex items-center justify-around pt-2 mt-2 border-t border-zinc-200/50 dark:border-zinc-800/50 text-zinc-500" aria-label="Navegación móvil">
+            <a href="#inicio" class="flex flex-col items-center text-brand-neon text-[10px] font-bold"><i class="fa-solid fa-house text-xs mb-0.5"></i>Inicio</a>
+            <a href="#top5" class="flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-crown text-xs mb-0.5"></i>Top 5</a>
+            <a href="#parrilla" class="flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-calendar-days text-xs mb-0.5"></i>Horarios</a>
+            <a href="#aliados" class="flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-handshake text-xs mb-0.5"></i>Aliados</a>
+            <a href="#notas" class="flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-newspaper text-xs mb-0.5"></i>Notas</a>
+        </nav>
+    </div>
+
+    <!-- TOAST DE CONFIRMACIÓN -->
+    <div id="toast-msg" role="status" aria-live="polite" class="toast-msg px-4 py-2 rounded-full bg-zinc-900 text-white text-xs font-bold shadow-xl border border-brand-neon/40"></div>
+
+    <!-- AUDIO -->
+    <audio id="audio-player" src="https://guri.tepuyserver.net/8032/64kbps.acc" preload="none" crossorigin="anonymous"></audio>
+
+    <!-- MODAL PWA -->
+    <div id="install-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-brand-lightCard dark:bg-brand-card border border-zinc-200 dark:border-zinc-800 p-6 rounded-3xl max-w-sm w-full text-center shadow-2xl">
+            <div class="w-16 h-16 mx-auto bg-gradient-to-tr from-brand-neon to-brand-neonPink rounded-2xl flex items-center justify-center mb-4">
+                <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-12 w-auto object-contain">
+            </div>
+            <h3 class="text-lg font-bold text-zinc-900 dark:text-white uppercase tracking-wide">Instala nuestra App</h3>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2">Escucha Radio FE 4:18 en vivo con acceso directo desde tu pantalla de inicio.</p>
+            <div class="flex gap-3 mt-6">
+                <button id="cancel-install" type="button" class="w-1/3 py-2.5 bg-zinc-200 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-bold text-xs rounded-xl uppercase">Luego</button>
+                <button id="confirm-install" type="button" class="w-2/3 py-2.5 bg-gradient-to-r from-brand-neon to-brand-neonPink text-white font-black text-xs rounded-xl uppercase">Instalar</button>
+            </div>
         </div>
     </div>
 
-    <!-- Toast de notificación -->
-    <div id="toast" class="toast">Copiado</div>
+    <!-- MODAL DONACIONES -->
+    <div id="donate-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+        <div class="bg-brand-lightCard dark:bg-brand-card w-full max-w-sm rounded-3xl p-6 border border-zinc-200 dark:border-zinc-800 shadow-2xl relative">
+            <button id="close-donate" type="button" aria-label="Cerrar" class="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-white"><i class="fa-solid fa-times"></i></button>
+            <div class="text-center">
+                <div class="w-16 h-16 bg-brand-neonPink/20 text-brand-neonPink rounded-2xl flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-hand-holding-heart text-2xl"></i>
+                </div>
+                <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2">Tu apoyo mantiene la señal al aire</h3>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-6">Gracias por colaborar con Radio FE 4:18.</p>
+                <div class="bg-zinc-100 dark:bg-zinc-900 p-4 rounded-xl text-left border border-zinc-200 dark:border-zinc-800 space-y-2">
+                    <p class="text-[10px] uppercase text-zinc-500 font-bold">Pago Móvil</p>
+                    <p class="text-sm font-mono font-bold">Tel: 0422-5183677</p>
+                    <p class="text-sm font-mono font-bold">Banco: Bancaribe (0114)</p>
+                    <p class="text-sm font-mono font-bold">C.I: 15.691.313</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <script>
-        const SITE_URL = 'https://ib-fe418.vercel.app/';
+    <!-- SCRIPTS EXTERNOS -->
+    <script id="sonic_js" data-port="8032" src="https://guri.tepuyserver.net/cp/widgets.js?r=836"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" defer></script>
 
-        const rootEl = document.documentElement;
-        const themeIcon = document.getElementById('themeIcon');
-        const themeLabel = document.getElementById('themeLabel');
-        const metaThemeColor = document.getElementById('metaThemeColor');
-
-        function aplicarTema(tema) {
-            rootEl.setAttribute('data-theme', tema);
-            localStorage.setItem('fe418_theme', tema);
-            if (tema === 'dark') {
-                themeIcon.className = 'fas fa-sun';
-                themeLabel.textContent = 'Claro';
-                metaThemeColor.setAttribute('content', '#020617');
-            } else {
-                themeIcon.className = 'fas fa-moon';
-                themeLabel.textContent = 'Oscuro';
-                metaThemeColor.setAttribute('content', '#0f172a');
-            }
-        }
-
-        function alternarTema() {
-            const actual = rootEl.getAttribute('data-theme');
-            aplicarTema(actual === 'dark' ? 'light' : 'dark');
-        }
-
-        const temaGuardado = localStorage.getItem('fe418_theme');
-        if (temaGuardado === 'dark' || temaGuardado === 'light') {
-            aplicarTema(temaGuardado);
-        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            aplicarTema('dark');
-        }
-
-const versiculos = [
-            'Confianza en el caminar de fe más allá de lo visible. — 2 Corintios 5:7',
-            'Enfoque en las realidades eternas y no en lo pasajero. — 2 Corintios 4:18',
-            'Firmeza, constancia y crecimiento continuo en la obra de Dios. — 1 Corintios 15:58',
-            'Invitación a clamar con la promesa de respuesta divina. — Jeremías 33:3',
-            'Cuidado pastoral completo y provisión sin carencia. — Salmos 23:1',
-            'Fortaleza interior para afrontar cualquier circunstancia. — Filipenses 4:13',
-            'Certeza de que Dios obra para bien en quienes le aman. — Romanos 8:28',
-            'Entrega del camino a Dios y descanso en su acción. — Salmos 37:5',
-            'Valor y serenidad respaldados por la presencia constante. — Josué 1:9',
-            'Descanso real para quienes llegan cargados y cansados. — Mateo 11:28',
-            'Prioridad en el reino y la justicia de Dios con añadidura. — Mateo 6:33',
-            'Paz que supera el entendimiento y custodia el corazón. — Filipenses 4:7',
-            'Espíritu de poder, afecto y dominio propio. — 2 Timoteo 1:7',
-            'Confianza plena en Dios sin apoyarse solo en el propio juicio. — Proverbios 3:5',
-            'Gozo constante en la esperanza y paciencia en la prueba. — Romanos 12:12',
-            'Cercanía de Dios a los corazones quebrantados. — Salmos 34:18',
-            'La Palabra como lámpara y luz en el trayecto. — Salmos 119:105',
-            'Renovación de fuerzas para quienes esperan en el Señor. — Isaías 40:31',
-            'Gracia suficiente en medio de la debilidad humana. — 2 Corintios 12:9',
-            'Misericordias nuevas cada mañana y fidelidad grande. — Lamentaciones 3:22-23',
-            'Invitación a echar toda ansiedad sobre quien cuida. — 1 Pedro 5:7',
-            'Unión en oración donde dos o tres se congregan. — Mateo 18:20',
-            'Amor que no deja de ser y permanece. — 1 Corintios 13:8',
-            'Perdón y limpieza al confesar con sinceridad. — 1 Juan 1:9',
-            'Esperanza firme como ancla segura del alma. — Hebreos 6:19',
-            'Sabiduría concedida con generosidad a quien la pide. — Santiago 1:5',
-            'Refugio seguro y fortaleza en tiempos de angustia. — Salmos 46:1',
-            'Cosecha de paz y justicia tras la disciplina de fe. — Hebreos 12:11',
-            'Compañía diaria hasta el fin de los tiempos. — Mateo 28:20',
-            'Gratitud continua por el don indescriptible de Dios. — 2 Corintios 9:15'
-        ];
-
-        function obtenerIndiceDia() {
-            const ahora = new Date();
-            const inicioAnio = new Date(ahora.getFullYear(), 0, 0);
-            const diaDelAnio = Math.floor((ahora - inicioAnio) / 86400000);
-            return diaDelAnio % versiculos.length;
-        }
-
-        let versIdx = obtenerIndiceDia();
-        let esVistaManual = false;
-
-        function renderizarVersiculo() {
-            const box = document.getElementById('verseQuoteBox');
-            const label = document.getElementById('verseDayLabel');
-            box.textContent = versiculos[versIdx];
-            const fechaTexto = new Date().toLocaleDateString('es-VE', {
-                weekday: 'short',
-                day: 'numeric',
-                month: 'short'
-            });
-            label.textContent = esVistaManual
-                ? `Explorado • ${fechaTexto}`
-                : `Versículo del día • ${fechaTexto}`;
-        }
-
-        function rotarVersiculo() {
-            esVistaManual = true;
-            versIdx = (versIdx + 1) % versiculos.length;
-            renderizarVersiculo();
-        }
-
-        function obtenerUrlSitio() {
-            return window.location.origin && window.location.origin.startsWith('http')
-                ? SITE_URL
-                : window.location.href;
-        }
-
-        async function copiarVersiculo() {
-            const url = obtenerUrlSitio();
-            const texto = `${versiculos[versIdx]}\n\nIglesia Bautista FE 4:18 — ${url}`;
-            await copiarTexto(texto, '¡Versículo y enlace copiados!');
-        }
-
-        async function compartirVersiculo() {
-            const url = obtenerUrlSitio();
-            const texto = `${versiculos[versIdx]}\n\nIglesia Bautista FE 4:18 — Barinas`;
-            if (navigator.share) {
-                try {
-                    await navigator.share({
-                        title: 'Palabra del Día • Iglesia Bautista FE 4:18',
-                        text: texto,
-                        url
-                    });
-                    return;
-                } catch {}
-            }
-            await copiarTexto(`${texto}\n${url}`, '¡Versículo y sitio listos para pegar!');
-        }
-
-        renderizarVersiculo();
-
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js', { scope: '/' })
-                    .then(registration => {
-                        if (registration.waiting) {
-                            registration.waiting.postMessage({ type: 'SKIP_WAITING' });
-                        }
-                    })
-                    .catch(err => console.log('SW:', err));
-            });
-        }
-
-        let deferredPrompt = null;
-        const pwaBanner = document.getElementById('pwaBanner');
-        const btnInstallTop = document.getElementById('btnInstallTop');
-        const isIOS = /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-            btnInstallTop.style.display = 'inline-flex';
-            if (!sessionStorage.getItem('pwaDismissed')) {
-                setTimeout(() => pwaBanner.classList.add('show'), 2500);
-            }
-        });
-
-        if (isIOS && !isStandalone && !sessionStorage.getItem('pwaDismissed')) {
-            document.getElementById('pwaSubtext').innerText = 'Pulsa para ver cómo instalar en iPhone';
-            document.getElementById('btnPwaAction').innerText = 'Ver';
-            btnInstallTop.style.display = 'inline-flex';
-            setTimeout(() => pwaBanner.classList.add('show'), 2500);
-        }
-
-        async function instalarPWA() {
-            if (deferredPrompt) {
-                deferredPrompt.prompt();
-                const { outcome } = await deferredPrompt.userChoice;
-                if (outcome === 'accepted') {
-                    mostrarToast('¡Gracias por instalar la App!');
-                }
-                deferredPrompt = null;
-                pwaBanner.classList.remove('show');
-                btnInstallTop.style.display = 'none';
-            } else if (isIOS) {
-                pwaBanner.classList.remove('show');
-                abrirModal('modalIOS');
-            }
-        }
-
-        function cerrarBannerPWA() {
-            pwaBanner.classList.remove('show');
-            sessionStorage.setItem('pwaDismissed', 'true');
-        }
-
-        window.addEventListener('appinstalled', () => {
-            pwaBanner.classList.remove('show');
-            btnInstallTop.style.display = 'none';
-            deferredPrompt = null;
-        });
-
-        function abrirModal(id) {
-            document.getElementById(id).classList.add('active');
-        }
-
-        function cerrarModal(id) {
-            document.getElementById(id).classList.remove('active');
-        }
-
-        function cerrarSiFondo(e, id) {
-            if (e.target.id === id) cerrarModal(id);
-        }
-
-        function mostrarToast(texto) {
-            const toast = document.getElementById('toast');
-            toast.innerText = texto;
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2500);
-        }
-
-        async function copiarTexto(texto, mensaje) {
-            try {
-                await navigator.clipboard.writeText(texto);
-                mostrarToast(mensaje);
-            } catch {
-                mostrarToast(texto);
-            }
-        }
-
-        document.getElementById('prayerForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const nombre = document.getElementById('prayerName').value.trim();
-            const motivo = document.getElementById('prayerMessage').value.trim();
-            const mensaje = `Hola, mi nombre es *${nombre}* y tengo una petición de oración:\n\n${motivo}`;
-            window.open(`https://wa.me/584225183677?text=${encodeURIComponent(mensaje)}`, '_blank');
-            this.reset();
-            cerrarModal('modalOracion');
-        });
-
-        async function copiarPagoMovil() {
-            const datos = "BANCARIBE (0114) | CI: 15691313 | Telf: 04225183677";
-            await copiarTexto(datos, "¡Datos de Pago Móvil copiados!");
-        }
-
-        async function compartirTarjeta() {
-            const url = obtenerUrlSitio();
-            const shareData = {
-                title: 'Iglesia Bautista FE 4:18',
-                text: `${versiculos[versIdx]} — Conoce la Iglesia Bautista FE 4:18 en Barinas, Venezuela.`,
-                url
-            };
-            if (navigator.share) {
-                try { await navigator.share(shareData); } catch {}
-            } else {
-                await copiarTexto(`${shareData.text} ${url}`, "¡Enlace de la tarjeta copiado!");
-            }
-        }
-
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
-            }
-        });
-    </script>
+    <!-- NÚCLEO Y BLOQUEO DE PROGRAMAS EN VIVO -->
+    <script src="live-lock.js" defer></script>
+    <script src="app.js" defer></script>
 </body>
 </html>
