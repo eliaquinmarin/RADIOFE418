@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- Título Optimizado para SEO Local y Temático -->
     <title>Radio FE 4:18 | Emisora Cristiana Online en Vivo desde Barinas, Venezuela</title>
-    
+
     <!-- Indexación para Buscadores -->
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow">
@@ -22,13 +22,14 @@
     <!-- Favicon e Identidad Visual -->
     <link rel="icon" type="image/png" href="img/icon.png">
     <link rel="author" href="humans.txt">
-    <meta name="theme-color" content="#09090b" id="meta-theme-color">
+    <meta name="theme-color" content="#071318" id="meta-theme-color">
 
     <!-- Web App / PWA -->
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="RADIO FE 4:18">
-    <link rel="apple-touch-icon" href="https://i.ibb.co/jktFsDWL/FACEBOOK.png">
+    <link rel="apple-touch-icon" href="https://radiofe418.vercel.app/img/icon.png">
     <link rel="manifest" href="manifest.json">
 
     <!-- Meta Etiquetas SEO -->
@@ -44,8 +45,8 @@
     <meta property="og:description" content="Emisora cristiana transmitiendo en vivo las 24 horas desde Barinas, Venezuela. Alabanzas, reflexiones y mensajes de fe.">
     <meta property="og:url" content="https://radiofe418.vercel.app/">
     <meta property="og:site_name" content="Radio FE 4:18">
-    <meta property="og:image" content="https://i.ibb.co/jktFsDWL/FACEBOOK.png">
-    <meta property="og:image:secure_url" content="https://i.ibb.co/jktFsDWL/FACEBOOK.png">
+    <meta property="og:image" content="https://radiofe418.vercel.app/img/caratula.png">
+    <meta property="og:image:secure_url" content="https://radiofe418.vercel.app/img/caratula.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -55,7 +56,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Radio FE 4:18 | Emisora Cristiana Online">
     <meta name="twitter:description" content="Transmitiendo mensajes de fe y música cristiana las 24 horas desde Barinas, Venezuela.">
-    <meta name="twitter:image" content="https://i.ibb.co/jktFsDWL/FACEBOOK.png">
+    <meta name="twitter:image" content="https://radiofe418.vercel.app/img/caratula.png">
 
     <!-- Datos Estructurados Schema.org (JSON-LD) -->
     <script type="application/ld+json">
@@ -65,7 +66,7 @@
       "name": "Radio FE 4:18",
       "url": "https://radiofe418.vercel.app/",
       "logo": "https://radiofe418.vercel.app/img/logo.png",
-      "image": "https://i.ibb.co/jktFsDWL/FACEBOOK.png",
+      "image": "https://radiofe418.vercel.app/img/caratula.png",
       "description": "Estación de radio cristiana transmitiendo señal digital en vivo las 24 horas desde Barinas, Venezuela.",
       "address": {
         "@type": "PostalAddress",
@@ -129,7 +130,32 @@
     </script>
 
     <style>
+        :root {
+            --art-1: #06b6d4;
+            --art-2: #ec4899;
+            --art-3: #22d3ee;
+            --art-bg: #e6f6fa;
+            --art-surface: #f4fbfd;
+            --art-border: rgba(6, 182, 212, 0.35);
+            --art-glow: rgba(6, 182, 212, 0.28);
+            --art-ink-1: #041014;
+            --art-ink-2: #ffffff;
+            --vol-pct: 80%;
+            --vol-empty: rgba(15, 23, 42, 0.14);
+        }
+
+        html.dark {
+            --art-bg: #071318;
+            --art-surface: #0d222b;
+            --vol-empty: rgba(255, 255, 255, 0.16);
+        }
+
         html, body { scroll-behavior: smooth; }
+        body {
+            background-color: var(--art-bg);
+            transition: background-color 0.6s ease, color 0.4s ease;
+        }
+
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.25); border-radius: 999px; }
@@ -141,6 +167,15 @@
         .glass-panel {
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
+        }
+
+        .glass-panel,
+        aside,
+        header.sticky,
+        .dock-bar {
+            border-color: var(--art-border);
+            box-shadow: 0 16px 40px -20px var(--art-glow);
+            transition: border-color 0.6s ease, box-shadow 0.6s ease, background-color 0.6s ease;
         }
 
         @keyframes pulse-slow {
@@ -175,122 +210,74 @@
         #track-cover { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; }
         .hero-art-wrap:hover #track-cover { transform: scale(1.04); }
 
-        /* Range slider estilo Spotify */
+        #hero-play-btn {
+            background-image: linear-gradient(135deg, var(--art-1), var(--art-3));
+            color: var(--art-ink-1);
+        }
+
         input[type="range"]#volume-slider {
             -webkit-appearance: none;
             appearance: none;
+            height: 6px;
+            border-radius: 999px;
             background: transparent;
             cursor: pointer;
         }
         input[type="range"]#volume-slider::-webkit-slider-runnable-track {
-            height: 4px;
+            height: 6px;
             border-radius: 999px;
-            background: rgba(161, 161, 170, 0.35);
+            background: linear-gradient(
+                90deg,
+                var(--art-1) 0%,
+                var(--art-3) var(--vol-pct),
+                var(--vol-empty) var(--vol-pct),
+                var(--vol-empty) 100%
+            );
         }
         input[type="range"]#volume-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
-            height: 12px;
-            width: 12px;
-            border-radius: 999px;
-            background: #06b6d4;
+            height: 14px;
+            width: 14px;
             margin-top: -4px;
+            border-radius: 999px;
+            background: var(--art-2);
+            border: 2px solid var(--art-3);
+            box-shadow: 0 0 10px var(--art-glow);
             transition: transform 0.15s ease;
         }
         input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
-            transform: scale(1.25);
+            transform: scale(1.2);
         }
-:root {
-    --art-1: #06b6d4;
-    --art-2: #ec4899;
-    --art-3: #22d3ee;
-    --art-bg: #e6f6fa;
-    --art-surface: #f4fbfd;
-    --art-border: rgba(6, 182, 212, 0.35);
-    --art-glow: rgba(6, 182, 212, 0.28);
-    --art-ink-1: #041014;
-    --art-ink-2: #ffffff;
-    --vol-pct: 80%;
-    --vol-empty: rgba(15, 23, 42, 0.14);
-}
 
-html.dark {
-    --art-bg: #071318;
-    --art-surface: #0d222b;
-    --vol-empty: rgba(255, 255, 255, 0.16);
-}
-
-body {
-    background-color: var(--art-bg);
-    transition: background-color 0.6s ease, color 0.4s ease;
-}
-
-.glass-panel,
-aside,
-header.sticky,
-.fixed.bottom-0 {
-    border-color: var(--art-border);
-    box-shadow: 0 16px 40px -20px var(--art-glow);
-    transition: border-color 0.6s ease, box-shadow 0.6s ease, background-color 0.6s ease;
-}
-
-#hero-play-btn {
-    background-image: linear-gradient(135deg, var(--art-1), var(--art-3));
-    color: var(--art-ink-1);
-}
-
-input[type="range"]#volume-slider {
-    -webkit-appearance: none;
-    appearance: none;
-    height: 6px;
-    border-radius: 999px;
-    background: transparent;
-    cursor: pointer;
-}
-
-input[type="range"]#volume-slider::-webkit-slider-runnable-track {
-    height: 6px;
-    border-radius: 999px;
-    background: linear-gradient(
-        90deg,
-        var(--art-1) 0%,
-        var(--art-3) var(--vol-pct),
-        var(--vol-empty) var(--vol-pct),
-        var(--vol-empty) 100%
-    );
-}
-
-input[type="range"]#volume-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    height: 14px;
-    width: 14px;
-    margin-top: -4px;
-    border-radius: 999px;
-    background: var(--art-2);
-    border: 2px solid var(--art-3);
-    box-shadow: 0 0 10px var(--art-glow);
-    transition: transform 0.15s ease;
-}
-
-input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
-    transform: scale(1.2);
-}
+        .toast-msg {
+            position: fixed;
+            bottom: 6.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            z-index: 120;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
     </style>
 </head>
 <body class="bg-brand-lightBg dark:bg-brand-dark text-zinc-900 dark:text-zinc-100 font-sans antialiased selection:bg-brand-neon selection:text-black min-h-screen flex flex-col transition-colors duration-300">
 
-    <!-- Fondo Ambiental Dinámico (estilo YouTube Music / Apple Music) -->
+    <!-- Fondo Ambiental Dinámico -->
     <div id="ambient-background" class="fixed inset-0 z-0 opacity-20 dark:opacity-25 pointer-events-none transition-all duration-1000 scale-125 bg-cover bg-center" style="background-image: url('img/caratula.png'); filter: blur(90px);"></div>
     <div class="fixed inset-0 z-0 bg-gradient-to-b from-transparent via-brand-lightBg/75 to-brand-lightBg dark:via-brand-dark/80 dark:to-brand-dark pointer-events-none"></div>
 
-    <!-- ESTRUCTURA PRINCIPAL APP (Sidebar + Main View) -->
+    <!-- ESTRUCTURA PRINCIPAL APP -->
     <div class="relative z-10 flex flex-1 min-h-screen">
 
-        <!-- SIDEBAR ESCRITORIO (Estilo Spotify / YT Music) -->
+        <!-- SIDEBAR ESCRITORIO -->
         <aside class="hidden lg:flex flex-col w-64 shrink-0 sticky top-0 h-screen border-r border-zinc-200/70 dark:border-zinc-800/70 bg-white/60 dark:bg-brand-surface/70 glass-panel p-5 justify-between">
             <div class="space-y-7">
-                <!-- Logo Marca -->
                 <a href="#inicio" class="flex items-center gap-3 group">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-neon to-brand-neonPink flex items-center justify-center p-1.5 shadow-lg shadow-brand-neon/20 group-hover:scale-105 transition-transform">
                         <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-full w-auto object-contain">
@@ -301,8 +288,7 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                     </div>
                 </a>
 
-                <!-- Menú de Navegación -->
-                <nav class="space-y-1.5 text-sm font-semibold">
+                <nav class="space-y-1.5 text-sm font-semibold" aria-label="Navegación principal">
                     <a href="#inicio" class="flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl bg-zinc-200/70 dark:bg-zinc-800/80 text-zinc-900 dark:text-white transition-colors">
                         <i class="fa-solid fa-house w-5 text-center text-brand-neon"></i> Inicio
                     </a>
@@ -327,7 +313,6 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                 </nav>
             </div>
 
-            <!-- Redes & Acción en Sidebar -->
             <div class="space-y-4">
                 <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" rel="noopener noreferrer"
                    class="w-full py-2.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#1ea952] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all">
@@ -351,7 +336,6 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
 
             <!-- BARRA SUPERIOR STICKY -->
             <header class="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-3 bg-white/75 dark:bg-brand-dark/70 glass-panel border-b border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between gap-4">
-                <!-- Logo visible en móvil -->
                 <div class="flex lg:hidden items-center gap-2.5 shrink-0">
                     <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-neon to-brand-neonPink flex items-center justify-center p-1">
                         <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-full w-auto object-contain">
@@ -359,7 +343,7 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                     <span class="font-black text-sm tracking-tight">FE 4:18</span>
                 </div>
 
-                <!-- Cintillo Próximo Programa Integrado -->
+                <!-- Cintillo Próximo Programa -->
                 <a id="cintillo-whatsapp-link" href="#" target="_blank" rel="noopener noreferrer"
                    class="hidden sm:flex items-center gap-3 px-4 py-1.5 rounded-full bg-zinc-100/80 dark:bg-zinc-900/80 border border-zinc-200/80 dark:border-zinc-800 hover:border-brand-neon/50 transition-all text-xs min-w-0">
                     <span class="inline-flex items-center gap-1.5 font-black text-[10px] uppercase tracking-wider text-emerald-500 shrink-0">
@@ -374,44 +358,43 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                     <span id="cintillo-program-time" class="font-mono font-black text-brand-neon shrink-0">00:00:00</span>
                 </a>
 
-<!-- Acciones derecha + Redes Sociales -->
-<div class="flex items-center gap-2 shrink-0">
-    <!-- Iconos sociales (visibles desde móvil hasta escritorio) -->
-    <div class="flex items-center gap-1.5 mr-1">
-        <a href="https://www.facebook.com/radioonlinefe418" target="_blank" rel="noopener noreferrer" title="Facebook"
-           class="w-8 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-blue-600 hover:text-white transition-all">
-            <i class="fa-brands fa-facebook-f text-xs"></i>
-        </a>
-        <a href="https://www.instagram.com/radiofe418/" target="_blank" rel="noopener noreferrer" title="Instagram"
-           class="w-8 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:text-white transition-all">
-            <i class="fa-brands fa-instagram text-sm"></i>
-        </a>
-        <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" rel="noopener noreferrer" title="YouTube"
-           class="w-8 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-red-600 hover:text-white transition-all">
-            <i class="fa-brands fa-youtube text-xs"></i>
-        </a>
-        <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" rel="noopener noreferrer" title="Canal de WhatsApp"
-           class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-all">
-            <i class="fa-brands fa-whatsapp text-sm"></i>
-        </a>
-        <a href="https://t.me/radiofe418" target="_blank" rel="noopener noreferrer" title="Telegram"
-           class="hidden sm:flex w-8 h-8 rounded-full bg-sky-500/15 text-sky-500 hover:bg-sky-500 hover:text-white items-center justify-center transition-all">
-            <i class="fa-brands fa-telegram text-sm"></i>
-        </a>
-    </div>
+                <!-- Acciones Derecha -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex items-center gap-1.5 mr-1">
+                        <a href="https://www.facebook.com/radioonlinefe418" target="_blank" rel="noopener noreferrer" title="Facebook"
+                           class="w-8 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-blue-600 hover:text-white transition-all">
+                            <i class="fa-brands fa-facebook-f text-xs"></i>
+                        </a>
+                        <a href="https://www.instagram.com/radiofe418/" target="_blank" rel="noopener noreferrer" title="Instagram"
+                           class="w-8 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:text-white transition-all">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" rel="noopener noreferrer" title="YouTube"
+                           class="w-8 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center text-zinc-600 dark:text-zinc-300 hover:bg-red-600 hover:text-white transition-all">
+                            <i class="fa-brands fa-youtube text-xs"></i>
+                        </a>
+                        <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" rel="noopener noreferrer" title="Canal de WhatsApp"
+                           class="w-8 h-8 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-all">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </a>
+                        <a href="https://t.me/radiofe418" target="_blank" rel="noopener noreferrer" title="Telegram"
+                           class="hidden sm:flex w-8 h-8 rounded-full bg-sky-500/15 text-sky-500 hover:bg-sky-500 hover:text-white items-center justify-center transition-all">
+                            <i class="fa-brands fa-telegram text-sm"></i>
+                        </a>
+                    </div>
 
-    <div class="hidden sm:block h-5 w-px bg-zinc-300/60 dark:bg-zinc-700/60 mx-1"></div>
+                    <div class="hidden sm:block h-5 w-px bg-zinc-300/60 dark:bg-zinc-700/60 mx-1"></div>
 
-    <button id="donate-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-neonPink/10 text-brand-neonPink hover:bg-brand-neonPink hover:text-white border border-brand-neonPink/30 text-xs font-extrabold transition-all">
-        <i class="fa-solid fa-heart text-[11px]"></i> Apoyar
-    </button>
-    <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="w-9 h-9 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center hover:scale-105 transition-transform">
-        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
-    </button>
-    <button id="share-btn" type="button" aria-label="Compartir radio" class="w-9 h-9 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center hover:scale-105 transition-transform">
-        <i class="fa-solid fa-share-nodes text-sm"></i>
-    </button>
-</div>
+                    <button id="donate-btn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-brand-neonPink/10 text-brand-neonPink hover:bg-brand-neonPink hover:text-white border border-brand-neonPink/30 text-xs font-extrabold transition-all">
+                        <i class="fa-solid fa-heart text-[11px]"></i> Apoyar
+                    </button>
+                    <button id="theme-toggle" type="button" aria-label="Cambiar tema" class="w-9 h-9 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center hover:scale-105 transition-transform">
+                        <i id="theme-icon" class="fa-solid fa-moon text-sm"></i>
+                    </button>
+                    <button id="share-btn" type="button" aria-label="Compartir radio" class="w-9 h-9 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 flex items-center justify-center hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-share-nodes text-sm"></i>
+                    </button>
+                </div>
             </header>
 
             <!-- TICKER MÚSICA 2026 -->
@@ -434,16 +417,16 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
             <!-- CONTENIDO PRINCIPAL -->
             <main id="inicio" class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-10">
 
-                <!-- HERO REPRODUCTOR (Estilo Spotify / Apple Music Now Playing) -->
+                <!-- HERO REPRODUCTOR -->
                 <section class="relative overflow-hidden rounded-3xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel p-6 sm:p-8 shadow-2xl">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                         <!-- Carátula Hero -->
                         <div class="md:col-span-5 lg:col-span-4 flex justify-center">
                             <div id="sonic_art_container" class="hero-art-wrap relative w-56 h-56 sm:w-64 sm:h-64 md:w-full md:aspect-square max-w-[280px] rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-                                <img id="track-cover" src="img/caratula.png" alt="Carátula" class="w-full h-full object-cover">
+                                <img id="track-cover" src="img/caratula.png" alt="Carátula" class="w-full h-full object-cover" decoding="async">
                                 <div class="absolute bottom-3 left-3 flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider">
                                     <span id="signal-dot" class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                    <span id="signal-status">Al Aire</span>
+                                    <span id="signal-status" aria-live="polite">Al Aire</span>
                                 </div>
                             </div>
                         </div>
@@ -458,14 +441,14 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                                     <i class="fa-solid fa-headphones text-brand-neonPink"></i>
                                     <span id="sonic_listeners">0</span> oyentes
                                 </span>
-                                <span id="signal-bitrate" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-zinc-200/60 dark:bg-zinc-800/80 text-zinc-500">#radiofe418</span>
+                                <span id="signal-bitrate" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-bold bg-zinc-200/60 dark:bg-zinc-800/80 text-zinc-500">64k AAC</span>
                                 <button id="reconnect-btn" type="button" class="hidden px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-amber-500/20 text-amber-500 hover:bg-amber-500 hover:text-black transition-all">
                                     <i class="fa-solid fa-rotate-right mr-1"></i> Reconectar
                                 </button>
                             </div>
 
                             <div>
-                                <h2 id="sonic_title" class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight">Radio FE 4:18</h2>
+                                <h2 id="sonic_title" aria-live="polite" class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-zinc-900 dark:text-white leading-tight">Radio FE 4:18</h2>
                                 <p id="sonic_artist" class="text-brand-neon font-bold text-sm sm:text-base mt-1.5 tracking-wide uppercase">Sonando por todo lo alto</p>
                             </div>
 
@@ -476,43 +459,48 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                                 </a>
                             </div>
 
-                            <!-- Botones Acción Hero -->
-<!-- Síguenos en Redes Sociales -->
-<div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-3 border-t border-zinc-200/50 dark:border-zinc-800/60">
-    <span class="text-[10px] font-black uppercase tracking-widest text-zinc-400 mr-1">Síguenos:</span>
-    <a href="https://www.facebook.com/radioonlinefe418" target="_blank" rel="noopener noreferrer"
-       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800/70 hover:bg-blue-600 hover:text-white text-[11px] font-bold transition-all">
-        <i class="fa-brands fa-facebook-f"></i> Facebook
-    </a>
-    <a href="https://www.instagram.com/radiofe418/" target="_blank" rel="noopener noreferrer"
-       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800/70 hover:bg-gradient-to-r hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:text-white text-[11px] font-bold transition-all">
-        <i class="fa-brands fa-instagram"></i> Instagram
-    </a>
-    <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" rel="noopener noreferrer"
-       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800/70 hover:bg-red-600 hover:text-white text-[11px] font-bold transition-all">
-        <i class="fa-brands fa-youtube"></i> YouTube
-    </a>
-    <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" rel="noopener noreferrer"
-       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white text-[11px] font-bold transition-all">
-        <i class="fa-brands fa-whatsapp"></i> WhatsApp
-    </a>
-    <a href="https://t.me/radiofe418" target="_blank" rel="noopener noreferrer"
-       class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-500 hover:bg-sky-500 hover:text-white text-[11px] font-bold transition-all">
-        <i class="fa-brands fa-telegram"></i> Telegram
-    </a>
-</div>
-                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
-                                <button id="hero-play-btn" type="button" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-brand-neon to-cyan-400 hover:brightness-110 text-black font-black text-sm uppercase tracking-wider flex items-center gap-2.5 shadow-lg shadow-brand-neon/25 active:scale-95 transition-all">
+                            <!-- Botones Acción Principales (Primero) -->
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+                                <button id="hero-play-btn" type="button" class="px-7 py-3.5 rounded-full hover:brightness-110 font-black text-sm uppercase tracking-wider flex items-center gap-2.5 shadow-lg shadow-brand-neon/25 active:scale-95 transition-all">
                                     <i id="hero-play-icon" class="fa-solid fa-play"></i> <span id="hero-play-label">Escuchar en Vivo</span>
                                 </button>
                                 <a href="https://wa.me/584225183677?text=Hola,%20un%20saludo%20Director.%20Estoy%20sintonizando%20Radio%20FE%204:18." target="_blank" rel="noopener noreferrer"
                                    class="px-5 py-3.5 rounded-full bg-zinc-200/80 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 transition-all">
                                     <i class="fa-brands fa-whatsapp text-base"></i> Cabina en Vivo
                                 </a>
+                                <button id="share-track-btn" type="button"
+                                   class="px-4 py-3.5 rounded-full bg-zinc-200/70 dark:bg-zinc-800/80 hover:bg-brand-neon hover:text-black text-xs font-extrabold uppercase tracking-wider flex items-center gap-2 transition-all">
+                                    <i class="fa-solid fa-music"></i> Compartir Tema
+                                </button>
                                 <button type="button" onclick="document.getElementById('donate-btn')?.click()"
                                    class="sm:hidden px-4 py-3.5 rounded-full bg-brand-neonPink/15 text-brand-neonPink text-xs font-extrabold uppercase tracking-wider flex items-center gap-2">
                                     <i class="fa-solid fa-heart"></i> Apoyar
                                 </button>
+                            </div>
+
+                            <!-- Redes Sociales -->
+                            <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-3 border-t border-zinc-200/50 dark:border-zinc-800/60">
+                                <span class="text-[10px] font-black uppercase tracking-widest text-zinc-400 mr-1">Síguenos:</span>
+                                <a href="https://www.facebook.com/radioonlinefe418" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800/70 hover:bg-blue-600 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-facebook-f"></i> Facebook
+                                </a>
+                                <a href="https://www.instagram.com/radiofe418/" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800/70 hover:bg-gradient-to-r hover:from-amber-500 hover:via-pink-600 hover:to-purple-600 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-instagram"></i> Instagram
+                                </a>
+                                <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-200/60 dark:bg-zinc-800/70 hover:bg-red-600 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-youtube"></i> YouTube
+                                </a>
+                                <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                                </a>
+                                <a href="https://t.me/radiofe418" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sky-500/15 text-sky-500 hover:bg-sky-500 hover:text-white text-[11px] font-bold transition-all">
+                                    <i class="fa-brands fa-telegram"></i> Telegram
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -520,7 +508,6 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
 
                 <!-- GRID CENTRAL: TOP 5 + RECIÉN SONADAS -->
                 <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <!-- TOP 5 MUSICAL -->
                     <div id="top5" class="lg:col-span-7 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
                         <div class="flex items-center justify-between mb-5">
                             <div>
@@ -531,75 +518,69 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                             </div>
                         </div>
                         <div class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60">
-                            <!-- Item 1 -->
                             <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                                 <span class="w-6 text-center text-lg font-black text-brand-neon">1</span>
-                                <img src="img/top5/IMAGEN1.png" alt="QUIEN ES" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow">
+                                <img src="img/top5/IMAGEN1.png" alt="QUIEN ES" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
                                 <div class="flex-1 min-w-0">
                                     <h5 class="font-bold text-sm truncate group-hover:text-brand-neon transition-colors">QUIEN ES</h5>
                                     <p class="text-xs text-zinc-500 truncate">Samu Robles</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20QUIEN%20ES%20-%20Samu%20Robles" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
                                     <a href="https://youtu.be/htKBWVSeuB8?si=plfRmNtvwyntz0BN" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
                                 </div>
                             </div>
-                            <!-- Item 2 -->
                             <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                                 <span class="w-6 text-center text-lg font-black text-brand-neonPink">2</span>
-                                <img src="img/top5/IMAGEN2.png" alt="TE ALABO" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow">
+                                <img src="img/top5/IMAGEN2.png" alt="TE ALABO" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
                                 <div class="flex-1 min-w-0">
                                     <h5 class="font-bold text-sm truncate group-hover:text-brand-neonPink transition-colors">TE ALABO</h5>
                                     <p class="text-xs text-zinc-500 truncate">Eliezer Boyer</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20TE%20ALABO%20-%20Eliezer%20Boyer" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
                                     <a href="https://youtu.be/loTTDwfBo3M?si=FUijLasznjGb8HbJ" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
                                 </div>
                             </div>
-                            <!-- Item 3 -->
                             <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                                 <span class="w-6 text-center text-lg font-black text-zinc-400">3</span>
-                                <img src="img/top5/IMAGEN3.png" alt="Mil Veces" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow">
+                                <img src="img/top5/IMAGEN3.png" alt="Mil Veces" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
                                 <div class="flex-1 min-w-0">
                                     <h5 class="font-bold text-sm truncate">Mil Veces</h5>
                                     <p class="text-xs text-zinc-500 truncate">Eliud Marin</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20Mil%20Veces%20-%20Eliud%20Marin" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
                                     <a href="https://youtu.be/bMQzPtCLbjA?si=txgh1SNd3GOcM1Hc" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
                                 </div>
                             </div>
-                            <!-- Item 4 -->
                             <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                                 <span class="w-6 text-center text-lg font-black text-zinc-400">4</span>
-                                <img src="img/top5/IMAGEN4.png" alt="JUGUETES ROTOS" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow">
+                                <img src="img/top5/IMAGEN4.png" alt="JUGUETES ROTOS" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
                                 <div class="flex-1 min-w-0">
                                     <h5 class="font-bold text-sm truncate">JUGUETES ROTOS</h5>
                                     <p class="text-xs text-zinc-500 truncate">Evan Craft</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20JUGUETES%20ROTOS%20-%20Evan%20Craft" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
                                     <a href="https://youtu.be/cYMcE-zlur8?si=dgA4oqb_zqFyliew" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
                                 </div>
                             </div>
-                            <!-- Item 5 -->
                             <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
                                 <span class="w-6 text-center text-lg font-black text-zinc-400">5</span>
-                                <img src="img/top5/IMAGEN5.png" alt="VALE LA PENA" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow">
+                                <img src="img/top5/IMAGEN5.png" alt="VALE LA PENA" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
                                 <div class="flex-1 min-w-0">
                                     <h5 class="font-bold text-sm truncate">VALE LA PENA</h5>
                                     <p class="text-xs text-zinc-500 truncate">Living</p>
                                 </div>
                                 <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20VALE%20LA%20PENA%20-%20Living" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
                                     <a href="https://youtu.be/ZDyzh8nnnKc?si=NA8VS0tCWyiWiMmx" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- RECIÉN SONADAS -->
                     <div class="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
                         <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-200/60 dark:border-zinc-800/60">
                             <h3 class="text-base font-black tracking-tight flex items-center gap-2">
@@ -616,7 +597,6 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
 
                 <!-- PARRILLA DE PROGRAMACIÓN + DIRECTIVA -->
                 <section id="parrilla" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <!-- Parrilla -->
                     <div class="lg:col-span-8 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
                         <div class="flex items-center justify-between">
                             <div>
@@ -625,11 +605,10 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                             </div>
                             <span class="px-2.5 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800 text-[10px] font-mono font-bold text-brand-neonPink uppercase">VET</span>
                         </div>
-                        <div id="tabs-container" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+                        <div id="tabs-container" role="tablist" aria-label="Días de programación" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
                         <div id="schedule-container" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
                     </div>
 
-                    <!-- Directiva -->
                     <div class="lg:col-span-4 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
                         <div>
                             <h3 class="text-lg font-black tracking-tight">Directiva</h3>
@@ -638,7 +617,7 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                         <div class="flex flex-col gap-3">
                             <div class="p-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-800/50 flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <img src="img/directiva/director.webp" alt="Eliaquin Marín" class="w-11 h-11 rounded-full object-cover shrink-0">
+                                    <img src="img/directiva/director.webp" alt="Eliaquin Marín" class="w-11 h-11 rounded-full object-cover shrink-0" loading="lazy" decoding="async">
                                     <div class="min-w-0">
                                         <h5 class="text-sm font-bold truncate">Eliaquin Marín</h5>
                                         <p class="text-[10px] font-bold text-brand-neon uppercase">Director General</p>
@@ -648,7 +627,7 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                             </div>
                             <div class="p-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-800/50 flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <img src="img/directiva/administradora.webp" alt="Damiana Meza" class="w-11 h-11 rounded-full object-cover shrink-0">
+                                    <img src="img/directiva/administradora.webp" alt="Damiana Meza" class="w-11 h-11 rounded-full object-cover shrink-0" loading="lazy" decoding="async">
                                     <div class="min-w-0">
                                         <h5 class="text-sm font-bold truncate">Damiana Meza</h5>
                                         <p class="text-[10px] font-bold text-purple-400 uppercase">Administración</p>
@@ -658,7 +637,7 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                             </div>
                             <div class="p-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-800/50 flex items-center justify-between gap-3">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <img src="img/directiva/vozoficial.webp" alt="Andrea Moreno" class="w-11 h-11 rounded-full object-cover shrink-0">
+                                    <img src="img/directiva/vozoficial.webp" alt="Andrea Moreno" class="w-11 h-11 rounded-full object-cover shrink-0" loading="lazy" decoding="async">
                                     <div class="min-w-0">
                                         <h5 class="text-sm font-bold truncate">Andrea Moreno</h5>
                                         <p class="text-[10px] font-bold text-brand-neonPink uppercase">Voz Oficial</p>
@@ -727,7 +706,6 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
 
                 <!-- COMUNIDAD: WHATSAPP & ENVÍO DE DEMOS -->
                 <section id="comunidad" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <!-- Contacto Cabina -->
                     <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
                         <h3 class="text-base font-black tracking-tight mb-4 flex items-center gap-2">
                             <i class="fa-solid fa-comment-dots text-brand-neon"></i> Comunícate con Cabina
@@ -765,7 +743,6 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                         <div id="success-message" class="hidden mt-3 p-2.5 rounded-xl bg-green-500/20 text-green-500 text-center font-bold text-xs uppercase">¡Abriendo WhatsApp!</div>
                     </div>
 
-                    <!-- Envío de Demos -->
                     <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
                         <div class="flex items-center justify-between gap-2 mb-4">
                             <div>
@@ -787,7 +764,6 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
 
                 <!-- ALIADOS & NOTAS -->
                 <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <!-- Aliados -->
                     <div id="aliados" class="lg:col-span-7 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
                         <div class="flex items-center justify-between gap-3 mb-5">
                             <div>
@@ -801,7 +777,6 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                         <div id="aliados-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
                     </div>
 
-                    <!-- Notas & Lanzamientos -->
                     <div id="notas" class="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
                         <h3 class="text-lg font-black tracking-tight mb-4 flex items-center gap-2">
                             <i class="fa-solid fa-newspaper text-brand-neonPink"></i> Notas &amp; Lanzamientos
@@ -832,8 +807,8 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                             <p class="text-[11px] mt-1">Estación Cristiana Digital • Barinas, Venezuela.</p>
                         </div>
                         <div class="flex justify-center">
-                            <a href="//www.dmca.com/Protection/Status.aspx?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe" title="DMCA.com Protection Status" class="dmca-badge">
-                                <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe" alt="DMCA.com Protection Status" class="h-5 w-auto">
+                            <a href="https://www.dmca.com/Protection/Status.aspx?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe" target="_blank" rel="noopener noreferrer" title="DMCA.com Protection Status" class="dmca-badge">
+                                <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe" alt="DMCA.com Protection Status" class="h-5 w-auto" loading="lazy">
                             </a>
                         </div>
                         <div class="md:text-right">
@@ -846,10 +821,9 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
         </div>
     </div>
 
-    <!-- DOCK REPRODUCTOR FIJO INFERIOR (Estilo Spotify / YouTube Music) -->
-    <div class="fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-zinc-950/90 glass-panel border-t border-zinc-200/80 dark:border-zinc-800/80 px-4 sm:px-6 py-2.5 lg:py-3">
+    <!-- DOCK REPRODUCTOR FIJO INFERIOR -->
+    <div class="dock-bar fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-zinc-950/90 glass-panel border-t border-zinc-200/80 dark:border-zinc-800/80 px-4 sm:px-6 py-2.5 lg:py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            <!-- Mini Info -->
             <div class="flex items-center gap-3 min-w-0 flex-1 max-w-xs">
                 <img id="dock-cover" src="img/caratula.png" alt="Carátula" class="w-11 h-11 rounded-lg object-cover shrink-0 shadow">
                 <div class="min-w-0">
@@ -858,16 +832,14 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                 </div>
             </div>
 
-<!-- Centro: Play/Pause + Visualizador (Visible en móvil y escritorio) -->
-<div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
-    <canvas id="visualizer" class="block w-16 sm:w-28 h-7 sm:h-8 opacity-95"></canvas>
-    <button id="play-btn" type="button" aria-label="Reproducir o pausar" class="w-11 h-11 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-transform shadow-lg">
-        <i id="play-icon" class="fa-solid fa-play text-base ml-0.5"></i>
-    </button>
-</div>
+            <div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+                <canvas id="visualizer" class="block w-16 sm:w-28 h-7 sm:h-8 opacity-95"></canvas>
+                <button id="play-btn" type="button" aria-label="Reproducir o pausar" class="w-11 h-11 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-transform shadow-lg">
+                    <i id="play-icon" class="fa-solid fa-play text-base ml-0.5"></i>
+                </button>
+            </div>
 
-            <!-- Derecha: Sleep Timer + Volumen -->
-            <div class="hidden md:flex items-center justify-end gap-4 flex-1 max-w-xs">
+            <div class="hidden md:flex items-center justify-end gap-3 flex-1 max-w-sm">
                 <div class="flex items-center gap-1" role="group" aria-label="Sleep timer">
                     <button type="button" data-sleep="15" class="sleep-btn px-2 py-1 rounded-md font-mono text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink hover:text-white transition-colors">15m</button>
                     <button type="button" data-sleep="30" class="sleep-btn px-2 py-1 rounded-md font-mono text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink hover:text-white transition-colors">30m</button>
@@ -875,14 +847,16 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                     <button id="sleep-cancel" type="button" class="hidden px-2 py-1 rounded-md font-mono text-[10px] font-bold bg-red-500/15 text-red-400 hover:bg-red-500 hover:text-white">✕</button>
                     <span id="sleep-countdown" class="font-mono text-[10px] font-black text-brand-neonPink ml-1"></span>
                 </div>
-                <div class="flex items-center gap-2 w-24">
-                    <i class="fa-solid fa-volume-high text-xs text-zinc-500"></i>
+                <div class="flex items-center gap-2 w-28">
+                    <button id="mute-btn" type="button" aria-label="Silenciar o activar audio" class="text-zinc-500 hover:text-brand-neon transition-colors">
+                        <i id="mute-icon" class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
                     <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volumen" class="w-full">
                 </div>
             </div>
         </div>
-        <!-- Nav Móvil Compacta debajo del Dock -->
-        <nav class="lg:hidden flex items-center justify-around pt-2 mt-2 border-t border-zinc-200/50 dark:border-zinc-800/50 text-zinc-500">
+
+        <nav class="lg:hidden flex items-center justify-around pt-2 mt-2 border-t border-zinc-200/50 dark:border-zinc-800/50 text-zinc-500" aria-label="Navegación móvil">
             <a href="#inicio" class="flex flex-col items-center text-brand-neon text-[10px] font-bold"><i class="fa-solid fa-house text-xs mb-0.5"></i>Inicio</a>
             <a href="#top5" class="flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-crown text-xs mb-0.5"></i>Top 5</a>
             <a href="#parrilla" class="flex flex-col items-center text-[10px] font-bold"><i class="fa-solid fa-calendar-days text-xs mb-0.5"></i>Horarios</a>
@@ -891,8 +865,11 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
         </nav>
     </div>
 
+    <!-- TOAST DE CONFIRMACIÓN -->
+    <div id="toast-msg" role="status" aria-live="polite" class="toast-msg px-4 py-2 rounded-full bg-zinc-900 text-white text-xs font-bold shadow-xl border border-brand-neon/40"></div>
+
     <!-- AUDIO -->
-    <audio id="audio-player" src="https://guri.tepuyserver.net/8032/64kbps.acc" preload="auto" crossorigin="anonymous"></audio>
+    <audio id="audio-player" src="https://guri.tepuyserver.net/8032/64kbps.acc" preload="none" crossorigin="anonymous"></audio>
 
     <!-- MODAL PWA -->
     <div id="install-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
@@ -912,7 +889,7 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
     <!-- MODAL DONACIONES -->
     <div id="donate-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
         <div class="bg-brand-lightCard dark:bg-brand-card w-full max-w-sm rounded-3xl p-6 border border-zinc-200 dark:border-zinc-800 shadow-2xl relative">
-            <button id="close-donate" type="button" class="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-white"><i class="fa-solid fa-times"></i></button>
+            <button id="close-donate" type="button" aria-label="Cerrar" class="absolute top-4 right-4 text-zinc-400 hover:text-zinc-600 dark:hover:text-white"><i class="fa-solid fa-times"></i></button>
             <div class="text-center">
                 <div class="w-16 h-16 bg-brand-neonPink/20 text-brand-neonPink rounded-2xl flex items-center justify-center mx-auto mb-4">
                     <i class="fa-solid fa-hand-holding-heart text-2xl"></i>
@@ -934,7 +911,7 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js" defer></script>
 
-    <!-- NÚCLEO UNIFICADO DE RADIO FE 4:18 -->
+    <!-- NÚCLEO UNIFICADO + ADAPTACIÓN CROMÁTICA ÚNICA -->
     <script>
     (() => {
         const RADIO_URL = "https://radiofe418.vercel.app/";
@@ -999,16 +976,36 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
             currentStreamUrl: STREAM_64,
             ultimaCancion: "",
             cacheCaratulas: {},
+            paletteCache: new Map(),
+            lastPaletteSrc: "",
             deferredPrompt: null,
             audioCtx: null,
             analyser: null,
             dataArray: null,
             audioReady: false,
-            lockedSrc: ""
+            lastVolume: 0.8
         };
 
         const $ = (id) => document.getElementById(id);
         const audio = $("audio-player");
+
+        const escapeHtml = (s = "") => String(s)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;");
+
+        const safeUrl = (u = "") => /^https?:\/\//i.test(u) ? u : "#";
+
+        const showToast = (msg) => {
+            const el = $("toast-msg");
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add("show");
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => el.classList.remove("show"), 2400);
+        };
 
         const normalizar = (txt = "") => txt
             .replace(/\.(mp3|wav|aac|ogg|m4a|flac)$/gi, "")
@@ -1022,7 +1019,105 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
             return !!n && AUDIOS_INSTITUCIONALES.some(k => n.includes(normalizar(k)));
         };
 
-        // Sincroniza textos y carátula tanto en Hero como en Dock Inferior
+        // EXTRACCIÓN CROMÁTICA UNIFICADA
+        const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+        const hex = ([r, g, b]) => "#" + [r, g, b].map(x => clamp(x).toString(16).padStart(2, "0")).join("");
+        const rgba = ([r, g, b], a) => `rgba(${clamp(r)}, ${clamp(g)}, ${clamp(b)}, ${a})`;
+        const luma = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+        const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+        function ensureContrast(rgb, minL, maxL) {
+            let out = [...rgb];
+            const cur = luma(out);
+            if (cur < minL) out = mix(out, [255, 255, 255], Math.min(0.85, (minL - cur) / 180));
+            if (cur > maxL) out = mix(out, [0, 0, 0], Math.min(0.85, (cur - maxL) / 180));
+            return out;
+        }
+
+        function sampleCover(img) {
+            const c = document.createElement("canvas");
+            const ctx = c.getContext("2d", { willReadFrequently: true });
+            c.width = 40; c.height = 40;
+            ctx.drawImage(img, 0, 0, 40, 40);
+            const d = ctx.getImageData(0, 0, 40, 40).data;
+            const bins = new Map();
+            for (let i = 0; i < d.length; i += 16) {
+                if (d[i + 3] < 100) continue;
+                const rgb = [d[i], d[i + 1], d[i + 2]];
+                const k = rgb.map(n => Math.round(n / 24)).join(",");
+                const slot = bins.get(k) || { n: 0, sum: [0, 0, 0] };
+                const max = Math.max(...rgb), min = Math.min(...rgb);
+                const sat = max === 0 ? 0 : (max - min) / max;
+                slot.n += 1 + sat * 1.6;
+                slot.sum[0] += rgb[0]; slot.sum[1] += rgb[1]; slot.sum[2] += rgb[2];
+                bins.set(k, slot);
+            }
+            const palette = [...bins.values()].sort((a, b) => b.n - a.n).map(b => b.sum.map(v => v / (b.n / 1.4)));
+            if (!palette.length) return null;
+            const c1 = palette[0];
+            const c2 = palette.find(x => dist(x, c1) > 55) || palette[1] || c1;
+            const c3 = palette.find(x => dist(x, c1) > 35 && dist(x, c2) > 35) || c2;
+            const byLuma = [...palette].sort((a, b) => luma(a) - luma(b));
+            return { c1, c2, c3, darkest: byLuma[0], lightest: byLuma[byLuma.length - 1] };
+        }
+
+        function applyPalette(pal) {
+            if (!pal) return;
+            const root = document.documentElement.style;
+            const isDark = document.documentElement.classList.contains("dark");
+            const v1 = ensureContrast(pal.c1, isDark ? 95 : 40, isDark ? 235 : 190);
+            const v2 = ensureContrast(pal.c2, isDark ? 95 : 40, isDark ? 235 : 190);
+            const v3 = ensureContrast(pal.c3, isDark ? 120 : 50, isDark ? 245 : 210);
+            const bgDark = mix(pal.darkest, [0, 0, 0], 0.45);
+            const surfDark = mix(pal.darkest, pal.c1, 0.25);
+            const bgLight = mix(pal.lightest, pal.c1, 0.22);
+            const surfLight = mix(pal.lightest, pal.c2, 0.14);
+
+            root.setProperty("--art-1", hex(v1));
+            root.setProperty("--art-2", hex(v2));
+            root.setProperty("--art-3", hex(v3));
+            root.setProperty("--art-bg", hex(isDark ? bgDark : bgLight));
+            root.setProperty("--art-surface", hex(isDark ? surfDark : surfLight));
+            root.setProperty("--art-border", rgba(v1, 0.42));
+            root.setProperty("--art-glow", rgba(v2, 0.35));
+            root.setProperty("--art-ink-1", luma(v1) > 145 ? "#09090b" : "#ffffff");
+
+            const viz = $("visualizer");
+            if (viz) viz.dataset.coverColor = hex(v3);
+
+            const meta = $("meta-theme-color");
+            if (meta) meta.setAttribute("content", hex(isDark ? bgDark : bgLight));
+        }
+
+        function adaptPaletteFromUrl(src) {
+            if (!src) return;
+            state.lastPaletteSrc = src;
+            if (state.paletteCache.has(src)) return applyPalette(state.paletteCache.get(src));
+
+            const runProbe = (url, triedProxy) => {
+                const img = new Image();
+                img.crossOrigin = "anonymous";
+                img.onload = () => {
+                    try {
+                        const pal = sampleCover(img);
+                        if (pal) { state.paletteCache.set(src, pal); applyPalette(pal); }
+                    } catch (_) {
+                        if (!triedProxy && /^https?:\/\//i.test(url)) {
+                            runProbe(`https://wsrv.nl/?url=${encodeURIComponent(url)}&w=160&output=png`, true);
+                        }
+                    }
+                };
+                img.onerror = () => {
+                    if (!triedProxy && /^https?:\/\//i.test(url) && !url.includes("wsrv.nl")) {
+                        runProbe(`https://wsrv.nl/?url=${encodeURIComponent(url)}&w=160&output=png`, true);
+                    }
+                };
+                img.src = url;
+            };
+            runProbe(src, false);
+        }
+
         function setTrackUI(titulo, artista) {
             if ($("sonic_title")) $("sonic_title").textContent = titulo;
             if ($("sonic_artist")) $("sonic_artist").textContent = artista;
@@ -1033,10 +1128,10 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
         function setCoverUI(url) {
             const probe = new Image();
             probe.onload = () => {
-                state.lockedSrc = url;
                 if ($("track-cover")) $("track-cover").src = url;
                 if ($("dock-cover")) $("dock-cover").src = url;
                 if ($("ambient-background")) $("ambient-background").style.backgroundImage = `url('${url}')`;
+                adaptPaletteFromUrl(url);
                 if ("mediaSession" in navigator) {
                     navigator.mediaSession.metadata = new MediaMetadata({
                         title: $("sonic_title")?.textContent || "Radio FE 4:18",
@@ -1053,8 +1148,21 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
         function updateThemeUI(isDark) {
             document.documentElement.classList.toggle("dark", isDark);
             if ($("theme-icon")) $("theme-icon").className = isDark ? "fa-solid fa-sun text-yellow-400 text-sm" : "fa-solid fa-moon text-zinc-700 text-sm";
-            if ($("meta-theme-color")) $("meta-theme-color").setAttribute("content", isDark ? "#09090b" : "#f4f4f5");
             localStorage.setItem("theme", isDark ? "dark" : "light");
+            if (state.lastPaletteSrc && state.paletteCache.has(state.lastPaletteSrc)) {
+                applyPalette(state.paletteCache.get(state.lastPaletteSrc));
+            }
+        }
+
+        function updateVolumeUI(val) {
+            const pct = `${Math.round(val * 100)}%`;
+            document.documentElement.style.setProperty("--vol-pct", pct);
+            const icon = $("mute-icon");
+            if (icon) {
+                icon.className = val === 0
+                    ? "fa-solid fa-volume-xmark text-xs text-brand-neonPink"
+                    : val < 0.5 ? "fa-solid fa-volume-low text-xs" : "fa-solid fa-volume-high text-xs";
+            }
         }
 
         // AUDIO Y VISUALIZADOR
@@ -1084,7 +1192,7 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
             if (!audio) return false;
             initVisualizer();
             if (state.audioCtx?.state === "suspended") await state.audioCtx.resume().catch(() => {});
-            if (forceReload || !audio.currentSrc) audio.src = `${state.currentStreamUrl}?t=${Date.now()}`;
+            if (forceReload || !audio.currentSrc) audio.src = state.currentStreamUrl;
             try {
                 await audio.play();
                 setPlayIcon(true);
@@ -1101,71 +1209,61 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
             else { audio.pause(); setPlayIcon(false); }
         }
 
-function drawVisualizer() {
-    requestAnimationFrame(drawVisualizer);
-    const canvas = $("visualizer");
-    if (!canvas) return;
+        function drawVisualizer() {
+            requestAnimationFrame(drawVisualizer);
+            if (document.hidden) return;
+            const canvas = $("visualizer");
+            if (!canvas) return;
 
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
-    if (w === 0 || h === 0) return;
+            const w = canvas.clientWidth, h = canvas.clientHeight;
+            if (w === 0 || h === 0) return;
+            if (canvas.width !== w) canvas.width = w;
+            if (canvas.height !== h) canvas.height = h;
 
-    if (canvas.width !== w) canvas.width = w;
-    if (canvas.height !== h) canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, w, h);
 
-    const ctx = canvas.getContext("2d");
-    ctx.clearRect(0, 0, w, h);
+            const isPlaying = audio && !audio.paused;
+            let hasSignal = false;
+            if (isPlaying && state.audioReady && state.analyser && state.dataArray) {
+                state.analyser.getByteFrequencyData(state.dataArray);
+                for (let i = 0; i < state.dataArray.length; i++) {
+                    if (state.dataArray[i] > 2) { hasSignal = true; break; }
+                }
+            }
 
-    const isPlaying = audio && !audio.paused;
-    let hasSignal = false;
+            const bars = w < 80 ? 8 : 14;
+            const gap = w < 80 ? 2 : 3;
+            const barW = Math.max(2, (w - (bars - 1) * gap) / bars);
+            const color = canvas.dataset.coverColor
+                || getComputedStyle(document.documentElement).getPropertyValue("--art-3").trim()
+                || "#06b6d4";
 
-    if (isPlaying && state.audioReady && state.analyser && state.dataArray) {
-        state.analyser.getByteFrequencyData(state.dataArray);
-        for (let i = 0; i < state.dataArray.length; i++) {
-            if (state.dataArray[i] > 2) { hasSignal = true; break; }
-        }
-    }
+            ctx.fillStyle = color;
+            const t = performance.now() / 1000;
 
-    const bars = w < 80 ? 8 : 14;
-    const gap = w < 80 ? 2 : 3;
-    const barW = Math.max(2, (w - (bars - 1) * gap) / bars);
-    const color = canvas.dataset.coverColor
-        || getComputedStyle(document.documentElement).getPropertyValue("--art-3").trim()
-        || getComputedStyle(document.documentElement).getPropertyValue("--art-1").trim()
-        || "#06b6d4";
-
-    ctx.fillStyle = color;
-    const t = performance.now() / 1000;
-
-    for (let i = 0; i < bars; i++) {
-        let ratio = 0.14; // Reposo mínimo cuando está en pausa
-
-        if (isPlaying) {
-            if (hasSignal) {
-                const idx = Math.floor((i / bars) * (state.dataArray.length * 0.7));
-                ratio = Math.max(0.18, state.dataArray[idx] / 255);
-            } else {
-                // Respaldo dinámico si el navegador bloquea FFT por CORS en el stream
-                const wave = Math.sin(t * 7 + i * 0.9) * 0.35 + Math.cos(t * 4.3 + i * 1.4) * 0.25;
-                ratio = Math.max(0.18, Math.min(0.95, 0.5 + wave));
+            for (let i = 0; i < bars; i++) {
+                let ratio = 0.14;
+                if (isPlaying) {
+                    if (hasSignal) {
+                        const idx = Math.floor((i / bars) * (state.dataArray.length * 0.7));
+                        ratio = Math.max(0.18, state.dataArray[idx] / 255);
+                    } else {
+                        const wave = Math.sin(t * 7 + i * 0.9) * 0.35 + Math.cos(t * 4.3 + i * 1.4) * 0.25;
+                        ratio = Math.max(0.18, Math.min(0.95, 0.5 + wave));
+                    }
+                }
+                const bh = Math.max(4, ratio * h);
+                const x = i * (barW + gap);
+                const y = (h - bh) / 2;
+                ctx.beginPath();
+                if (ctx.roundRect) ctx.roundRect(x, y, barW, bh, 99);
+                else ctx.rect(x, y, barW, bh);
+                ctx.fill();
             }
         }
 
-        const bh = Math.max(4, ratio * h);
-        const x = i * (barW + gap);
-        const y = (h - bh) / 2;
-
-        ctx.beginPath();
-        if (ctx.roundRect) {
-            ctx.roundRect(x, y, barW, bh, 99);
-        } else {
-            ctx.rect(x, y, barW, bh);
-        }
-        ctx.fill();
-    }
-}
-
-        // BÚSQUEDA DE CARÁTULA VERIFICADA
+        // CARÁTULAS Y SONICPANEL
         async function resolverCaratula(titulo, artista) {
             if (state.programaEnVivo) return setCoverUI(state.programaEnVivo.img || CARATULA_DEFAULT);
             if (esInstitucional(titulo) || esInstitucional(artista)) return setCoverUI(CARATULA_DEFAULT);
@@ -1182,10 +1280,7 @@ function drawVisualizer() {
                 const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(`${artista} ${titulo}`.trim())}&media=music&entity=song&limit=1`);
                 const data = await res.json();
                 const art = data.results?.[0]?.artworkUrl100?.replace("100x100bb", "600x600bb");
-                if (art) {
-                    state.cacheCaratulas[cacheKey] = art;
-                    return setCoverUI(art);
-                }
+                if (art) { state.cacheCaratulas[cacheKey] = art; return setCoverUI(art); }
             } catch (_) {}
 
             try {
@@ -1202,6 +1297,7 @@ function drawVisualizer() {
         }
 
         async function pollSonicPanel() {
+            if (document.hidden) return;
             try {
                 const res = await fetch(SONIC_INFO_URL, { cache: "no-store" });
                 if (!res.ok) return;
@@ -1217,8 +1313,7 @@ function drawVisualizer() {
                 }
 
                 const rawTitle = (data.title || "").trim();
-                if (!rawTitle || state.programaEnVivo) return;
-                if (rawTitle === state.ultimaCancion) return;
+                if (!rawTitle || state.programaEnVivo || rawTitle === state.ultimaCancion) return;
                 state.ultimaCancion = rawTitle;
 
                 if (esInstitucional(rawTitle)) {
@@ -1239,7 +1334,7 @@ function drawVisualizer() {
             } catch (_) {}
         }
 
-        // HISTORIAL
+        // HISTORIAL SANITIZADO
         function initHistoryObserver() {
             const raw = $("sonic_history"), out = $("historial-canciones-display");
             if (!raw || !out) return;
@@ -1258,11 +1353,11 @@ function drawVisualizer() {
                             <div class="flex items-center gap-3 min-w-0">
                                 <span class="text-xs font-black w-5 text-center ${idx === 0 ? "text-brand-neon" : "text-zinc-400"}">0${idx + 1}</span>
                                 <div class="min-w-0">
-                                    <p class="font-bold text-xs truncate">${titulo}</p>
-                                    <p class="text-[10px] text-zinc-500 uppercase truncate">${artista}</p>
+                                    <p class="font-bold text-xs truncate">${escapeHtml(titulo)}</p>
+                                    <p class="text-[10px] text-zinc-500 uppercase truncate">${escapeHtml(artista)}</p>
                                 </div>
                             </div>
-                            <a href="${wa}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 flex items-center justify-center rounded-full bg-green-500/15 text-green-500 hover:bg-green-500 hover:text-white shrink-0 transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                            <a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 flex items-center justify-center rounded-full bg-green-500/15 text-green-500 hover:bg-green-500 hover:text-white shrink-0 transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
                         </div>`;
                 }).join("");
             };
@@ -1272,7 +1367,7 @@ function drawVisualizer() {
 
         // PARRILLA Y CONTEO REGRESIVO
         const toMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
-        const fmt12 = (hhmm) => { let [h, m] = hhmm.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${ap}`; };
+        const fmt12 = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; return `${String(h % 12 || 12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${ap}`; };
 
         function renderSchedule(dayIndex) {
             const box = $("schedule-container");
@@ -1286,17 +1381,17 @@ function drawVisualizer() {
             box.innerHTML = list.map(p => {
                 const live = now.getDay() === dayIndex && nowMin >= toMin(p.horaInicio) && nowMin < toMin(p.horaFin);
                 const wa = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`Hola! Estoy en sintonía de ${p.nombre}`)}`;
-                const yt = p.youtube ? `<a href="${p.youtube}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-red-600/10 text-red-500 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>` : "";
+                const yt = p.youtube ? `<a href="${safeUrl(p.youtube)}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-red-600/10 text-red-500 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>` : "";
                 return `
                     <div class="p-2.5 rounded-2xl border ${live ? "bg-brand-neonPink/10 border-brand-neonPink" : "bg-zinc-100/50 dark:bg-zinc-800/40 border-transparent"} flex items-center justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
-                            <img src="${p.img || CARATULA_DEFAULT}" class="w-11 h-11 rounded-xl object-cover shrink-0" onerror="this.src='${CARATULA_DEFAULT}'">
+                            <img src="${escapeHtml(p.img || CARATULA_DEFAULT)}" alt="${escapeHtml(p.nombre)}" class="w-11 h-11 rounded-xl object-cover shrink-0" loading="lazy" onerror="this.src='${CARATULA_DEFAULT}'">
                             <div class="min-w-0">
                                 <div class="text-[10px] font-mono text-zinc-500">${fmt12(p.horaInicio)} - ${fmt12(p.horaFin)} ${live ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-brand-neonPink text-white text-[8px] font-black">AL AIRE</span>' : ""}</div>
-                                <div class="text-xs sm:text-sm font-bold truncate">${p.nombre}</div>
+                                <div class="text-xs sm:text-sm font-bold truncate">${escapeHtml(p.nombre)}</div>
                             </div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">${yt}<a href="${wa}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-green-600/10 text-green-500 hover:bg-green-600 hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a></div>
+                        <div class="flex items-center gap-1.5 shrink-0">${yt}<a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-green-600/10 text-green-500 hover:bg-green-600 hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a></div>
                     </div>`;
             }).join("");
         }
@@ -1345,11 +1440,11 @@ function drawVisualizer() {
             if (!grid) return;
             grid.innerHTML = ALIADOS.map(a => {
                 const hasUrl = Boolean(a.enlace);
-                const ctaUrl = hasUrl ? a.enlace : `https://wa.me/${WA_CABINA}?text=${encodeURIComponent("Hola, quiero reservar un espacio publicitario en Radio FE 4:18.")}`;
+                const ctaUrl = hasUrl ? safeUrl(a.enlace) : `https://wa.me/${WA_CABINA}?text=${encodeURIComponent("Hola, quiero reservar un espacio publicitario en Radio FE 4:18.")}`;
                 return `
                     <a href="${ctaUrl}" target="_blank" rel="noopener noreferrer" class="group flex flex-col p-2.5 bg-zinc-100/60 dark:bg-zinc-800/40 rounded-2xl hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-all">
-                        <img src="${a.imagen}" alt="${a.nombre}" class="w-full h-24 object-cover rounded-xl mb-2" onerror="this.src='${CARATULA_DEFAULT}'">
-                        <h5 class="font-bold text-xs truncate">${a.nombre}</h5>
+                        <img src="${escapeHtml(a.imagen)}" alt="${escapeHtml(a.nombre)}" class="w-full h-24 object-cover rounded-xl mb-2" loading="lazy" onerror="this.src='${CARATULA_DEFAULT}'">
+                        <h5 class="font-bold text-xs truncate">${escapeHtml(a.nombre)}</h5>
                         <span class="text-[10px] font-black uppercase text-brand-neon mt-0.5">${hasUrl ? "Visitar →" : "Cotizar →"}</span>
                     </a>`;
             }).join("");
@@ -1380,7 +1475,7 @@ function drawVisualizer() {
             setInterval(tick, 6000);
         }
 
-        // NOTICIAS Y TICKERS
+        // NOTICIAS SANITIZADAS Y TICKERS
         async function loadNotas() {
             const box = $("contenedor-noticia"), ticker = $("rss-ticker");
             try {
@@ -1392,8 +1487,8 @@ function drawVisualizer() {
                         const postsRes = await fetch(`${WP_API}/posts?categories=${catId}&per_page=8&_embed=1`);
                         if (postsRes.ok) {
                             items = (await postsRes.json()).map(p => ({
-                                title: p.title?.rendered || "Sin título",
-                                link: p.link,
+                                title: (p.title?.rendered || "Sin título").replace(/<[^>]*>/g, ""),
+                                link: safeUrl(p.link),
                                 img: p._embedded?.["wp:featuredmedia"]?.[0]?.source_url || ""
                             }));
                         }
@@ -1404,13 +1499,13 @@ function drawVisualizer() {
                         const img = p.img ? `https://wsrv.nl/?url=${encodeURIComponent(p.img)}` : "";
                         return `
                             <article class="group p-3 rounded-2xl bg-zinc-100/60 dark:bg-zinc-800/40 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors">
-                                ${img ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-xl mb-2.5 aspect-video"><img src="${img}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"></a>` : ""}
-                                <h4 class="font-bold text-sm leading-snug group-hover:text-brand-neonPink transition-colors"><a href="${p.link}" target="_blank" rel="noopener noreferrer">${p.title}</a></h4>
+                                ${img ? `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="block overflow-hidden rounded-xl mb-2.5 aspect-video"><img src="${escapeHtml(img)}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy"></a>` : ""}
+                                <h4 class="font-bold text-sm leading-snug group-hover:text-brand-neonPink transition-colors"><a href="${p.link}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a></h4>
                             </article>`;
                     }).join("");
                 }
                 if (ticker && items.length) {
-                    const html = items.map(p => `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold hover:text-brand-neon whitespace-nowrap">${p.title} <span class="mx-3 text-zinc-400">✦</span></a>`).join("");
+                    const html = items.map(p => `<a href="${p.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold hover:text-brand-neon whitespace-nowrap">${escapeHtml(p.title)} <span class="mx-3 text-zinc-400">✦</span></a>`).join("");
                     ticker.innerHTML = html + html;
                 }
             } catch (_) {
@@ -1429,7 +1524,7 @@ function drawVisualizer() {
             ];
             const paint = (items) => {
                 const list = items?.length ? items : fallback;
-                const chunk = list.map(it => `<a href="${it.link || '#'}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 whitespace-nowrap hover:text-brand-neon transition-colors"><i class="fa-solid fa-music text-[11px] text-brand-neonPink"></i><span class="text-brand-neonPink font-extrabold">${it.source}:</span> <span>${it.title}</span></a>`).join("");
+                const chunk = list.map(it => `<a href="${safeUrl(it.link)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 whitespace-nowrap hover:text-brand-neon transition-colors"><i class="fa-solid fa-music text-[11px] text-brand-neonPink"></i><span class="text-brand-neonPink font-extrabold">${escapeHtml(it.source)}:</span> <span>${escapeHtml(it.title)}</span></a>`).join("");
                 ticker.innerHTML = chunk + chunk;
             };
             try {
@@ -1439,7 +1534,7 @@ function drawVisualizer() {
             } catch (_) { paint(fallback); }
         }
 
-        // SUPABASE + FORMULARIOS
+        // FORMULARIOS
         function initForms() {
             const form = $("whatsapp-contact-form");
             let sb = null;
@@ -1460,7 +1555,7 @@ function drawVisualizer() {
                 if (sb) sb.rpc("incrementar_contador", { row_id: type }).catch(() => {});
                 const text = `📻 *RADIO FE 4:18*\n📌 *${type.toUpperCase()}*\n👤 *${name}*\n\n"${message}"`;
                 $("success-message")?.classList.remove("hidden");
-                window.open(`https://wa.me/${WA_CABINA}?text=${encodeURIComponent(text)}`, "_blank");
+                window.open(`https://wa.me/${WA_CABINA}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
                 form.reset();
                 setTimeout(() => $("success-message")?.classList.add("hidden"), 2500);
             });
@@ -1517,7 +1612,7 @@ function drawVisualizer() {
                 if (!audio) return;
                 clearTimeout(retryTimer);
                 setSignal("Reconectando", "bg-amber-400 animate-pulse", false);
-                audio.src = `${state.currentStreamUrl}?r=${Date.now()}`;
+                audio.src = state.currentStreamUrl;
                 audio.play().catch(() => scheduleRetry());
             };
             const scheduleRetry = () => {
@@ -1567,7 +1662,7 @@ function drawVisualizer() {
 
         // GLOBALES ORACIÓN
         window.enviarOracionWhatsapp = (horaBloque) => {
-            window.open(`https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`¡Hola Radio FE 4:18! Me uno al Plan de Oración 6-3-9 (${horaBloque}). Sintonizo en vivo: ${RADIO_URL}`)}`, "_blank");
+            window.open(`https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`¡Hola Radio FE 4:18! Me uno al Plan de Oración 6-3-9 (${horaBloque}). Sintonizo en vivo: ${RADIO_URL}`)}`, "_blank", "noopener,noreferrer");
         };
         window.descargarRecordatorio = (hora, titulo) => {
             const d = new Date();
@@ -1578,37 +1673,80 @@ function drawVisualizer() {
             a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
             a.download = `alarma_oracion_${hora}.ics`;
             a.click();
+            showToast("Recordatorio descargado");
         };
 
         // INIT
         document.addEventListener("DOMContentLoaded", () => {
             updateThemeUI(document.documentElement.classList.contains("dark"));
+            setCoverUI(CARATULA_DEFAULT);
+
             $("theme-toggle")?.addEventListener("click", () => updateThemeUI(!document.documentElement.classList.contains("dark")));
-            $("share-btn")?.addEventListener("click", async () => {
-                const text = "¡Estoy escuchando Radio FE 4:18 desde Barinas, Venezuela! Sonando por todo lo alto.";
+
+            const sharePayload = async (customText) => {
                 try {
-                    if (navigator.share) await navigator.share({ title: "Radio FE 4:18", text, url: RADIO_URL });
-                    else { await navigator.clipboard.writeText(`${text} ${RADIO_URL}`); alert("¡Enlace copiado!"); }
+                    if (navigator.share) await navigator.share({ title: "Radio FE 4:18", text: customText, url: RADIO_URL });
+                    else { await navigator.clipboard.writeText(`${customText} ${RADIO_URL}`); showToast("¡Enlace copiado!"); }
                 } catch (_) {}
+            };
+
+            $("share-btn")?.addEventListener("click", () =>
+                sharePayload("¡Estoy escuchando Radio FE 4:18 desde Barinas, Venezuela! Sonando por todo lo alto.")
+            );
+
+            $("share-track-btn")?.addEventListener("click", () => {
+                const title = $("sonic_title")?.textContent || "Radio FE 4:18";
+                const artist = $("sonic_artist")?.textContent || "En Vivo";
+                sharePayload(`Estoy escuchando "${title}" - ${artist} en Radio FE 4:18.`);
             });
+
             $("donate-btn")?.addEventListener("click", () => { $("donate-modal")?.classList.remove("hidden"); $("donate-modal")?.classList.add("flex"); });
             $("close-donate")?.addEventListener("click", () => { $("donate-modal")?.classList.add("hidden"); $("donate-modal")?.classList.remove("flex"); });
-            if ($("footer-year")) $("footer-year").textContent = new Date().getFullYear();
+            if ($("footer-year")) $("footer-year").textContent = String(new Date().getFullYear());
 
-            if (audio && $("volume-slider")) audio.volume = Number($("volume-slider").value);
+            const volSlider = $("volume-slider");
+            if (audio && volSlider) {
+                audio.volume = Number(volSlider.value);
+                state.lastVolume = audio.volume || 0.8;
+                updateVolumeUI(audio.volume);
+            }
             $("play-btn")?.addEventListener("click", togglePlayback);
             $("hero-play-btn")?.addEventListener("click", togglePlayback);
-            $("volume-slider")?.addEventListener("input", (e) => { if (audio) audio.volume = Number(e.target.value); });
+            volSlider?.addEventListener("input", (e) => {
+                const v = Number(e.target.value);
+                if (audio) { audio.volume = v; audio.muted = v === 0; }
+                if (v > 0) state.lastVolume = v;
+                updateVolumeUI(v);
+            });
+            $("mute-btn")?.addEventListener("click", () => {
+                if (!audio || !volSlider) return;
+                if (audio.volume > 0) {
+                    state.lastVolume = audio.volume;
+                    audio.volume = 0;
+                    volSlider.value = "0";
+                } else {
+                    const restore = state.lastVolume || 0.8;
+                    audio.volume = restore;
+                    volSlider.value = String(restore);
+                }
+                updateVolumeUI(audio.volume);
+            });
 
             const tabs = $("tabs-container"), dias = ["DO", "LU", "MA", "MI", "JU", "VI", "SA"], today = new Date().getDay();
             if (tabs) {
                 dias.forEach((lbl, idx) => {
                     const btn = document.createElement("button");
                     btn.type = "button";
+                    btn.setAttribute("role", "tab");
+                    btn.setAttribute("aria-selected", String(idx === today));
                     btn.textContent = lbl;
                     btn.className = `px-3.5 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 ${idx === today ? "bg-brand-neon text-black" : "bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700"}`;
                     btn.onclick = () => {
-                        [...tabs.children].forEach(b => b.className = "px-3.5 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700");
+                        [...tabs.children].forEach(b => {
+                            b.setAttribute("aria-selected", "false");
+                            b.className = "px-3.5 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700";
+                        });
+                        btn.setAttribute("aria-selected", "true");
                         btn.className = "px-3.5 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 bg-brand-neon text-black";
                         renderSchedule(idx);
                     };
@@ -1624,6 +1762,8 @@ function drawVisualizer() {
             setInterval(syncLiveAndCountdown, 1000);
             pollSonicPanel();
             setInterval(pollSonicPanel, 15000);
+            document.addEventListener("visibilitychange", () => { if (!document.hidden) pollSonicPanel(); });
+
             initHistoryObserver();
             initRotator();
             initForms();
@@ -1631,367 +1771,8 @@ function drawVisualizer() {
             initSignalAndSleep();
             loadNotas();
             drawVisualizer();
-
-            startStream(true).then(ok => {
-                if (!ok) {
-                    const unlock = async () => {
-                        if (await startStream(true)) {
-                            window.removeEventListener("pointerdown", unlock);
-                            window.removeEventListener("keydown", unlock);
-                        }
-                    };
-                    window.addEventListener("pointerdown", unlock, { passive: true });
-                    window.addEventListener("keydown", unlock, { passive: true });
-                }
-            });
         });
     })();
     </script>
-<script>
-(() => {
-    const COVER_IDS = ["track-cover", "dock-cover"];
-    const FALLBACK = {
-        primary: [6, 182, 212],     // #06b6d4
-        secondary: [236, 72, 153],  // #ec4899
-        accent: [34, 211, 238]      // #22d3ee
-    };
-    const colorCache = new Map();
-    let lastProcessedSrc = "";
-
-    const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
-    const rgbStr = ([r, g, b]) => `rgb(${clamp(r)}, ${clamp(g)}, ${clamp(b)})`;
-    const rgbaStr = ([r, g, b], a) => `rgba(${clamp(r)}, ${clamp(g)}, ${clamp(b)}, ${a})`;
-
-    function boostSaturation(r, g, b, targetSat = 0.58, minL = 0.36, maxL = 0.72) {
-        r /= 255; g /= 255; b /= 255;
-        const max = Math.max(r, g, b), min = Math.min(r, g, b);
-        let h = 0, s = 0, l = (max + min) / 2;
-
-        if (max !== min) {
-            const d = max - min;
-            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-            switch (max) {
-                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
-                case g: h = (b - r) / d + 2; break;
-                case b: h = (r - g) / d + 4; break;
-            }
-            h /= 6;
-        }
-
-        s = Math.max(s, targetSat);
-        l = Math.max(minL, Math.min(maxL, l));
-
-        const hue2rgb = (p, q, t) => {
-            if (t < 0) t += 1;
-            if (t > 1) t -= 1;
-            if (t < 1 / 6) return p + (q - p) * 6 * t;
-            if (t < 1 / 2) return q;
-            if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
-            return p;
-        };
-        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-        const p = 2 * l - q;
-        return [
-            hue2rgb(p, q, h + 1 / 3) * 255,
-            hue2rgb(p, q, h) * 255,
-            hue2rgb(p, q, h - 1 / 3) * 255
-        ];
-    }
-
-    function distSq(a, b) {
-        return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
-    }
-
-    function extractPaletteFromImage(img) {
-        const canvas = document.createElement("canvas");
-        const ctx = canvas.getContext("2d", { willReadFrequently: true });
-        canvas.width = 48;
-        canvas.height = 48;
-        ctx.drawImage(img, 0, 0, 48, 48);
-
-        const { data } = ctx.getImageData(0, 0, 48, 48);
-        const buckets = new Map();
-
-        for (let i = 0; i < data.length; i += 16) {
-            const a = data[i + 3];
-            if (a < 128) continue;
-            const r = data[i], g = data[i + 1], b = data[i + 2];
-            const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-            if (lum < 22 || lum > 238) continue;
-
-            const key = `${Math.round(r / 28)},${Math.round(g / 28)},${Math.round(b / 28)}`;
-            const entry = buckets.get(key) || { count: 0, r: 0, g: 0, b: 0 };
-            entry.count++;
-            entry.r += r; entry.g += g; entry.b += b;
-            buckets.set(key, entry);
-        }
-
-        const sorted = [...buckets.values()]
-            .sort((x, y) => y.count - x.count)
-            .map(e => [e.r / e.count, e.g / e.count, e.b / e.count]);
-
-        if (!sorted.length) return FALLBACK;
-
-        const primary = sorted[0];
-        const secondary = sorted.find(c => distSq(c, primary) > 3500) || sorted[1] || FALLBACK.secondary;
-        const accent = sorted.find(c => distSq(c, primary) > 2200 && distSq(c, secondary) > 2200) || primary;
-
-        return { primary, secondary, accent };
-    }
-
-    function applyPalette(palette) {
-        const root = document.documentElement.style;
-        const p = boostSaturation(palette.primary[0], palette.primary[1], palette.primary[2], 0.62, 0.42, 0.72);
-        const s = boostSaturation(palette.secondary[0], palette.secondary[1], palette.secondary[2], 0.58, 0.40, 0.70);
-        const ac = boostSaturation(palette.accent[0], palette.accent[1], palette.accent[2], 0.70, 0.50, 0.78);
-
-        root.setProperty("--cover-primary", rgbStr(p));
-        root.setProperty("--cover-secondary", rgbStr(s));
-        root.setProperty("--cover-accent", rgbStr(ac));
-        root.setProperty("--cover-glow", rgbaStr(p, 0.28));
-        root.setProperty("--cover-surface-tint", rgbaStr(p, 0.09));
-
-        // Visualizador del Dock inferior si existe
-        const viz = document.getElementById("visualizer");
-        if (viz) viz.dataset.coverColor = rgbStr(ac);
-
-        // Meta theme-color en móvil
-        const metaTheme = document.getElementById("meta-theme-color");
-        if (metaTheme && !document.documentElement.classList.contains("dark")) {
-            metaTheme.setAttribute("content", rgbStr(p));
-        }
-    }
-
-    function adaptFromSrc(rawSrc) {
-        if (!rawSrc || rawSrc === lastProcessedSrc) return;
-        lastProcessedSrc = rawSrc;
-
-        if (colorCache.has(rawSrc)) {
-            applyPalette(colorCache.get(rawSrc));
-            return;
-        }
-
-        const probe = new Image();
-        probe.crossOrigin = "anonymous";
-        probe.onload = () => {
-            try {
-                const palette = extractPaletteFromImage(probe);
-                colorCache.set(rawSrc, palette);
-                applyPalette(palette);
-            } catch (_) {
-                applyPalette(FALLBACK);
-            }
-        };
-        probe.onerror = () => {
-            // Reintento con proxy de imágenes si la URL externa bloquea CORS en Canvas
-            if (/^https?:\/\//i.test(rawSrc) && !rawSrc.includes("wsrv.nl")) {
-                const proxied = `https://wsrv.nl/?url=${encodeURIComponent(rawSrc)}&w=128&output=png`;
-                const p2 = new Image();
-                p2.crossOrigin = "anonymous";
-                p2.onload = () => {
-                    try {
-                        const palette = extractPaletteFromImage(p2);
-                        colorCache.set(rawSrc, palette);
-                        applyPalette(palette);
-                    } catch (_) {
-                        applyPalette(FALLBACK);
-                    }
-                };
-                p2.onerror = () => applyPalette(FALLBACK);
-                p2.src = proxied;
-            } else {
-                applyPalette(FALLBACK);
-            }
-        };
-        probe.src = rawSrc;
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-        const observer = new MutationObserver((mutations) => {
-            for (const m of mutations) {
-                if (m.type === "attributes" && m.attributeName === "src") {
-                    adaptFromSrc(m.target.getAttribute("src"));
-                }
-            }
-        });
-
-        COVER_IDS.forEach((id) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            observer.observe(el, { attributes: true, attributeFilter: ["src"] });
-            if (el.getAttribute("src")) adaptFromSrc(el.getAttribute("src"));
-        });
-    });
-})();
-</script>
-<script>
-(() => {
-    const COVERS = ["track-cover", "dock-cover"];
-    const cache = new Map();
-    let lastSrc = "";
-
-    const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
-    const hex = ([r, g, b]) =>
-        "#" + [r, g, b].map((x) => clamp(x).toString(16).padStart(2, "0")).join("");
-    const rgba = ([r, g, b], a) => `rgba(${clamp(r)}, ${clamp(g)}, ${clamp(b)}, ${a})`;
-    const luma = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-
-    function mix(a, b, t) {
-        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-    }
-
-    function ensureContrast(rgb, targetMinLuma, targetMaxLuma) {
-        let out = [...rgb];
-        const cur = luma(out);
-        if (cur < targetMinLuma) out = mix(out, [255, 255, 255], Math.min(0.85, (targetMinLuma - cur) / 180));
-        if (cur > targetMaxLuma) out = mix(out, [0, 0, 0], Math.min(0.85, (cur - targetMaxLuma) / 180));
-        return out;
-    }
-
-    function sampleCover(img) {
-        const c = document.createElement("canvas");
-        const ctx = c.getContext("2d", { willReadFrequently: true });
-        c.width = 40;
-        c.height = 40;
-        ctx.drawImage(img, 0, 0, 40, 40);
-
-        const d = ctx.getImageData(0, 0, 40, 40).data;
-        const bins = new Map();
-
-        for (let i = 0; i < d.length; i += 16) {
-            if (d[i + 3] < 100) continue;
-            const rgb = [d[i], d[i + 1], d[i + 2]];
-            const k = rgb.map((n) => Math.round(n / 24)).join(",");
-            const slot = bins.get(k) || { n: 0, sum: [0, 0, 0], sat: 0 };
-            const max = Math.max(...rgb), min = Math.min(...rgb);
-            const sat = max === 0 ? 0 : (max - min) / max;
-            slot.n += 1 + sat * 1.6;
-            slot.sum[0] += rgb[0];
-            slot.sum[1] += rgb[1];
-            slot.sum[2] += rgb[2];
-            bins.set(k, slot);
-        }
-
-        const palette = [...bins.values()]
-            .sort((a, b) => b.n - a.n)
-            .map((b) => b.sum.map((v) => v / (b.n / 1.4)));
-
-        if (!palette.length) return null;
-
-        const c1 = palette[0];
-        const c2 = palette.find((x) => dist(x, c1) > 55) || palette[1] || c1;
-        const c3 = palette.find((x) => dist(x, c1) > 35 && dist(x, c2) > 35) || c2;
-
-        // Ordenar por luminosidad para fondos oscuros/claros reales de la carátula
-        const byLuma = [...palette].sort((a, b) => luma(a) - luma(b));
-        const darkest = byLuma[0];
-        const lightest = byLuma[byLuma.length - 1];
-
-        return { c1, c2, c3, darkest, lightest };
-    }
-
-    function applyTheme(pal) {
-        if (!pal) return;
-        const root = document.documentElement.style;
-        const isDark = document.documentElement.classList.contains("dark");
-
-        // Colores vivos directos de la carátula con piso mínimo de legibilidad
-        const v1 = ensureContrast(pal.c1, isDark ? 95 : 40, isDark ? 235 : 190);
-        const v2 = ensureContrast(pal.c2, isDark ? 95 : 40, isDark ? 235 : 190);
-        const v3 = ensureContrast(pal.c3, isDark ? 120 : 50, isDark ? 245 : 210);
-
-        const bgDark = mix(pal.darkest, [0, 0, 0], 0.45);
-        const surfDark = mix(pal.darkest, pal.c1, 0.25);
-        const bgLight = mix(pal.lightest, pal.c1, 0.22);
-        const surfLight = mix(pal.lightest, pal.c2, 0.14);
-
-        root.setProperty("--art-1", hex(v1));
-        root.setProperty("--art-2", hex(v2));
-        root.setProperty("--art-3", hex(v3));
-        root.setProperty("--art-bg-dark", hex(bgDark));
-        root.setProperty("--art-surface-dark", hex(surfDark));
-        root.setProperty("--art-bg-light", hex(bgLight));
-        root.setProperty("--art-surface-light", hex(surfLight));
-        root.setProperty("--art-border", rgba(v1, 0.42));
-        root.setProperty("--art-glow", rgba(v2, 0.35));
-        root.setProperty("--art-ink-on-1", luma(v1) > 145 ? "#09090b" : "#ffffff");
-        root.setProperty("--art-ink-on-2", luma(v2) > 145 ? "#09090b" : "#ffffff");
-
-        const viz = document.getElementById("visualizer");
-        if (viz) viz.dataset.coverColor = hex(v3);
-
-        const meta = document.getElementById("meta-theme-color");
-        if (meta) meta.setAttribute("content", hex(isDark ? bgDark : bgLight));
-    }
-
-    function loadAndApply(src) {
-        if (!src) return;
-        if (cache.has(src)) {
-            applyTheme(cache.get(src));
-            return;
-        }
-
-        const runProbe = (url, triedProxy) => {
-            const img = new Image();
-            img.crossOrigin = "anonymous";
-            img.onload = () => {
-                try {
-                    const pal = sampleCover(img);
-                    if (pal) {
-                        cache.set(src, pal);
-                        applyTheme(pal);
-                    }
-                } catch (_) {
-                    if (!triedProxy && /^https?:\/\//i.test(url)) {
-                        runProbe(`https://wsrv.nl/?url=${encodeURIComponent(url)}&w=160&output=png`, true);
-                    }
-                }
-            };
-            img.onerror = () => {
-                if (!triedProxy && /^https?:\/\//i.test(url) && !url.includes("wsrv.nl")) {
-                    runProbe(`https://wsrv.nl/?url=${encodeURIComponent(url)}&w=160&output=png`, true);
-                }
-            };
-            img.src = url;
-        };
-
-        runProbe(src, false);
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-        const obs = new MutationObserver((muts) => {
-            for (const m of muts) {
-                if (m.attributeName === "src") {
-                    const src = m.target.getAttribute("src");
-                    if (src && src !== lastSrc) {
-                        lastSrc = src;
-                        loadAndApply(src);
-                    }
-                }
-            }
-        });
-
-        COVERS.forEach((id) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            obs.observe(el, { attributes: true, attributeFilter: ["src"] });
-            const cur = el.getAttribute("src");
-            if (cur) {
-                lastSrc = cur;
-                loadAndApply(cur);
-            }
-        });
-
-        // Re-calcular contraste al alternar modo claro/oscuro
-        const themeBtn = document.getElementById("theme-toggle");
-        themeBtn?.addEventListener("click", () => {
-            setTimeout(() => {
-                if (lastSrc && cache.has(lastSrc)) applyTheme(cache.get(lastSrc));
-            }, 30);
-        });
-    });
-})();
-</script>
 </body>
 </html>
