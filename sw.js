@@ -1,9 +1,10 @@
-const CACHE_NAME = 'radio-fe-v4';
+const CACHE_NAME = 'radio-fe-v5';
 
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './app.js',
+  './live-lock.js',
   './manifest.json',
   './img/logo.png',
   './img/caratula.png'
@@ -45,6 +46,7 @@ self.addEventListener('fetch', (e) => {
   const isAppShell =
     e.request.mode === 'navigate' ||
     url.endsWith('/app.js') ||
+    url.endsWith('/live-lock.js') ||
     url.endsWith('/index.html');
 
   if (isAppShell) {
