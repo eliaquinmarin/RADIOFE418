@@ -858,13 +858,13 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
                 </div>
             </div>
 
-            <!-- Centro: Play/Pause + Visualizador -->
-            <div class="flex items-center gap-4 shrink-0">
-                <canvas id="visualizer" class="hidden sm:block w-28 h-8 opacity-85"></canvas>
-                <button id="play-btn" type="button" aria-label="Reproducir o pausar" class="w-11 h-11 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-transform shadow-lg">
-                    <i id="play-icon" class="fa-solid fa-play text-base ml-0.5"></i>
-                </button>
-            </div>
+<!-- Centro: Play/Pause + Visualizador (Visible en móvil y escritorio) -->
+<div class="flex items-center gap-2.5 sm:gap-4 shrink-0">
+    <canvas id="visualizer" class="block w-16 sm:w-28 h-7 sm:h-8 opacity-95"></canvas>
+    <button id="play-btn" type="button" aria-label="Reproducir o pausar" class="w-11 h-11 rounded-full bg-zinc-900 dark:bg-white text-white dark:text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-transform shadow-lg">
+        <i id="play-icon" class="fa-solid fa-play text-base ml-0.5"></i>
+    </button>
+</div>
 
             <!-- Derecha: Sleep Timer + Volumen -->
             <div class="hidden md:flex items-center justify-end gap-4 flex-1 max-w-xs">
@@ -1101,30 +1101,69 @@ input[type="range"]#volume-slider:hover::-webkit-slider-thumb {
             else { audio.pause(); setPlayIcon(false); }
         }
 
-        function drawVisualizer() {
-            requestAnimationFrame(drawVisualizer);
-            const canvas = $("visualizer");
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-            const w = canvas.width = canvas.clientWidth;
-            const h = canvas.height = canvas.clientHeight;
-           const viz = $("visualizer");
-ctx.fillStyle = viz?.dataset.coverColor || getComputedStyle(document.documentElement).getPropertyValue("--art-3").trim();
+function drawVisualizer() {
+    requestAnimationFrame(drawVisualizer);
+    const canvas = $("visualizer");
+    if (!canvas) return;
 
-            const bars = 14, gap = 3;
-            const barW = (w - (bars - 1) * gap) / bars;
-const accentVar = getComputedStyle(document.documentElement).getPropertyValue("--cover-accent").trim();
-ctx.fillStyle = accentVar || "#06b6d4";
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (w === 0 || h === 0) return;
 
-            for (let i = 0; i < bars; i++) {
-                let val = 18;
-                if (state.audioReady && audio && !audio.paused && state.dataArray) {
-                    val = Math.max(18, state.dataArray[i % state.dataArray.length]);
-                }
-                const bh = (val / 255) * h;
-                ctx.fillRect(i * (barW + gap), (h - bh) / 2, barW, bh);
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, w, h);
+
+    const isPlaying = audio && !audio.paused;
+    let hasSignal = false;
+
+    if (isPlaying && state.audioReady && state.analyser && state.dataArray) {
+        state.analyser.getByteFrequencyData(state.dataArray);
+        for (let i = 0; i < state.dataArray.length; i++) {
+            if (state.dataArray[i] > 2) { hasSignal = true; break; }
+        }
+    }
+
+    const bars = w < 80 ? 8 : 14;
+    const gap = w < 80 ? 2 : 3;
+    const barW = Math.max(2, (w - (bars - 1) * gap) / bars);
+    const color = canvas.dataset.coverColor
+        || getComputedStyle(document.documentElement).getPropertyValue("--art-3").trim()
+        || getComputedStyle(document.documentElement).getPropertyValue("--art-1").trim()
+        || "#06b6d4";
+
+    ctx.fillStyle = color;
+    const t = performance.now() / 1000;
+
+    for (let i = 0; i < bars; i++) {
+        let ratio = 0.14; // Reposo mínimo cuando está en pausa
+
+        if (isPlaying) {
+            if (hasSignal) {
+                const idx = Math.floor((i / bars) * (state.dataArray.length * 0.7));
+                ratio = Math.max(0.18, state.dataArray[idx] / 255);
+            } else {
+                // Respaldo dinámico si el navegador bloquea FFT por CORS en el stream
+                const wave = Math.sin(t * 7 + i * 0.9) * 0.35 + Math.cos(t * 4.3 + i * 1.4) * 0.25;
+                ratio = Math.max(0.18, Math.min(0.95, 0.5 + wave));
             }
         }
+
+        const bh = Math.max(4, ratio * h);
+        const x = i * (barW + gap);
+        const y = (h - bh) / 2;
+
+        ctx.beginPath();
+        if (ctx.roundRect) {
+            ctx.roundRect(x, y, barW, bh, 99);
+        } else {
+            ctx.rect(x, y, barW, bh);
+        }
+        ctx.fill();
+    }
+}
 
         // BÚSQUEDA DE CARÁTULA VERIFICADA
         async function resolverCaratula(titulo, artista) {
