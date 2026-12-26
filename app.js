@@ -61,20 +61,41 @@
         "CONTEXTO MEDIA GROUP": "img/contexto.jpg",
         "DIRECTORIO UNISALUD": "img/unisalud.jpg",
         "MICRO": "img/diaadia.jpg",
+        "DIA A DIA CON SAMUEL BALAUSTRE": "img/diaadia.jpg",
+        "SAMUEL BALAUSTRE": "img/diaadia.jpg",
         "SERVIAUTOS RORAIMA": "img/roraima.jpg",
         "6AM": "img/oracion.jpg",
         "3PM": "img/oracion.jpg",
         "9PM": "img/oracion.jpg",
-        "CONCIENCIA": "img/CONCIENCIA.jpg"
+        "PLAN DE ORACION": "img/oracion.jpg",
+        "PLAN NACIONAL DE ORACION": "img/oracion.jpg",
+        "ORAR POR LAS FAMILIAS": "img/oracion.jpg",
+        "ORAR POR VENEZUELA": "img/oracion.jpg",
+        "ORAR POR LOS PASTORES Y LIDERES": "img/oracion.jpg",
+        "CONCIENCIA": "img/conciencia.jpg",
+        "IDENTIFICACION": "img/caratula.png",
+        "IDENTIFICACION RADIAL": "img/caratula.png"
     };
 
     const AUDIOS_INSTITUCIONALES = [
-        "24 HORAS AL AIRE", "BUENA VIBRA", "CONECTANDO CON TU RITMO",
-        "IDE-SUAVE", "IDE SUAVE", "SOMOS FE 418", "SOMOS FE 4:18",
-        "IDENTIFICACION", "TU ESTACION DIGITAL", "SWEEPERS", "SWEEPER",
-        "REPORTA SINTONIA", "SITIO WEB", "LA SENAL QUE NO SE DETIENE",
-        "LA SEÑAL QUE NO SE DETIENE", "AL RITMO DE TU JORNADA"
+        "24 HORAS AL AIRE",
+        "BUENA VIBRA",
+        "CONECTANDO CON TU RITMO",
+        "IDE SUAVE",
+        "SOMOS FE 418",
+        "SOMOS FE 4:18",
+        "IDENTIFICACION",
+        "IDENTIFICACION RADIAL",
+        "TU ESTACION DIGITAL",
+        "SWEEPERS",
+        "SWEEPER",
+        "REPORTA SINTONIA",
+        "SITIO WEB",
+        "LA SENAL QUE NO SE DETIENE",
+        "AL RITMO DE TU JORNADA"
     ];
+
+    const IDE_PATRON = /^IDE\s*\d+$/i;
 
     const ALIADOS = [
         { nombre: "CONTEXTO MEDIA GROUP", imagen: "img/partners/contexto.png", enlace: "https://www.contextomediagroup.com/" },
@@ -122,7 +143,7 @@
         showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
     };
 
-    const normalizar = (txt = "") => txt
+    const normalizar = (txt = "") => String(txt)
         .replace(/\.(mp3|wav|aac|ogg|m4a|flac)$/gi, "")
         .replace(/[_-]+/g, " ")
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -131,7 +152,65 @@
 
     const esInstitucional = (raw = "") => {
         const n = normalizar(raw);
-        return !!n && AUDIOS_INSTITUCIONALES.some(k => n.includes(normalizar(k)));
+        if (!n) return false;
+        const tokens = n.split(/\s+/);
+        if (tokens.some((t) => IDE_PATRON.test(t))) return true;
+        return AUDIOS_INSTITUCIONALES.some(k => n.includes(normalizar(k)));
+    };
+
+    const resolverMetaAudio = ({ titulo = "", artista = "", archivo = "" } = {}) => {
+        const entrada = normalizar(`${titulo} ${artista} ${archivo}`);
+        if (!entrada) {
+            return { categoria: "MUSICA", esInstitucional: false, cover: null };
+        }
+
+        // 1. Identificaciones radiales (ide1..ide6 o IDENTIFICACIÓN / IDENTIFICACIÓN RADIAL)
+        const tokens = entrada.split(/\s+/);
+        if (tokens.some((t) => IDE_PATRON.test(t)) || entrada.includes("IDENTIFICACION")) {
+            return {
+                categoria: "ID_RADIAL",
+                esInstitucional: true,
+                cover: CARATULA_DEFAULT
+            };
+        }
+
+        // 2. Plan Nacional de Oración (franjas y etiquetas exactas de RadioBOSS/RadioDJ)
+        if (/\b6\s*AM\b/.test(entrada) || entrada.includes("PASTORES Y LIDERES")) {
+            return { categoria: "ORACION", franja: "6AM", esInstitucional: false, cover: MAPA_AUDIOS["6AM"] };
+        }
+        if (/\b3\s*PM\b/.test(entrada) || entrada.includes("ORAR POR VENEZUELA")) {
+            return { categoria: "ORACION", franja: "3PM", esInstitucional: false, cover: MAPA_AUDIOS["3PM"] };
+        }
+        if (/\b9\s*PM\b/.test(entrada) || entrada.includes("9 00 PM") || entrada.includes("ORAR POR LAS FAMILIAS")) {
+            return { categoria: "ORACION", franja: "9PM", esInstitucional: false, cover: MAPA_AUDIOS["9PM"] };
+        }
+        if (entrada.includes("PLAN DE ORACION") || entrada.includes("PLAN NACIONAL DE ORACION")) {
+            return { categoria: "ORACION", franja: null, esInstitucional: false, cover: MAPA_AUDIOS["PLAN DE ORACION"] };
+        }
+
+        // 3. Microprogramas
+        if (entrada.includes("MICRO") || entrada.includes("SAMUEL BALAUSTRE")) {
+            return { categoria: "MICRO", esInstitucional: false, cover: MAPA_AUDIOS["MICRO"] };
+        }
+
+        // 4. Cápsulas CONCIENCIA
+        if (entrada.includes("CONCIENCIA")) {
+            return { categoria: "CONCIENCIA", esInstitucional: false, cover: MAPA_AUDIOS["CONCIENCIA"] };
+        }
+
+        // 5. Coincidencia directa en MAPA_AUDIOS (pautas / patrocinios)
+        for (const [clave, cover] of Object.entries(MAPA_AUDIOS)) {
+            if (entrada.includes(normalizar(clave))) {
+                return { categoria: "PAUTA", esInstitucional: false, cover };
+            }
+        }
+
+        // 6. Otros institucionales
+        if (esInstitucional(entrada)) {
+            return { categoria: "INSTITUCIONAL", esInstitucional: true, cover: CARATULA_DEFAULT };
+        }
+
+        return { categoria: "MUSICA", esInstitucional: false, cover: null };
     };
 
     // EXTRACCIÓN CROMÁTICA UNIFICADA
@@ -435,12 +514,10 @@
     // CARÁTULAS Y SONICPANEL
     async function resolverCaratula(titulo, artista) {
         if (state.programaEnVivo) return setCoverUI(state.programaEnVivo.img || CARATULA_DEFAULT);
-        if (esInstitucional(titulo) || esInstitucional(artista)) return setCoverUI(CARATULA_DEFAULT);
 
-        const upper = normalizar(titulo);
-        for (const key in MAPA_AUDIOS) {
-            if (upper.includes(normalizar(key))) return setCoverUI(MAPA_AUDIOS[key]);
-        }
+        const meta = resolverMetaAudio({ titulo, artista });
+        if (meta.esInstitucional) return setCoverUI(CARATULA_DEFAULT);
+        if (meta.cover) return setCoverUI(meta.cover);
 
         const cacheKey = `${artista}|${titulo}`.toLowerCase();
         if (state.cacheCaratulas[cacheKey]) return setCoverUI(state.cacheCaratulas[cacheKey]);
@@ -485,7 +562,8 @@
             if (!rawTitle || state.programaEnVivo || rawTitle === state.ultimaCancion) return;
             state.ultimaCancion = rawTitle;
 
-            if (esInstitucional(rawTitle)) {
+            const metaRaw = resolverMetaAudio({ titulo: rawTitle });
+            if (metaRaw.esInstitucional) {
                 setTrackUI("Radio FE 4:18", "Sonando por todo lo alto");
                 setCoverUI(CARATULA_DEFAULT);
                 return;
