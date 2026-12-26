@@ -201,56 +201,115 @@
             transform: scale(1.25);
         }
 :root {
-    --cover-primary: #06b6d4;
-    --cover-secondary: #ec4899;
-    --cover-accent: #22d3ee;
-    --cover-glow: rgba(6, 182, 212, 0.22);
-    --cover-surface-tint: rgba(6, 182, 212, 0.08);
+    /* Se sobrescriben al instante con los colores reales de la carátula */
+    --art-1: #06b6d4;
+    --art-2: #ec4899;
+    --art-3: #22d3ee;
+    --art-bg-dark: #071318;
+    --art-surface-dark: #0d222b;
+    --art-bg-light: #e6f6fa;
+    --art-surface-light: #f4fbfd;
+    --art-border: rgba(34, 211, 238, 0.35);
+    --art-glow: rgba(6, 182, 212, 0.32);
+    --art-ink-on-1: #041014;
+    --art-ink-on-2: #ffffff;
 }
 
-/* Fondo ambiental y halos dinámicos */
-#ambient-background {
-    box-shadow: inset 0 0 180px var(--cover-glow);
+/* Fondo base y superficies sin grises neutros */
+body {
+    background-color: var(--art-bg-light) !important;
+    transition: background-color 0.75s ease, color 0.5s ease;
+}
+html.dark body {
+    background-color: var(--art-bg-dark) !important;
 }
 
-/* Tarjetas, paneles glass y bordes adaptativos */
-.glass-panel {
-    border-color: color-mix(in srgb, var(--cover-primary) 24%, rgba(161, 161, 170, 0.25));
-    box-shadow: 0 20px 50px -20px var(--cover-glow);
-    transition: border-color 0.7s ease, box-shadow 0.7s ease, background-color 0.7s ease;
-}
-
-/* Títulos, enlaces activos y badges */
-#sonic_artist,
-#dock-artist,
-#cintillo-program-time {
-    color: var(--cover-primary) !important;
-    transition: color 0.7s ease;
-}
-
-#hero-play-btn {
-    background-image: linear-gradient(90deg, var(--cover-primary), var(--cover-accent)) !important;
-    box-shadow: 0 12px 30px -8px var(--cover-glow) !important;
-    transition: background-image 0.7s ease, box-shadow 0.7s ease, transform 0.2s ease;
-}
-
-/* Header y Dock inferior con tinte sutil de la carátula */
+aside,
 header.sticky,
-.fixed.bottom-0 {
-    border-color: color-mix(in srgb, var(--cover-primary) 28%, rgba(161, 161, 170, 0.25));
-    background-image: linear-gradient(
-        90deg,
-        var(--cover-surface-tint),
-        transparent 45%,
-        color-mix(in srgb, var(--cover-secondary) 8%, transparent)
-    );
-    transition: border-color 0.7s ease, background-image 0.7s ease;
+section,
+.glass-panel,
+.fixed.bottom-0,
+#install-modal > div,
+#donate-modal > div {
+    background-color: color-mix(in srgb, var(--art-surface-light) 84%, var(--art-1) 16%) !important;
+    border-color: var(--art-border) !important;
+    box-shadow: 0 18px 45px -18px var(--art-glow) !important;
+    transition: background-color 0.75s ease, border-color 0.75s ease, box-shadow 0.75s ease;
 }
 
-/* Slider de volumen */
+html.dark aside,
+html.dark header.sticky,
+html.dark section,
+html.dark .glass-panel,
+html.dark .fixed.bottom-0,
+html.dark #install-modal > div,
+html.dark #donate-modal > div {
+    background-color: color-mix(in srgb, var(--art-surface-dark) 82%, var(--art-1) 18%) !important;
+}
+
+/* Capas de degradado sobre el fondo ambiental */
+.fixed.inset-0.z-0.bg-gradient-to-b {
+    background-image: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--art-1) 22%, transparent),
+        color-mix(in srgb, var(--art-bg-light) 78%, var(--art-2) 22%),
+        var(--art-bg-light)
+    ) !important;
+}
+html.dark .fixed.inset-0.z-0.bg-gradient-to-b {
+    background-image: linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--art-1) 24%, transparent),
+        color-mix(in srgb, var(--art-bg-dark) 78%, var(--art-2) 22%),
+        var(--art-bg-dark)
+    ) !important;
+}
+
+/* Utilidades brand-* y acentos en todo el sitio */
+.text-brand-neon { color: var(--art-1) !important; }
+.text-brand-neonPink { color: var(--art-2) !important; }
+.bg-brand-neon { background-color: var(--art-1) !important; color: var(--art-ink-on-1) !important; }
+.bg-brand-neonPink { background-color: var(--art-2) !important; color: var(--art-ink-on-2) !important; }
+.border-brand-neon { border-color: var(--art-1) !important; }
+.border-brand-neonPink { border-color: var(--art-2) !important; }
+
+/* Botones principales, enlaces activos, inputs y sliders */
+#hero-play-btn {
+    background-image: linear-gradient(135deg, var(--art-1), var(--art-3)) !important;
+    color: var(--art-ink-on-1) !important;
+}
+
+nav a.bg-zinc-200\/70,
+html.dark nav a.bg-zinc-800\/80 {
+    background-color: color-mix(in srgb, var(--art-1) 22%, var(--art-surface-light)) !important;
+    color: var(--art-1) !important;
+}
+html.dark nav a.bg-zinc-800\/80 {
+    background-color: color-mix(in srgb, var(--art-1) 24%, var(--art-surface-dark)) !important;
+}
+
+input,
+textarea,
+.sleep-btn {
+    background-color: color-mix(in srgb, var(--art-surface-light) 70%, var(--art-2) 30%) !important;
+    border-color: var(--art-border) !important;
+}
+html.dark input,
+html.dark textarea,
+html.dark .sleep-btn {
+    background-color: color-mix(in srgb, var(--art-surface-dark) 72%, var(--art-2) 28%) !important;
+}
+
+input[type="range"]#volume-slider::-webkit-slider-runnable-track {
+    background: color-mix(in srgb, var(--art-2) 35%, var(--art-1) 65%) !important;
+}
 input[type="range"]#volume-slider::-webkit-slider-thumb {
-    background: var(--cover-primary);
-    transition: background-color 0.5s ease, transform 0.15s ease;
+    background: var(--art-3) !important;
+}
+
+/* Scrollbar adaptativo */
+::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--art-1) 55%, var(--art-2) 45%) !important;
 }
     </style>
 </head>
@@ -1084,11 +1143,8 @@ input[type="range"]#volume-slider::-webkit-slider-thumb {
             const ctx = canvas.getContext("2d");
             const w = canvas.width = canvas.clientWidth;
             const h = canvas.height = canvas.clientHeight;
-            ctx.clearRect(0, 0, w, h);
-
-            if (state.audioReady && audio && !audio.paused) {
-                state.analyser.getByteFrequencyData(state.dataArray);
-            }
+           const viz = $("visualizer");
+ctx.fillStyle = viz?.dataset.coverColor || getComputedStyle(document.documentElement).getPropertyValue("--art-3").trim();
 
             const bars = 14, gap = 3;
             const barW = (w - (bars - 1) * gap) / bars;
@@ -1760,6 +1816,175 @@ ctx.fillStyle = accentVar || "#06b6d4";
             if (!el) return;
             observer.observe(el, { attributes: true, attributeFilter: ["src"] });
             if (el.getAttribute("src")) adaptFromSrc(el.getAttribute("src"));
+        });
+    });
+})();
+</script>
+<script>
+(() => {
+    const COVERS = ["track-cover", "dock-cover"];
+    const cache = new Map();
+    let lastSrc = "";
+
+    const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
+    const hex = ([r, g, b]) =>
+        "#" + [r, g, b].map((x) => clamp(x).toString(16).padStart(2, "0")).join("");
+    const rgba = ([r, g, b], a) => `rgba(${clamp(r)}, ${clamp(g)}, ${clamp(b)}, ${a})`;
+    const luma = ([r, g, b]) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+    function mix(a, b, t) {
+        return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+    }
+
+    function ensureContrast(rgb, targetMinLuma, targetMaxLuma) {
+        let out = [...rgb];
+        const cur = luma(out);
+        if (cur < targetMinLuma) out = mix(out, [255, 255, 255], Math.min(0.85, (targetMinLuma - cur) / 180));
+        if (cur > targetMaxLuma) out = mix(out, [0, 0, 0], Math.min(0.85, (cur - targetMaxLuma) / 180));
+        return out;
+    }
+
+    function sampleCover(img) {
+        const c = document.createElement("canvas");
+        const ctx = c.getContext("2d", { willReadFrequently: true });
+        c.width = 40;
+        c.height = 40;
+        ctx.drawImage(img, 0, 0, 40, 40);
+
+        const d = ctx.getImageData(0, 0, 40, 40).data;
+        const bins = new Map();
+
+        for (let i = 0; i < d.length; i += 16) {
+            if (d[i + 3] < 100) continue;
+            const rgb = [d[i], d[i + 1], d[i + 2]];
+            const k = rgb.map((n) => Math.round(n / 24)).join(",");
+            const slot = bins.get(k) || { n: 0, sum: [0, 0, 0], sat: 0 };
+            const max = Math.max(...rgb), min = Math.min(...rgb);
+            const sat = max === 0 ? 0 : (max - min) / max;
+            slot.n += 1 + sat * 1.6;
+            slot.sum[0] += rgb[0];
+            slot.sum[1] += rgb[1];
+            slot.sum[2] += rgb[2];
+            bins.set(k, slot);
+        }
+
+        const palette = [...bins.values()]
+            .sort((a, b) => b.n - a.n)
+            .map((b) => b.sum.map((v) => v / (b.n / 1.4)));
+
+        if (!palette.length) return null;
+
+        const c1 = palette[0];
+        const c2 = palette.find((x) => dist(x, c1) > 55) || palette[1] || c1;
+        const c3 = palette.find((x) => dist(x, c1) > 35 && dist(x, c2) > 35) || c2;
+
+        // Ordenar por luminosidad para fondos oscuros/claros reales de la carátula
+        const byLuma = [...palette].sort((a, b) => luma(a) - luma(b));
+        const darkest = byLuma[0];
+        const lightest = byLuma[byLuma.length - 1];
+
+        return { c1, c2, c3, darkest, lightest };
+    }
+
+    function applyTheme(pal) {
+        if (!pal) return;
+        const root = document.documentElement.style;
+        const isDark = document.documentElement.classList.contains("dark");
+
+        // Colores vivos directos de la carátula con piso mínimo de legibilidad
+        const v1 = ensureContrast(pal.c1, isDark ? 95 : 40, isDark ? 235 : 190);
+        const v2 = ensureContrast(pal.c2, isDark ? 95 : 40, isDark ? 235 : 190);
+        const v3 = ensureContrast(pal.c3, isDark ? 120 : 50, isDark ? 245 : 210);
+
+        const bgDark = mix(pal.darkest, [0, 0, 0], 0.45);
+        const surfDark = mix(pal.darkest, pal.c1, 0.25);
+        const bgLight = mix(pal.lightest, pal.c1, 0.22);
+        const surfLight = mix(pal.lightest, pal.c2, 0.14);
+
+        root.setProperty("--art-1", hex(v1));
+        root.setProperty("--art-2", hex(v2));
+        root.setProperty("--art-3", hex(v3));
+        root.setProperty("--art-bg-dark", hex(bgDark));
+        root.setProperty("--art-surface-dark", hex(surfDark));
+        root.setProperty("--art-bg-light", hex(bgLight));
+        root.setProperty("--art-surface-light", hex(surfLight));
+        root.setProperty("--art-border", rgba(v1, 0.42));
+        root.setProperty("--art-glow", rgba(v2, 0.35));
+        root.setProperty("--art-ink-on-1", luma(v1) > 145 ? "#09090b" : "#ffffff");
+        root.setProperty("--art-ink-on-2", luma(v2) > 145 ? "#09090b" : "#ffffff");
+
+        const viz = document.getElementById("visualizer");
+        if (viz) viz.dataset.coverColor = hex(v3);
+
+        const meta = document.getElementById("meta-theme-color");
+        if (meta) meta.setAttribute("content", hex(isDark ? bgDark : bgLight));
+    }
+
+    function loadAndApply(src) {
+        if (!src) return;
+        if (cache.has(src)) {
+            applyTheme(cache.get(src));
+            return;
+        }
+
+        const runProbe = (url, triedProxy) => {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.onload = () => {
+                try {
+                    const pal = sampleCover(img);
+                    if (pal) {
+                        cache.set(src, pal);
+                        applyTheme(pal);
+                    }
+                } catch (_) {
+                    if (!triedProxy && /^https?:\/\//i.test(url)) {
+                        runProbe(`https://wsrv.nl/?url=${encodeURIComponent(url)}&w=160&output=png`, true);
+                    }
+                }
+            };
+            img.onerror = () => {
+                if (!triedProxy && /^https?:\/\//i.test(url) && !url.includes("wsrv.nl")) {
+                    runProbe(`https://wsrv.nl/?url=${encodeURIComponent(url)}&w=160&output=png`, true);
+                }
+            };
+            img.src = url;
+        };
+
+        runProbe(src, false);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const obs = new MutationObserver((muts) => {
+            for (const m of muts) {
+                if (m.attributeName === "src") {
+                    const src = m.target.getAttribute("src");
+                    if (src && src !== lastSrc) {
+                        lastSrc = src;
+                        loadAndApply(src);
+                    }
+                }
+            }
+        });
+
+        COVERS.forEach((id) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            obs.observe(el, { attributes: true, attributeFilter: ["src"] });
+            const cur = el.getAttribute("src");
+            if (cur) {
+                lastSrc = cur;
+                loadAndApply(cur);
+            }
+        });
+
+        // Re-calcular contraste al alternar modo claro/oscuro
+        const themeBtn = document.getElementById("theme-toggle");
+        themeBtn?.addEventListener("click", () => {
+            setTimeout(() => {
+                if (lastSrc && cache.has(lastSrc)) applyTheme(cache.get(lastSrc));
+            }, 30);
         });
     });
 })();
