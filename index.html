@@ -279,6 +279,91 @@
 #aliados-grid > a:hover img {
     transform: scale(1.06);
 }
+/* Contención segura para metadatos largos */
+#sonic_title,
+#dock-title,
+#historial-canciones-display p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Ajuste automático sutil cuando el título del Hero es muy largo */
+#sonic_title[data-len="long"] {
+    font-size: clamp(1.05rem, 2vw, 1.5rem);
+    line-height: 1.2;
+}
+
+/* Marquee opcional solo si se marca .is-overflow en JS */
+.marquee-viewport {
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+}
+
+.marquee-track.is-overflow {
+    display: inline-block;
+    white-space: nowrap;
+    padding-right: 2.5rem;
+    animation: track-marquee 14s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track.is-overflow {
+    animation-play-state: paused;
+}
+
+@keyframes track-marquee {
+    0%, 18% { transform: translateX(0); }
+    85%, 100% { transform: translateX(calc(-100% + 12rem)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track.is-overflow {
+        animation: none;
+        white-space: normal;
+    }
+}
+#sonic_title,
+#dock-title,
+#historial-canciones-display p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+#sonic_title[data-len="long"] {
+    font-size: clamp(1.05rem, 1.9vw, 1.45rem);
+    line-height: 1.2;
+}
+
+.marquee-viewport {
+    overflow: hidden;
+    position: relative;
+    mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+}
+
+.marquee-track.is-overflow {
+    display: inline-block;
+    white-space: nowrap;
+    padding-right: 2.5rem;
+    animation: track-marquee 14s linear infinite;
+}
+
+.marquee-viewport:hover .marquee-track.is-overflow {
+    animation-play-state: paused;
+}
+
+@keyframes track-marquee {
+    0%, 18% { transform: translateX(0); }
+    85%, 100% { transform: translateX(calc(-100% + 12rem)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track.is-overflow {
+        animation: none;
+        white-space: normal;
+    }
+}
     </style>
 </head>
 <body class="bg-brand-lightBg dark:bg-brand-dark text-zinc-900 dark:text-zinc-100 font-sans antialiased selection:bg-brand-neon selection:text-black min-h-screen flex flex-col transition-colors duration-300">
@@ -440,6 +525,7 @@
         Sonando por todo lo alto
     </p>
 </div>
+
 
                             <!-- Mensaje Dinámico Rotativo -->
                             <div class="w-full max-w-md mx-auto md:mx-0">

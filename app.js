@@ -406,6 +406,9 @@
         title = title
             .replace(/\s*\((en vivo|live|oficial|official|audio|video)\)/gi, "")
             .replace(/\s*-\s*(en vivo|live)$/i, "")
+            .replace(/\s*[\[\(](?:prod\.?|remix|edit|radio edit|visualizer|lyrics?|hd|hq|4k)[^\)\]]*[\]\)]/gi, "")
+            .replace(/\s*[|•/]+\s*/g, " · ")
+            .replace(/\s{2,}/g, " ")
             .trim();
 
         // Si el título ya trae "Artista - Canción", separa sin duplicar
@@ -418,6 +421,10 @@
         // Evita repetir el artista entero dentro del título si es larguísimo
         if (artist && title.length > 65) {
             title = title.replace(/\s*\(feat\..*?\)/gi, "").trim();
+        }
+
+        if (title.length > 90) {
+            title = `${title.slice(0, 87).trim()}…`;
         }
 
         return { title, artist };
@@ -433,13 +440,22 @@
         const { title, artist } = formatNowPlaying(rawTitle, rawArtist);
         const fullLabel = artist ? `${title} — ${artist}` : title;
 
-        if ($("sonic_title")) {
-            $("sonic_title").textContent = title;
-            $("sonic_title").title = fullLabel;
+        const heroTitle = $("sonic_title");
+        if (heroTitle) {
+            heroTitle.textContent = title;
+            heroTitle.title = fullLabel;
+            heroTitle.dataset.len = title.length > 55 ? "long" : "normal";
         }
-        if ($("dock-title")) {
-            $("dock-title").textContent = title;
-            $("dock-title").title = fullLabel;
+        const dockTitle = $("dock-title");
+        if (dockTitle) {
+            dockTitle.textContent = title;
+            dockTitle.title = fullLabel;
+            dockTitle.classList.remove("is-overflow");
+            requestAnimationFrame(() => {
+                if (dockTitle.scrollWidth > dockTitle.clientWidth + 2) {
+                    dockTitle.classList.add("is-overflow");
+                }
+            });
         }
         if ($("sonic_artist")) {
             $("sonic_artist").textContent = artist;
@@ -872,8 +888,8 @@
                             <span class="text-xs font-black w-5 text-center ${idx === 0 ? "text-brand-neon" : "text-zinc-400"}">${String(idx + 1).padStart(2, "0")}</span>
                             <img src="${escapeHtml(cover)}" alt="${escapeHtml(titulo)}" class="w-9 h-9 rounded-lg object-cover shrink-0 bg-zinc-200 dark:bg-zinc-800" loading="lazy" onerror="this.src='${CARATULA_DEFAULT}'">
                             <div class="min-w-0">
-                                <p class="font-bold text-xs truncate">${escapeHtml(titulo)}</p>
-                                <p class="text-[10px] text-zinc-500 uppercase truncate">${escapeHtml(artista)}</p>
+                                <p class="font-bold text-xs truncate" title="${escapeHtml(titulo)}">${escapeHtml(titulo)}</p>
+                                <p class="text-[10px] text-zinc-500 uppercase truncate" title="${escapeHtml(artista)}">${escapeHtml(artista)}</p>
                             </div>
                         </div>
                         ${esId ? "" : `<a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 flex items-center justify-center rounded-full bg-green-500/15 text-green-500 hover:bg-green-500 hover:text-white shrink-0 transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>`}
