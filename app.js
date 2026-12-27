@@ -732,7 +732,7 @@
                 .split(/\s*(?:\d+[\.\)]+)\s*/g)
                 .map(s => s.trim())
                 .filter(s => s.length > 1)
-                .slice(0, 8);
+                .slice(0, 6);
             if (!items.length) return;
 
             const parsedItems = items.map((c, idx) => {
