@@ -77,7 +77,7 @@
         "IDENTIFICACION RADIAL": "img/caratula.png"
     };
 
-    const AUDIOS_INSTITUCIONALES = [
+    const IDENTIFICACIONES_EXACTAS = [
         "24 HORAS AL AIRE",
         "BUENA VIBRA",
         "CONECTANDO CON TU RITMO",
@@ -92,9 +92,16 @@
         "REPORTA SINTONIA",
         "SITIO WEB",
         "LA SENAL QUE NO SE DETIENE",
-        "AL RITMO DE TU JORNADA"
+        "AL RITMO DE TU JORNADA",
+        "IDE1",
+        "IDE2",
+        "IDE3",
+        "IDE4",
+        "IDE5",
+        "IDE6"
     ];
 
+    const AUDIOS_INSTITUCIONALES = [...IDENTIFICACIONES_EXACTAS];
     const IDE_PATRON = /^IDE\s*\d+$/i;
 
     const ALIADOS = [
@@ -150,13 +157,18 @@
         .toUpperCase().replace(/[^A-Z0-9\s]/g, " ")
         .replace(/\s+/g, " ").trim();
 
-    const esInstitucional = (raw = "") => {
+    const esIdentificacionRadio = (raw = "") => {
         const n = normalizar(raw);
         if (!n) return false;
         const tokens = n.split(/\s+/);
         if (tokens.some((t) => IDE_PATRON.test(t))) return true;
-        return AUDIOS_INSTITUCIONALES.some(k => n.includes(normalizar(k)));
+        return IDENTIFICACIONES_EXACTAS.some((frase) => {
+            const nf = normalizar(frase);
+            return n === nf || n.includes(nf);
+        });
     };
+
+    const esInstitucional = (raw = "") => esIdentificacionRadio(raw);
 
     const resolverMetaAudio = ({ titulo = "", artista = "", archivo = "" } = {}) => {
         const entrada = normalizar(`${titulo} ${artista} ${archivo}`);
@@ -164,8 +176,7 @@
             return { categoria: "MUSICA", esInstitucional: false, cover: null };
         }
 
-        const tokens = entrada.split(/\s+/);
-        if (tokens.some((t) => IDE_PATRON.test(t)) || entrada.includes("IDENTIFICACION")) {
+        if (esIdentificacionRadio(titulo) || esIdentificacionRadio(archivo) || esIdentificacionRadio(entrada)) {
             return { categoria: "ID_RADIAL", esInstitucional: true, cover: CARATULA_DEFAULT };
         }
 
@@ -326,6 +337,10 @@
     function formatNowPlaying(rawTitle, rawArtist) {
         let title = (rawTitle || "Radio FE 4:18").trim();
         let artist = (rawArtist || "Sonando por todo lo alto").trim();
+
+        if (esIdentificacionRadio(`${artist} ${title}`)) {
+            return { title: "Radio FE 4:18", artist: "Sonando por todo lo alto" };
+        }
 
         // Quita coletillas comunes de tags
         title = title
@@ -585,11 +600,12 @@
             }
 
             const rawTitle = (data.title || "").trim();
+            const rawArtist = (data.artist || "").trim();
             if (!rawTitle || state.programaEnVivo || rawTitle === state.ultimaCancion) return;
             state.ultimaCancion = rawTitle;
 
-            const metaRaw = resolverMetaAudio({ titulo: rawTitle });
-            if (metaRaw.esInstitucional) {
+            const metaRaw = resolverMetaAudio({ titulo: rawTitle, artista: rawArtist });
+            if (metaRaw.esInstitucional || esIdentificacionRadio(`${rawArtist} ${rawTitle}`)) {
                 setTrackUI("Radio FE 4:18", "Sonando por todo lo alto");
                 setCoverUI(CARATULA_DEFAULT);
                 return;
@@ -615,7 +631,11 @@
         const render = () => {
             const txt = raw.innerText || raw.textContent || "";
             if (!txt.trim()) return;
-            const items = txt.split(/\s*(?:\d+[\.\)]+)\s*/g).map(s => s.trim()).filter(s => s.length > 2).slice(0, 6);
+            const items = txt
+                .split(/\s*(?:\d+[\.\)]+)\s*/g)
+                .map(s => s.trim())
+                .filter(s => s.length > 2 && !esIdentificacionRadio(s))
+                .slice(0, 6);
             if (!items.length) return;
             out.innerHTML = items.map((c, idx) => {
                 const [a, ...rest] = c.split("-");
