@@ -133,6 +133,9 @@
     const $ = (id) => document.getElementById(id);
     const audio = $("audio-player");
 
+    const getProgramaEnEmision = () => state.programaEnVivo || getProgramaActivoVET();
+    let _lockingProgramUI = false;
+
     const escapeHtml = (s = "") => String(s)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
@@ -315,28 +318,55 @@
     }
 
     function aplicarProgramaEnVivoUI(prog) {
-        const titulo = prog.nombre;
-        const artista = `Con ${prog.dj}`;
-        const cover = prog.img || CARATULA_DEFAULT;
+        if (!prog || _lockingProgramUI) return;
+        _lockingProgramUI = true;
+        try {
+            const titulo = prog.nombre;
+            const artista = `Con ${prog.dj}`;
+            const cover = prog.img || CARATULA_DEFAULT;
 
-        if ($("sonic_title") && $("sonic_title").textContent !== titulo) $("sonic_title").textContent = titulo;
-        if ($("dock-title") && $("dock-title").textContent !== titulo) $("dock-title").textContent = titulo;
-        if ($("sonic_artist") && $("sonic_artist").textContent !== artista) $("sonic_artist").textContent = artista;
-        if ($("dock-artist") && $("dock-artist").textContent !== artista) $("dock-artist").textContent = artista;
+            if ($("sonic_title") && $("sonic_title").textContent !== titulo) $("sonic_title").textContent = titulo;
+            if ($("dock-title") && $("dock-title").textContent !== titulo) $("dock-title").textContent = titulo;
+            if ($("sonic_artist") && $("sonic_artist").textContent !== artista) $("sonic_artist").textContent = artista;
+            if ($("dock-artist") && $("dock-artist").textContent !== artista) $("dock-artist").textContent = artista;
 
-        if ($("track-cover") && !$("track-cover").src.endsWith(cover)) $("track-cover").src = cover;
-        if ($("dock-cover") && !$("dock-cover").src.endsWith(cover)) $("dock-cover").src = cover;
-        if ($("ambient-background")) $("ambient-background").style.backgroundImage = `url('${cover}')`;
+            if ($("track-cover") && !$("track-cover").src.endsWith(cover)) $("track-cover").src = cover;
+            if ($("dock-cover") && !$("dock-cover").src.endsWith(cover)) $("dock-cover").src = cover;
+            if ($("ambient-background")) $("ambient-background").style.backgroundImage = `url('${cover}')`;
 
-        if ("mediaSession" in navigator && navigator.mediaSession.metadata) {
-            navigator.mediaSession.metadata.title = titulo;
-            navigator.mediaSession.metadata.artist = artista;
-            navigator.mediaSession.metadata.artwork = [{ src: cover, sizes: "512x512", type: "image/png" }];
+            if ("mediaSession" in navigator) {
+                navigator.mediaSession.metadata = new MediaMetadata({
+                    title: titulo,
+                    artist: artista,
+                    album: "Radio FE 4:18 | Barinas",
+                    artwork: [{ src: cover, sizes: "512x512", type: "image/png" }]
+                });
+            }
+        } finally {
+            _lockingProgramUI = false;
         }
     }
 
+    function initProgramTitleLock() {
+        const targets = ["sonic_title", "dock-title", "sonic_artist", "dock-artist"]
+            .map(id => $(id))
+            .filter(Boolean);
+        if (!targets.length) return;
+
+        const obs = new MutationObserver(() => {
+            if (_lockingProgramUI) return;
+            const prog = getProgramaEnEmision();
+            if (prog) aplicarProgramaEnVivoUI(prog);
+        });
+
+        targets.forEach(el => obs.observe(el, { childList: true, characterData: true, subtree: true }));
+    }
+
     function formatNowPlaying(rawTitle, rawArtist) {
-        let title = (rawTitle || "Radio FE 4:18").trim();
+        let title = String(rawTitle || "Radio FE 4:18")
+            .replace(/\.(mp3|wav|aac|ogg|m4a|flac)$/gi, "")
+            .replace(/[_]+/g, " ")
+            .trim();
         let artist = (rawArtist || "Sonando por todo lo alto").trim();
 
         if (esIdentificacionRadio(`${artist} ${title}`)) {
@@ -365,6 +395,12 @@
     }
 
     function setTrackUI(rawTitle, rawArtist) {
+        const prog = getProgramaEnEmision();
+        if (prog) {
+            aplicarProgramaEnVivoUI(prog);
+            return;
+        }
+
         const { title, artist } = formatNowPlaying(rawTitle, rawArtist);
         const fullLabel = artist ? `${title} — ${artist}` : title;
 
@@ -385,7 +421,7 @@
     }
 
     function setCoverUI(url, allowFallback = true) {
-        const prog = state.programaEnVivo || getProgramaActivoVET();
+        const prog = getProgramaEnEmision();
         const finalUrl = prog ? (prog.img || CARATULA_DEFAULT) : url;
         const probe = new Image();
         probe.onload = () => {
@@ -394,7 +430,7 @@
             if ($("ambient-background")) $("ambient-background").style.backgroundImage = `url('${finalUrl}')`;
             adaptPaletteFromUrl(finalUrl);
             if ("mediaSession" in navigator) {
-                const active = state.programaEnVivo || getProgramaActivoVET();
+                const active = getProgramaEnEmision();
                 navigator.mediaSession.metadata = new MediaMetadata({
                     title: active ? active.nombre : ($("sonic_title")?.textContent || "Radio FE 4:18"),
                     artist: active ? `Con ${active.dj}` : ($("sonic_artist")?.textContent || "Sonando por todo lo alto"),
@@ -674,13 +710,20 @@
 
     // CARÁTULAS Y SONICPANEL
     async function resolverCaratula(titulo, artista) {
-        if (state.programaEnVivo) return setCoverUI(state.programaEnVivo.img || CARATULA_DEFAULT);
+        const prog = getProgramaEnEmision();
+        if (prog) return setCoverUI(prog.img || CARATULA_DEFAULT);
         const url = await buscarCaratulaExacta(titulo, artista);
         setCoverUI(url);
     }
 
     async function pollSonicPanel() {
         if (document.hidden) return;
+        const progActivo = getProgramaEnEmision();
+        if (progActivo) {
+            state.programaEnVivo = progActivo;
+            aplicarProgramaEnVivoUI(progActivo);
+            return;
+        }
         try {
             const res = await fetch(SONIC_INFO_URL, { cache: "no-store" });
             if (!res.ok) return;
@@ -695,9 +738,17 @@
                 span.textContent = show ? String(listeners) : "";
             }
 
+            // Re-verificar después del fetch por si el programa inició mientras respondía la API
+            const progPostFetch = getProgramaEnEmision();
+            if (progPostFetch) {
+                state.programaEnVivo = progPostFetch;
+                aplicarProgramaEnVivoUI(progPostFetch);
+                return;
+            }
+
             const rawTitle = (data.title || "").trim();
             const rawArtist = (data.artist || "").trim();
-            if (!rawTitle || state.programaEnVivo || rawTitle === state.ultimaCancion) return;
+            if (!rawTitle || rawTitle === state.ultimaCancion) return;
             state.ultimaCancion = rawTitle;
 
             const metaRaw = resolverMetaAudio({ titulo: rawTitle, artista: rawArtist });
@@ -720,7 +771,7 @@
         } catch (_) {}
     }
 
-// HISTORIAL COMPLETO EN ORDEN REAL
+    // HISTORIAL COMPLETO EN ORDEN REAL
     function initHistoryObserver() {
         const raw = $("sonic_history"), out = $("historial-canciones-display");
         if (!raw || !out) return;
@@ -841,14 +892,16 @@
 
     function syncLiveProgram() {
         const anterior = state.programaEnVivo;
-        state.programaEnVivo = getProgramaActivoVET();
+        const actual = getProgramaActivoVET();
+        state.programaEnVivo = actual;
 
-        if (state.programaEnVivo) {
-            aplicarProgramaEnVivoUI(state.programaEnVivo);
-            if (!anterior || anterior.nombre !== state.programaEnVivo.nombre) {
-                setCoverUI(state.programaEnVivo.img || CARATULA_DEFAULT);
+        if (actual) {
+            aplicarProgramaEnVivoUI(actual);
+            if (!anterior || anterior.nombre !== actual.nombre) {
+                setCoverUI(actual.img || CARATULA_DEFAULT);
+                adaptPaletteFromUrl(actual.img || CARATULA_DEFAULT);
             }
-        } else if (anterior && !state.programaEnVivo) {
+        } else if (anterior) {
             state.ultimaCancion = "";
             pollSonicPanel();
         }
@@ -1185,6 +1238,7 @@
         renderSchedule(today);
         renderAliados();
         syncLiveProgram();
+        initProgramTitleLock();
         setInterval(syncLiveProgram, 15000);
         pollSonicPanel();
         setInterval(pollSonicPanel, 15000);
