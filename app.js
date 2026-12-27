@@ -73,6 +73,7 @@
         "ORAR POR VENEZUELA": "img/oracion.jpg",
         "ORAR POR LOS PASTORES Y LIDERES": "img/oracion.jpg",
         "CONCIENCIA": "img/conciencia.jpg",
+        "CONCIENTIZACION": "img/conciencia.jpg",
         "IDENTIFICACION": "img/caratula.png",
         "IDENTIFICACION RADIAL": "img/caratula.png"
     };
@@ -174,16 +175,33 @@
 
     const esInstitucional = (raw = "") => esIdentificacionRadio(raw);
 
+    const buscarProgramaEnTexto = (entradaNorm = "") => {
+        if (!entradaNorm) return null;
+        return PARRILLA_RADIOFE418.find(p => {
+            const pn = normalizar(p.nombre);
+            const dj = normalizar(p.dj);
+            return (pn && entradaNorm.includes(pn)) || (dj && dj.length >= 6 && entradaNorm.includes(dj));
+        }) || null;
+    };
+
     const resolverMetaAudio = ({ titulo = "", artista = "", archivo = "" } = {}) => {
         const entrada = normalizar(`${titulo} ${artista} ${archivo}`);
         if (!entrada) {
             return { categoria: "MUSICA", esInstitucional: false, cover: null };
         }
 
-        if (esIdentificacionRadio(titulo) || esIdentificacionRadio(archivo) || esIdentificacionRadio(entrada)) {
-            return { categoria: "ID_RADIAL", esInstitucional: true, cover: CARATULA_DEFAULT };
+        // 1. Programas de la parrilla (muestran su propia carátula)
+        const prog = buscarProgramaEnTexto(entrada);
+        if (prog) {
+            return {
+                categoria: "PROGRAMA",
+                programa: prog,
+                esInstitucional: false,
+                cover: prog.img || CARATULA_DEFAULT
+            };
         }
 
+        // 2. Plan de Oración
         if (/\b6\s*AM\b/.test(entrada) || entrada.includes("PASTORES Y LIDERES")) {
             return { categoria: "ORACION", franja: "6AM", esInstitucional: false, cover: MAPA_AUDIOS["6AM"] };
         }
@@ -197,18 +215,27 @@
             return { categoria: "ORACION", franja: null, esInstitucional: false, cover: MAPA_AUDIOS["PLAN DE ORACION"] };
         }
 
-        if (entrada.includes("MICRO") || entrada.includes("SAMUEL BALAUSTRE")) {
+        // 3. Micros
+        if (entrada.includes("MICRO") || entrada.includes("SAMUEL BALAUSTRE") || entrada.includes("DIA A DIA")) {
             return { categoria: "MICRO", esInstitucional: false, cover: MAPA_AUDIOS["MICRO"] };
         }
 
-        if (entrada.includes("CONCIENCIA")) {
+        // 4. Concientización / Conciencia
+        if (entrada.includes("CONCIENCIA") || entrada.includes("CONCIENTIZACION")) {
             return { categoria: "CONCIENCIA", esInstitucional: false, cover: MAPA_AUDIOS["CONCIENCIA"] };
         }
 
+        // 5. Pautas y patrocinios mapeados
         for (const [clave, cover] of Object.entries(MAPA_AUDIOS)) {
-            if (entrada.includes(normalizar(clave))) {
+            const cn = normalizar(clave);
+            if (cn && !cn.startsWith("IDENTIFICACION") && entrada.includes(cn)) {
                 return { categoria: "PAUTA", esInstitucional: false, cover };
             }
+        }
+
+        // 6. Identificaciones de la radio
+        if (esIdentificacionRadio(titulo) || esIdentificacionRadio(archivo) || esIdentificacionRadio(entrada)) {
+            return { categoria: "ID_RADIAL", esInstitucional: true, cover: CARATULA_DEFAULT };
         }
 
         if (esInstitucional(entrada)) {
@@ -651,8 +678,8 @@
 
     async function buscarCaratulaExacta(titulo, artista) {
         const meta = resolverMetaAudio({ titulo, artista });
-        if (meta.esInstitucional) return CARATULA_DEFAULT;
         if (meta.cover) return meta.cover;
+        if (meta.esInstitucional) return CARATULA_DEFAULT;
 
         const artNorm = limpiarTextoMatch(artista);
         const titleNorm = limpiarTextoMatch(titulo);
@@ -771,7 +798,7 @@
         } catch (_) {}
     }
 
-    // HISTORIAL COMPLETO EN ORDEN REAL
+    // HISTORIAL COMPLETO EN ORDEN REAL (Canciones, Programas, Micros, Plan de Oración, Concientización)
     function initHistoryObserver() {
         const raw = $("sonic_history"), out = $("historial-canciones-display");
         if (!raw || !out) return;
@@ -788,13 +815,16 @@
 
             const parsedItems = items.map((c, idx) => {
                 const limpio = c.replace(/\.(mp3|wav|aac|ogg|m4a|flac)$/gi, "").trim();
-                const esId = esIdentificacionRadio(limpio);
                 const meta = resolverMetaAudio({ titulo: limpio });
+                const esId = meta.categoria === "ID_RADIAL" || meta.categoria === "INSTITUCIONAL";
 
                 let artista = "Radio FE 4:18";
                 let titulo = limpio;
 
-                if (!esId && limpio.includes(" - ")) {
+                if (meta.categoria === "PROGRAMA" && meta.programa) {
+                    titulo = meta.programa.nombre;
+                    artista = `Con ${meta.programa.dj}`;
+                } else if (!esId && limpio.includes(" - ")) {
                     const [a, ...rest] = limpio.split(" - ");
                     artista = a.trim() || "Radio FE 4:18";
                     titulo = rest.join(" - ").trim() || limpio;
@@ -802,17 +832,23 @@
 
                 const etiquetaTipo = esId
                     ? "Identificación de la radio"
-                    : meta.categoria === "PAUTA"
-                        ? "Pauta / Patrocinio"
-                        : meta.categoria === "ORACION"
-                            ? "Plan de Oración"
-                            : artista;
+                    : meta.categoria === "PROGRAMA"
+                        ? (meta.programa ? `Programa • ${meta.programa.dj}` : "Programa")
+                        : meta.categoria === "MICRO"
+                            ? "Micro"
+                            : meta.categoria === "CONCIENCIA"
+                                ? "Concientización"
+                                : meta.categoria === "ORACION"
+                                    ? "Plan de Oración"
+                                    : meta.categoria === "PAUTA"
+                                        ? "Pauta / Patrocinio"
+                                        : artista;
 
                 const wa = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`Hola Radio FE 4:18, quiero pedir: ${titulo} - ${artista}`)}`;
                 const key = `${limpiarTextoMatch(artista)}|${limpiarTextoMatch(titulo)}`;
-                const coverInicial = esId
-                    ? CARATULA_DEFAULT
-                    : (meta.cover || state.historyCoverCache.get(key) || CARATULA_DEFAULT);
+                const coverInicial = meta.cover
+                    ? meta.cover
+                    : (esId ? CARATULA_DEFAULT : (state.historyCoverCache.get(key) || CARATULA_DEFAULT));
 
                 return {
                     idx,
@@ -822,6 +858,7 @@
                     wa,
                     key,
                     esId,
+                    esEspecial: Boolean(meta.cover),
                     coverFija: Boolean(esId || meta.cover),
                     cover: coverInicial
                 };
