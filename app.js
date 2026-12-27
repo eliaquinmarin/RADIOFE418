@@ -118,6 +118,7 @@
         currentStreamUrl: STREAM_64,
         ultimaCancion: "",
         cacheCaratulas: {},
+        historyCoverCache: new Map(),
         paletteCache: new Map(),
         lastPaletteSrc: "",
         deferredPrompt: null,
@@ -552,35 +553,130 @@
         }
     }
 
-    // CARÁTULAS Y SONICPANEL
-    async function resolverCaratula(titulo, artista) {
-        if (state.programaEnVivo) return setCoverUI(state.programaEnVivo.img || CARATULA_DEFAULT);
+    const COVER_TTL_OK_MS = 7 * 24 * 60 * 60 * 1000;
+    const COVER_TTL_MISS_MS = 12 * 60 * 60 * 1000;
+    const COVER_STORAGE_KEY = "radiofe418_cover_cache_v1";
 
-        const meta = resolverMetaAudio({ titulo, artista });
-        if (meta.esInstitucional) return setCoverUI(CARATULA_DEFAULT);
-        if (meta.cover) return setCoverUI(meta.cover);
+    const limpiarTextoMatch = (txt = "") => String(txt)
+        .replace(/\b(feat\.?|ft\.?|con|y)\b.*$/i, "")
+        .replace(/[\(\[\{].*?[\)\]\}]/g, " ")
+        .replace(/\b(official|video|audio|lyric|lyrics|live|en vivo|remix|version|acustico|acústico|hd|4k)\b/gi, " ")
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
 
-        const cacheKey = `${artista}|${titulo}`.toLowerCase();
-        if (state.cacheCaratulas[cacheKey]) return setCoverUI(state.cacheCaratulas[cacheKey]);
+    const tokensCoinciden = (a, b) => {
+        if (!a || !b) return false;
+        if (a === b || a.includes(b) || b.includes(a)) return true;
+        const ta = new Set(a.split(" ").filter(t => t.length > 1));
+        const tb = new Set(b.split(" ").filter(t => t.length > 1));
+        if (!ta.size || !tb.size) return false;
+        let inter = 0;
+        ta.forEach(t => { if (tb.has(t)) inter++; });
+        return inter / Math.min(ta.size, tb.size) >= 0.75;
+    };
+
+    const esRuidoDeCatalogo = (tituloCandidato, tituloBuscado) => {
+        const t = String(tituloCandidato || "").toLowerCase();
+        const b = String(tituloBuscado || "").toLowerCase();
+        const prohibidos = ["karaoke", "tribute", "instrumental", "backing track", "cover version"];
+        return prohibidos.some(p => t.includes(p) && !b.includes(p));
+    };
+
+    const leerCacheCaratula = (key) => {
+        const now = Date.now();
+        const mem = state.cacheCaratulas?.[key];
+        if (mem && typeof mem === "object" && mem.exp > now) return mem.url;
 
         try {
-            const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(`${artista} ${titulo}`.trim())}&media=music&entity=song&limit=1`);
-            const data = await res.json();
-            const art = data.results?.[0]?.artworkUrl100?.replace("100x100bb", "600x600bb");
-            if (art) { state.cacheCaratulas[cacheKey] = art; return setCoverUI(art); }
+            const raw = JSON.parse(localStorage.getItem(COVER_STORAGE_KEY) || "{}");
+            const entry = raw[key];
+            if (entry && entry.exp > now) {
+                state.cacheCaratulas[key] = entry;
+                return entry.url;
+            }
         } catch (_) {}
+        return undefined;
+    };
+
+    const guardarCacheCaratula = (key, url, isMiss = false) => {
+        const entry = { url: isMiss ? null : url, exp: Date.now() + (isMiss ? COVER_TTL_MISS_MS : COVER_TTL_OK_MS) };
+        state.cacheCaratulas[key] = entry;
+        try {
+            const raw = JSON.parse(localStorage.getItem(COVER_STORAGE_KEY) || "{}");
+            raw[key] = entry;
+            const keys = Object.keys(raw);
+            if (keys.length > 150) keys.slice(0, keys.length - 150).forEach(k => delete raw[k]);
+            localStorage.setItem(COVER_STORAGE_KEY, JSON.stringify(raw));
+        } catch (_) {}
+    };
+
+    async function buscarCaratulaExacta(titulo, artista) {
+        const meta = resolverMetaAudio({ titulo, artista });
+        if (meta.esInstitucional) return CARATULA_DEFAULT;
+        if (meta.cover) return meta.cover;
+
+        const artNorm = limpiarTextoMatch(artista);
+        const titleNorm = limpiarTextoMatch(titulo);
+        if (!artNorm || !titleNorm || artNorm === "radio fe 4 18") {
+            return CARATULA_DEFAULT;
+        }
+
+        const cacheKey = `${artNorm}|${titleNorm}`;
+        const cached = leerCacheCaratula(cacheKey);
+        if (cached !== undefined) {
+            return cached || CARATULA_DEFAULT;
+        }
 
         try {
-            const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=${LASTFM_API_KEY}&artist=${encodeURIComponent(artista)}&track=${encodeURIComponent(titulo)}&format=json`);
-            const data = await res.json();
-            const img = data.track?.album?.image?.at(-1)?.["#text"];
-            if (img && !/2a96cbd8b46e442fc41c2b86b821562f/i.test(img)) {
-                state.cacheCaratulas[cacheKey] = img;
-                return setCoverUI(img);
+            const q = encodeURIComponent(`${artista} ${titulo}`.trim());
+            const res = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&entity=song&limit=6`);
+            if (res.ok) {
+                const data = await res.json();
+                const match = (data.results || []).find(item => {
+                    const itemArt = limpiarTextoMatch(item.artistName);
+                    const itemTrack = limpiarTextoMatch(item.trackName);
+                    if (esRuidoDeCatalogo(item.trackName, titulo)) return false;
+                    return tokensCoinciden(artNorm, itemArt) && tokensCoinciden(titleNorm, itemTrack);
+                });
+                const art = match?.artworkUrl100?.replace("100x100bb", "600x600bb");
+                if (art) {
+                    guardarCacheCaratula(cacheKey, art, false);
+                    return art;
+                }
             }
         } catch (_) {}
 
-        setCoverUI(CARATULA_DEFAULT);
+        try {
+            const res = await fetch(
+                `https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=${LASTFM_API_KEY}&artist=${encodeURIComponent(artista)}&track=${encodeURIComponent(titulo)}&format=json`
+            );
+            if (res.ok) {
+                const data = await res.json();
+                const apiArtist = limpiarTextoMatch(data.track?.artist?.name || "");
+                const img = data.track?.album?.image?.at(-1)?.["#text"];
+                if (
+                    img &&
+                    tokensCoinciden(artNorm, apiArtist) &&
+                    !/2a96cbd8b46e442fc41c2b86b821562f/i.test(img)
+                ) {
+                    guardarCacheCaratula(cacheKey, img, false);
+                    return img;
+                }
+            }
+        } catch (_) {}
+
+        guardarCacheCaratula(cacheKey, null, true);
+        return CARATULA_DEFAULT;
+    }
+
+    // CARÁTULAS Y SONICPANEL
+    async function resolverCaratula(titulo, artista) {
+        if (state.programaEnVivo) return setCoverUI(state.programaEnVivo.img || CARATULA_DEFAULT);
+        const url = await buscarCaratulaExacta(titulo, artista);
+        setCoverUI(url);
     }
 
     async function pollSonicPanel() {
@@ -637,23 +733,44 @@
                 .filter(s => s.length > 2 && !esIdentificacionRadio(s))
                 .slice(0, 6);
             if (!items.length) return;
-            out.innerHTML = items.map((c, idx) => {
+            const parsedItems = items.map((c, idx) => {
                 const [a, ...rest] = c.split("-");
                 const artista = rest.length ? a.trim() : "Radio FE 4:18";
                 const titulo = (rest.length ? rest.join("-") : c).replace(/\.(mp3|wav|aac|ogg)/gi, "").trim();
                 const wa = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`Hola Radio FE 4:18, quiero pedir: ${titulo} - ${artista}`)}`;
-                return `
+                const key = `${limpiarTextoMatch(artista)}|${limpiarTextoMatch(titulo)}`;
+                const cachedCover = state.historyCoverCache.get(key) || CARATULA_DEFAULT;
+                return { idx, artista, titulo, wa, key, cover: cachedCover };
+            });
+
+            out.innerHTML = parsedItems.map(({ idx, artista, titulo, wa, cover }) => `
                     <div class="flex items-center justify-between p-2.5 rounded-xl ${idx === 0 ? "bg-brand-neon/10 border border-brand-neon/30" : "bg-zinc-100/50 dark:bg-zinc-800/40"}">
                         <div class="flex items-center gap-3 min-w-0">
                             <span class="text-xs font-black w-5 text-center ${idx === 0 ? "text-brand-neon" : "text-zinc-400"}">0${idx + 1}</span>
+                            <img src="${escapeHtml(cover)}" alt="${escapeHtml(titulo)}" class="w-9 h-9 rounded-lg object-cover shrink-0 bg-zinc-200 dark:bg-zinc-800" loading="lazy" onerror="this.src='${CARATULA_DEFAULT}'">
                             <div class="min-w-0">
                                 <p class="font-bold text-xs truncate">${escapeHtml(titulo)}</p>
                                 <p class="text-[10px] text-zinc-500 uppercase truncate">${escapeHtml(artista)}</p>
                             </div>
                         </div>
                         <a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 flex items-center justify-center rounded-full bg-green-500/15 text-green-500 hover:bg-green-500 hover:text-white shrink-0 transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
-                    </div>`;
-            }).join("");
+                    </div>`).join("");
+
+            Promise.all(parsedItems.map(async (it) => {
+                if (state.historyCoverCache.has(it.key)) return false;
+                const url = await buscarCaratulaExacta(it.titulo, it.artista);
+                state.historyCoverCache.set(it.key, url || CARATULA_DEFAULT);
+                return true;
+            })).then((changed) => {
+                if (!changed.some(Boolean)) return;
+                const imgs = out.querySelectorAll("img");
+                parsedItems.forEach((it, i) => {
+                    const nextSrc = state.historyCoverCache.get(it.key) || CARATULA_DEFAULT;
+                    if (imgs[i] && imgs[i].getAttribute("src") !== nextSrc) {
+                        imgs[i].src = nextSrc;
+                    }
+                });
+            }).catch(() => {});
         };
         new MutationObserver(render).observe(raw, { childList: true, characterData: true, subtree: true });
         setTimeout(render, 1200);
