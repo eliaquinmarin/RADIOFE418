@@ -720,51 +720,86 @@
         } catch (_) {}
     }
 
-    // HISTORIAL SANITIZADO
+// HISTORIAL COMPLETO EN ORDEN REAL
     function initHistoryObserver() {
         const raw = $("sonic_history"), out = $("historial-canciones-display");
         if (!raw || !out) return;
         const render = () => {
             const txt = raw.innerText || raw.textContent || "";
             if (!txt.trim()) return;
+
             const items = txt
                 .split(/\s*(?:\d+[\.\)]+)\s*/g)
                 .map(s => s.trim())
-                .filter(s => s.length > 2 && !esIdentificacionRadio(s))
-                .slice(0, 6);
+                .filter(s => s.length > 1)
+                .slice(0, 8);
             if (!items.length) return;
+
             const parsedItems = items.map((c, idx) => {
-                const [a, ...rest] = c.split("-");
-                const artista = rest.length ? a.trim() : "Radio FE 4:18";
-                const titulo = (rest.length ? rest.join("-") : c).replace(/\.(mp3|wav|aac|ogg)/gi, "").trim();
+                const limpio = c.replace(/\.(mp3|wav|aac|ogg|m4a|flac)$/gi, "").trim();
+                const esId = esIdentificacionRadio(limpio);
+                const meta = resolverMetaAudio({ titulo: limpio });
+
+                let artista = "Radio FE 4:18";
+                let titulo = limpio;
+
+                if (!esId && limpio.includes(" - ")) {
+                    const [a, ...rest] = limpio.split(" - ");
+                    artista = a.trim() || "Radio FE 4:18";
+                    titulo = rest.join(" - ").trim() || limpio;
+                }
+
+                const etiquetaTipo = esId
+                    ? "Identificación de la radio"
+                    : meta.categoria === "PAUTA"
+                        ? "Pauta / Patrocinio"
+                        : meta.categoria === "ORACION"
+                            ? "Plan de Oración"
+                            : artista;
+
                 const wa = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`Hola Radio FE 4:18, quiero pedir: ${titulo} - ${artista}`)}`;
                 const key = `${limpiarTextoMatch(artista)}|${limpiarTextoMatch(titulo)}`;
-                const cachedCover = state.historyCoverCache.get(key) || CARATULA_DEFAULT;
-                return { idx, artista, titulo, wa, key, cover: cachedCover };
+                const coverInicial = esId
+                    ? CARATULA_DEFAULT
+                    : (meta.cover || state.historyCoverCache.get(key) || CARATULA_DEFAULT);
+
+                return {
+                    idx,
+                    artista: etiquetaTipo,
+                    artistaReal: artista,
+                    titulo,
+                    wa,
+                    key,
+                    esId,
+                    coverFija: Boolean(esId || meta.cover),
+                    cover: coverInicial
+                };
             });
 
-            out.innerHTML = parsedItems.map(({ idx, artista, titulo, wa, cover }) => `
+            out.innerHTML = parsedItems.map(({ idx, artista, titulo, wa, cover, esId }) => `
                     <div class="flex items-center justify-between p-2.5 rounded-xl ${idx === 0 ? "bg-brand-neon/10 border border-brand-neon/30" : "bg-zinc-100/50 dark:bg-zinc-800/40"}">
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="text-xs font-black w-5 text-center ${idx === 0 ? "text-brand-neon" : "text-zinc-400"}">0${idx + 1}</span>
+                            <span class="text-xs font-black w-5 text-center ${idx === 0 ? "text-brand-neon" : "text-zinc-400"}">${String(idx + 1).padStart(2, "0")}</span>
                             <img src="${escapeHtml(cover)}" alt="${escapeHtml(titulo)}" class="w-9 h-9 rounded-lg object-cover shrink-0 bg-zinc-200 dark:bg-zinc-800" loading="lazy" onerror="this.src='${CARATULA_DEFAULT}'">
                             <div class="min-w-0">
                                 <p class="font-bold text-xs truncate">${escapeHtml(titulo)}</p>
                                 <p class="text-[10px] text-zinc-500 uppercase truncate">${escapeHtml(artista)}</p>
                             </div>
                         </div>
-                        <a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 flex items-center justify-center rounded-full bg-green-500/15 text-green-500 hover:bg-green-500 hover:text-white shrink-0 transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
+                        ${esId ? "" : `<a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 flex items-center justify-center rounded-full bg-green-500/15 text-green-500 hover:bg-green-500 hover:text-white shrink-0 transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>`}
                     </div>`).join("");
 
-            Promise.all(parsedItems.map(async (it) => {
-                if (state.historyCoverCache.has(it.key)) return false;
-                const url = await buscarCaratulaExacta(it.titulo, it.artista);
+            const pendientes = parsedItems.filter(it => !it.coverFija && !state.historyCoverCache.has(it.key));
+            if (!pendientes.length) return;
+
+            Promise.all(pendientes.map(async (it) => {
+                const url = await buscarCaratulaExacta(it.titulo, it.artistaReal);
                 state.historyCoverCache.set(it.key, url || CARATULA_DEFAULT);
                 return true;
-            })).then((changed) => {
-                if (!changed.some(Boolean)) return;
+            })).then(() => {
                 const imgs = out.querySelectorAll("img");
                 parsedItems.forEach((it, i) => {
+                    if (it.coverFija) return;
                     const nextSrc = state.historyCoverCache.get(it.key) || CARATULA_DEFAULT;
                     if (imgs[i] && imgs[i].getAttribute("src") !== nextSrc) {
                         imgs[i].src = nextSrc;
