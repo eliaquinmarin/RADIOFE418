@@ -266,6 +266,19 @@
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
+#aliados-grid img {
+    width: 100%;
+    height: 132px;
+    object-fit: contain;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.04);
+    transition: transform 0.25s ease;
+}
+#aliados-grid > div:hover img,
+#aliados-grid > a:hover img {
+    transform: scale(1.06);
+}
     </style>
 </head>
 <body class="bg-brand-lightBg dark:bg-brand-dark text-zinc-900 dark:text-zinc-100 font-sans antialiased selection:bg-brand-neon selection:text-black min-h-screen flex flex-col transition-colors duration-300">
@@ -571,197 +584,593 @@
                     </div>
                 </section>
 
-                <!-- PARRILLA DE PROGRAMACIÓN + DIRECTIVA -->
-                <section id="parrilla" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div class="lg:col-span-8 min-w-0 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-                        <div class="flex items-center justify-between gap-3">
-                            <div class="min-w-0">
-                                <h3 class="text-lg font-black tracking-tight truncate">Parrilla de <span class="text-brand-neonPink">Programación</span></h3>
-                                <p class="text-xs text-zinc-500">Horarios de programas al aire (Hora Venezuela)</p>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800 text-[10px] font-mono font-bold text-brand-neonPink uppercase shrink-0">VET</span>
-                        </div>
-                        <div id="tabs-container" role="tablist" aria-label="Días de programación" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-1 py-1"></div>
-                        <div id="schedule-container" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
-                    </div>
+                <!-- PARRILLA (ANCHO COMPLETO) + DIRECTIVA (ANCHO COMPLETO ABAJO) -->
+<section id="parrilla" class="space-y-8">
+    <!-- PARRILLA DE PROGRAMACIÓN A TODO LO ANCHO -->
+    <div class="relative overflow-hidden w-full bg-gradient-to-br from-white/90 via-white/75 to-brand-neonPink/10 dark:from-zinc-900/90 dark:via-zinc-900/75 dark:to-brand-neonPink/15 border-2 border-brand-neonPink/40 dark:border-brand-neonPink/35 glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl shadow-brand-neonPink/10 space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-zinc-200/70 dark:border-zinc-800/80">
+            <div class="space-y-1">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-brand-neonPink/15 text-brand-neonPink border border-brand-neonPink/30">
+                    <i class="fa-solid fa-calendar-days"></i> Cartelera Oficial • 24/7
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
+                    Parrilla de <span class="bg-gradient-to-r from-brand-neonPink to-brand-neon bg-clip-text text-transparent">Programación</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">
+                    Horarios de programas al aire, especiales y transmisiones en vivo (Hora Venezuela).
+                </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-500 text-[11px] font-black uppercase">
+                    <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span> Señal Activa
+                </span>
+                <span class="px-3 py-1.5 rounded-xl bg-zinc-200/80 dark:bg-zinc-800 text-[11px] font-mono font-black text-brand-neonPink uppercase">
+                    VET
+                </span>
+            </div>
+        </div>
 
-                    <div class="lg:col-span-4 min-w-0 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
-                        <div>
-                            <h3 class="text-lg font-black tracking-tight">Directiva</h3>
-                            <p class="text-xs text-zinc-500">Bajo la dirección de Dios</p>
-                        </div>
-                        <div class="flex flex-col gap-3">
-                            <div class="p-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-800/50 flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <img src="img/directiva/director.webp" alt="Eliaquin Marín" class="w-11 h-11 rounded-full object-cover shrink-0" loading="lazy" decoding="async">
-                                    <div class="min-w-0">
-                                        <h5 class="text-sm font-bold truncate">Eliaquin Marín</h5>
-                                        <p class="text-[10px] font-bold text-brand-neon uppercase">Director General</p>
-                                    </div>
-                                </div>
-                                <a href="https://wa.me/584225183677?text=Hola%20Eliaquin,%20me%20comunico%20con%20Direcci%C3%B3n." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-800/50 flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <img src="img/directiva/administradora.webp" alt="Damiana Meza" class="w-11 h-11 rounded-full object-cover shrink-0" loading="lazy" decoding="async">
-                                    <div class="min-w-0">
-                                        <h5 class="text-sm font-bold truncate">Damiana Meza</h5>
-                                        <p class="text-[10px] font-bold text-purple-400 uppercase">Administración</p>
-                                    </div>
-                                </div>
-                                <a href="https://wa.me/584225183677?text=Hola%20Damiana,%20me%20comunico%20con%20Administraci%C3%B3n." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
-                            </div>
-                            <div class="p-3 rounded-2xl bg-zinc-100/70 dark:bg-zinc-800/50 flex items-center justify-between gap-3">
-                                <div class="flex items-center gap-3 min-w-0">
-                                    <img src="img/directiva/vozoficial.webp" alt="Andrea Moreno" class="w-11 h-11 rounded-full object-cover shrink-0" loading="lazy" decoding="async">
-                                    <div class="min-w-0">
-                                        <h5 class="text-sm font-bold truncate">Andrea Moreno</h5>
-                                        <p class="text-[10px] font-bold text-brand-neonPink uppercase">Voz Oficial</p>
-                                    </div>
-                                </div>
-                                <a href="https://wa.me/584225183677?text=Hola%20Andrea,%20solicito%20informaci%C3%B3n%20de%20Voz%20Over." target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
-                            </div>
-                        </div>
+        <div id="tabs-container" role="tablist" aria-label="Días de programación"
+             class="flex items-center gap-2 overflow-x-auto no-scrollbar px-1 py-1"></div>
+
+        <div id="schedule-container"
+             class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 max-h-[460px] overflow-y-auto pr-1"></div>
+    </div>
+
+    <!-- DIRECTIVA A TODO LO ANCHO -->
+    <div class="relative overflow-hidden w-full bg-gradient-to-br from-white/90 via-white/75 to-brand-neon/10 dark:from-zinc-900/90 dark:via-zinc-900/75 dark:to-brand-neon/15 border-2 border-brand-neon/40 dark:border-brand-neon/35 glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl shadow-brand-neon/10 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-zinc-200/70 dark:border-zinc-800/80">
+            <div class="space-y-1.5 max-w-2xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-brand-neon/15 text-brand-neon border border-brand-neon/30">
+                    <i class="fa-solid fa-users-gear"></i> Liderazgo Institucional • Barinas
+                </div>
+                <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
+                    Directiva de <span class="bg-gradient-to-r from-brand-neon to-brand-neonPink bg-clip-text text-transparent">Radio FE 4:18</span>
+                </h3>
+                <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                    Bajo la dirección de Dios: el equipo que guía la visión editorial, la administración y la identidad sonora de la emisora.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20deseo%20comunicarme%20con%20Directiva."
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#25D366] hover:bg-[#1ea952] text-white text-xs font-black uppercase shadow-lg shadow-emerald-500/20 transition-all">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Contacto Directo
+                </a>
+                <button type="button" onclick="document.getElementById('donate-btn')?.click()"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-brand-neonPink/15 text-brand-neonPink hover:bg-brand-neonPink hover:text-white border border-brand-neonPink/30 text-xs font-black uppercase transition-all">
+                    <i class="fa-solid fa-heart text-xs"></i> Apoyar Obra
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Director General -->
+            <article class="group relative p-4 sm:p-5 rounded-2xl bg-gradient-to-b from-brand-neon/15 to-white/70 dark:from-brand-neon/20 dark:to-zinc-900/60 border border-brand-neon/45 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div class="relative shrink-0">
+                        <img src="img/directiva/director.webp" alt="Retrato de Eliaquin Marín, Director General de Radio FE 4:18"
+                             class="w-16 h-16 rounded-2xl object-cover object-top ring-2 ring-brand-neon shadow-lg" loading="lazy" decoding="async">
+                        <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-brand-neon text-black flex items-center justify-center text-[10px] shadow" title="Dirección General">
+                            <i class="fa-solid fa-broadcast-tower"></i>
+                        </span>
                     </div>
+                    <div class="min-w-0">
+                        <span class="inline-block px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-brand-neon/20 text-brand-neon mb-1">
+                            Dirección General
+                        </span>
+                        <h4 class="text-base font-black text-zinc-900 dark:text-white truncate">Eliaquin Marín</h4>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">Locución • Conexión 4:18 • Entrevistas 4:18</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 pt-3 border-t border-zinc-200/70 dark:border-zinc-800/80">
+                    <a href="https://wa.me/584225183677?text=Hola%20Eliaquin,%20me%20comunico%20con%20Direcci%C3%B3n%20de%20Radio%20FE%204:18."
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <button type="button" data-copy="radiofe418@gmail.com" aria-label="radiofe418@gmail.com" title="Copiar correo"
+                            class="copy-contact-btn py-2 px-3 rounded-xl bg-zinc-200/80 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 hover:bg-brand-neon hover:text-black text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+                        <i class="fa-regular fa-envelope"></i> Correo
+                    </button>
+                </div>
+            </article>
+
+            <!-- Administración -->
+            <article class="group relative p-4 sm:p-5 rounded-2xl bg-white/75 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 hover:border-purple-400/60 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <img src="img/directiva/administradora.webp" alt="Retrato de Damiana Meza, Administración de Radio FE 4:18"
+                         class="w-16 h-16 rounded-2xl object-cover object-top ring-2 ring-purple-400/70 shrink-0 shadow-lg" loading="lazy" decoding="async">
+                    <div class="min-w-0">
+                        <span class="inline-block px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-purple-500/15 text-purple-400 mb-1">
+                            Administración
+                        </span>
+                        <h4 class="text-base font-black text-zinc-900 dark:text-white truncate">Damiana Meza</h4>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">Locución • Lazos de Vida</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 pt-3 border-t border-zinc-200/70 dark:border-zinc-800/80">
+                    <a href="https://wa.me/584225183677?text=Hola%20Damiana,%20me%20comunico%20con%20Administraci%C3%B3n%20de%20Radio%20FE%204:18."
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i> Escribir a Administración
+                    </a>
+                </div>
+            </article>
+
+            <!-- Voz Oficial -->
+            <article class="group relative p-4 sm:p-5 rounded-2xl bg-white/75 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800 hover:border-brand-neonPink/60 flex flex-col justify-between gap-4 transition-all hover:-translate-y-0.5">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <img src="img/directiva/vozoficial.webp" alt="Retrato de Andrea Moreno, Voz Oficial de Radio FE 4:18"
+                         class="w-16 h-16 rounded-2xl object-cover object-top ring-2 ring-brand-neonPink/70 shrink-0 shadow-lg" loading="lazy" decoding="async">
+                    <div class="min-w-0">
+                        <span class="inline-block px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-brand-neonPink/15 text-brand-neonPink mb-1">
+                            Voz Oficial
+                        </span>
+                        <h4 class="text-base font-black text-zinc-900 dark:text-white truncate">Andrea Moreno</h4>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">Locución • Top 5 Musical</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 pt-3 border-t border-zinc-200/70 dark:border-zinc-800/80">
+                    <a href="https://wa.me/584225183677?text=Hola%20Andrea,%20solicito%20informaci%C3%B3n%20de%20Voz%20Over%20en%20Radio%20FE%204:18."
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i> Solicitar Voz Over
+                    </a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function () {
+        document.querySelectorAll('.copy-contact-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const value = btn.dataset.copy || '';
+                if (!value) return;
+                try {
+                    await navigator.clipboard.writeText(value);
+                } catch (_) {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = value;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    tmp.remove();
+                }
+                const toast = document.getElementById('toast-msg');
+                if (toast) {
+                    toast.textContent = `Copiado: ${value}`;
+                    toast.classList.add('show');
+                    clearTimeout(window.__toastTimer);
+                    window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+                }
+            });
+        });
+    })();
+</script>
                 </section>
 
                 <!-- PLAN DE ORACIÓN 6-3-9 & NUESTRA MISIÓN -->
                 <section id="oracion" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-base font-black tracking-tight flex items-center gap-2">
-                                <i class="fa-solid fa-hands-praying text-brand-neon"></i> Plan de Oración 6 - 3 - 9
-                            </h3>
-                            <span class="text-[10px] font-bold uppercase text-zinc-400">1 Tes. 5:17</span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <div class="p-4 bg-zinc-100/70 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 rounded-2xl flex flex-col justify-between gap-3">
-                                <div>
-                                    <span class="font-mono font-black text-xs text-brand-neon">06:00 AM</span>
-                                    <p class="font-bold text-xs mt-1">Pastores y Líderes</p>
-                                </div>
-                                <div class="flex gap-2">
-                                    <button type="button" onclick="enviarOracionWhatsapp('6:00 AM')" class="w-1/2 py-1.5 bg-green-500/15 hover:bg-green-500 text-green-500 hover:text-white rounded-lg transition-colors"><i class="fa-brands fa-whatsapp"></i></button>
-                                    <button type="button" onclick="descargarRecordatorio(6, 'Oración por Pastores y Líderes')" class="w-1/2 py-1.5 bg-zinc-200/70 dark:bg-zinc-700 rounded-lg hover:bg-brand-neon hover:text-black transition-colors"><i class="fa-regular fa-bell"></i></button>
-                                </div>
-                            </div>
-                            <div class="p-4 bg-zinc-100/70 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 rounded-2xl flex flex-col justify-between gap-3">
-                                <div>
-                                    <span class="font-mono font-black text-xs text-brand-neonPink">03:00 PM</span>
-                                    <p class="font-bold text-xs mt-1">Nuestra Nación, Venezuela</p>
-                                </div>
-                                <div class="flex gap-2">
-                                    <button type="button" onclick="enviarOracionWhatsapp('3:00 PM')" class="w-1/2 py-1.5 bg-green-500/15 hover:bg-green-500 text-green-500 hover:text-white rounded-lg transition-colors"><i class="fa-brands fa-whatsapp"></i></button>
-                                    <button type="button" onclick="descargarRecordatorio(15, 'Oración por Venezuela')" class="w-1/2 py-1.5 bg-zinc-200/70 dark:bg-zinc-700 rounded-lg hover:bg-brand-neonPink hover:text-white transition-colors"><i class="fa-regular fa-bell"></i></button>
-                                </div>
-                            </div>
-                            <div class="p-4 bg-zinc-100/70 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 rounded-2xl flex flex-col justify-between gap-3">
-                                <div>
-                                    <span class="font-mono font-black text-xs text-zinc-500 dark:text-zinc-300">09:00 PM</span>
-                                    <p class="font-bold text-xs mt-1">Las Familias</p>
-                                </div>
-                                <div class="flex gap-2">
-                                    <button type="button" onclick="enviarOracionWhatsapp('9:00 PM')" class="w-1/2 py-1.5 bg-green-500/15 hover:bg-green-500 text-green-500 hover:text-white rounded-lg transition-colors"><i class="fa-brands fa-whatsapp"></i></button>
-                                    <button type="button" onclick="descargarRecordatorio(21, 'Oración por las Familias')" class="w-1/2 py-1.5 bg-zinc-200/70 dark:bg-zinc-700 rounded-lg hover:bg-zinc-400 hover:text-black transition-colors"><i class="fa-regular fa-bell"></i></button>
-                                </div>
-                            </div>
+                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between gap-4">
+    <div class="space-y-3">
+        <div class="flex items-start justify-between gap-2">
+            <div>
+                <h3 class="text-base font-black tracking-tight flex items-center gap-2">
+                    <i class="fa-solid fa-hands-praying text-brand-neon"></i> Plan de Oración 6 - 3 - 9
+                </h3>
+                <p class="text-xs text-zinc-500 mt-0.5">Tres pausas diarias en un mismo acuerdo • Hora VET</p>
+            </div>
+            <span id="prayer-next-badge" class="px-2.5 py-1 rounded-full text-[10px] font-mono font-black uppercase bg-brand-neon/15 text-brand-neon shrink-0">
+                1 Tes. 5:17
+            </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <!-- 06:00 AM -->
+            <div data-prayer-hour="6" class="prayer-card p-4 bg-zinc-100/75 dark:bg-zinc-800/45 border border-zinc-200/60 dark:border-zinc-700/50 rounded-2xl flex flex-col justify-between gap-3 transition-all">
+                <div>
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="font-mono font-black text-xs text-brand-neon">06:00 AM</span>
+                        <span class="prayer-tag text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-zinc-200/80 dark:bg-zinc-700/80 text-zinc-500 dark:text-zinc-300">Alba</span>
+                    </div>
+                    <p class="font-bold text-xs mt-1.5 text-zinc-900 dark:text-white">Pastores y Líderes</p>
+                    <p class="text-[11px] text-zinc-500 mt-0.5 leading-snug">Sabiduría, discernimiento y cobertura.</p>
+                </div>
+                <div class="flex gap-1.5">
+                    <button type="button" onclick="enviarOracionWhatsapp('6:00 AM')" title="Enviar motivo por WhatsApp"
+                            class="w-1/2 py-1.5 bg-green-500/15 hover:bg-green-500 text-green-500 hover:text-white rounded-lg text-xs font-bold transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </button>
+                    <button type="button" onclick="descargarRecordatorio(6, 'Oración por Pastores y Líderes')" title="Descargar recordatorio"
+                            class="w-1/2 py-1.5 bg-zinc-200/70 dark:bg-zinc-700 rounded-lg text-xs font-bold hover:bg-brand-neon hover:text-black transition-colors">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 03:00 PM -->
+            <div data-prayer-hour="15" class="prayer-card p-4 bg-zinc-100/75 dark:bg-zinc-800/45 border border-zinc-200/60 dark:border-zinc-700/50 rounded-2xl flex flex-col justify-between gap-3 transition-all">
+                <div>
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="font-mono font-black text-xs text-brand-neonPink">03:00 PM</span>
+                        <span class="prayer-tag text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-zinc-200/80 dark:bg-zinc-700/80 text-zinc-500 dark:text-zinc-300">Clamor</span>
+                    </div>
+                    <p class="font-bold text-xs mt-1.5 text-zinc-900 dark:text-white">Nuestra Nación, Venezuela</p>
+                    <p class="text-[11px] text-zinc-500 mt-0.5 leading-snug">Paz, justicia y avivamiento en la tierra.</p>
+                </div>
+                <div class="flex gap-1.5">
+                    <button type="button" onclick="enviarOracionWhatsapp('3:00 PM')" title="Enviar motivo por WhatsApp"
+                            class="w-1/2 py-1.5 bg-green-500/15 hover:bg-green-500 text-green-500 hover:text-white rounded-lg text-xs font-bold transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </button>
+                    <button type="button" onclick="descargarRecordatorio(15, 'Oración por Venezuela')" title="Descargar recordatorio"
+                            class="w-1/2 py-1.5 bg-zinc-200/70 dark:bg-zinc-700 rounded-lg text-xs font-bold hover:bg-brand-neonPink hover:text-white transition-colors">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 09:00 PM -->
+            <div data-prayer-hour="21" class="prayer-card p-4 bg-zinc-100/75 dark:bg-zinc-800/45 border border-zinc-200/60 dark:border-zinc-700/50 rounded-2xl flex flex-col justify-between gap-3 transition-all">
+                <div>
+                    <div class="flex items-center justify-between gap-1">
+                        <span class="font-mono font-black text-xs text-zinc-700 dark:text-zinc-200">09:00 PM</span>
+                        <span class="prayer-tag text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-zinc-200/80 dark:bg-zinc-700/80 text-zinc-500 dark:text-zinc-300">Hogar</span>
+                    </div>
+                    <p class="font-bold text-xs mt-1.5 text-zinc-900 dark:text-white">Las Familias</p>
+                    <p class="text-[11px] text-zinc-500 mt-0.5 leading-snug">Restauración, provisión y unidad en casa.</p>
+                </div>
+                <div class="flex gap-1.5">
+                    <button type="button" onclick="enviarOracionWhatsapp('9:00 PM')" title="Enviar motivo por WhatsApp"
+                            class="w-1/2 py-1.5 bg-green-500/15 hover:bg-green-500 text-green-500 hover:text-white rounded-lg text-xs font-bold transition-colors">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </button>
+                    <button type="button" onclick="descargarRecordatorio(21, 'Oración por las Familias')" title="Descargar recordatorio"
+                            class="w-1/2 py-1.5 bg-zinc-200/70 dark:bg-zinc-700 rounded-lg text-xs font-bold hover:bg-zinc-400 hover:text-black transition-colors">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 text-[11px]">
+        <span class="font-semibold text-zinc-500">1 Tesalonicenses 5:17</span>
+        <button type="button" onclick="enviarOracionWhatsapp('Plan 6-3-9')"
+                class="inline-flex items-center gap-1.5 font-extrabold text-brand-neonPink hover:underline">
+            <i class="fa-solid fa-paper-plane"></i> Enviar petición al altar
+        </button>
+
+<script>
+    (function () {
+        const badgeEl = document.getElementById('prayer-next-badge');
+        const nowVet = new Date(Date.now() - 4 * 60 * 60 * 1000);
+        const hour = nowVet.getUTCHours();
+        const nextHour = hour < 6 ? 6 : hour < 15 ? 15 : hour < 21 ? 21 : 6;
+
+        document.querySelectorAll('.prayer-card').forEach((card) => {
+            if (Number(card.dataset.prayerHour) === nextHour) {
+                card.classList.add('ring-2', 'ring-brand-neon/60');
+            }
+        });
+
+        if (badgeEl) {
+            const label = nextHour === 6 ? '06:00 AM' : nextHour === 15 ? '03:00 PM' : '09:00 PM';
+            badgeEl.textContent = `Próx: ${label}`;
+        }
+    })();
+</script>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
-                        <div class="flex items-center justify-between mb-3">
-                            <h3 class="text-base font-black tracking-tight bg-gradient-to-r from-brand-neon to-brand-neonPink bg-clip-text text-transparent">Nuestra Misión y Señal</h3>
-                            <span class="text-[10px] font-black uppercase text-brand-neonPink animate-pulse-slow"><i class="fa-solid fa-volume-high mr-1"></i>24/7</span>
-                        </div>
-                        <div class="space-y-3 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                            <p>Bienvenidos a <strong class="text-zinc-900 dark:text-zinc-100">Radio FE 4:18</strong>, una estación de radio cristiana que transmite de forma digital desde Barinas, Venezuela. Nuestro compromiso es ser un faro de luz en internet, impulsando el <strong class="text-brand-neon">talento cristiano venezolano</strong> a nivel global.</p>
-                            <p>Ofrecemos una <strong class="text-zinc-900 dark:text-zinc-100">programación variada</strong> las 24 horas del día, con música cristiana contemporánea, urbana y tradicional, acompañada de <strong class="text-zinc-900 dark:text-zinc-100">reflexiones bíblicas</strong> y espacios comunitarios.</p>
-                        </div>
-                    </div>
+                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl flex flex-col justify-between gap-4">
+    <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+            <h3 class="text-base font-black tracking-tight bg-gradient-to-r from-brand-neon to-brand-neonPink bg-clip-text text-transparent">
+                Nuestra Misión y Señal
+            </h3>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-500/15 text-emerald-500">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span>24/7 Digital
+            </span>
+        </div>
+
+        <p class="text-base sm:text-lg font-extrabold tracking-tight text-zinc-900 dark:text-white leading-snug mb-2.5">
+            Señal que acompaña, música que eleva.
+        </p>
+
+        <div class="space-y-2.5 text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+            <p>
+                Transmitimos desde <strong class="text-zinc-900 dark:text-white">Barinas, Venezuela</strong> para todo el mundo: un punto de encuentro digital donde impulsamos <strong class="text-brand-neon">música y talento cristiano</strong> de cualquier país o idioma.
+            </p>
+            <p>
+                Alabanzas contemporáneas, urbanas y tradicionales se cruzan con reflexiones bíblicas y espacios reales de comunidad. Si hoy buscas un respiro, aquí no solo escuchas: <strong class="text-zinc-900 dark:text-white">participas</strong>.
+            </p>
+        </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60">
+        <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20quiero%20pedir%20un%20tema%20cristiano%20y%20dejar%20un%20saludo."
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366]/15 text-emerald-500 hover:bg-[#25D366] hover:text-white text-xs font-extrabold transition-all">
+            <i class="fa-brands fa-whatsapp"></i> Pedir tema cristiano
+        </a>
+        <a href="#comunidad"
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-neon/15 text-brand-neon hover:bg-brand-neon hover:text-black text-xs font-extrabold transition-all">
+            <i class="fa-solid fa-sliders"></i> Enviar demo
+        </a>
+        <button type="button" onclick="enviarOracionWhatsapp('Hoy')"
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-brand-neonPink/15 text-brand-neonPink hover:bg-brand-neonPink hover:text-white text-xs font-extrabold transition-all">
+            <i class="fa-solid fa-hands-praying"></i> Pedir oración
+        </button>
+    </div>
+</div>
                 </section>
 
                 <!-- COMUNIDAD: WHATSAPP & ENVÍO DE DEMOS -->
-                <section id="comunidad" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
-                        <h3 class="text-base font-black tracking-tight mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-comment-dots text-brand-neon"></i> Comunícate con Cabina
-                        </h3>
-                        <form id="whatsapp-contact-form" class="space-y-3">
-                            <div class="grid grid-cols-3 gap-2">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="msg_type" value="oracion" checked class="sr-only peer">
-                                    <div class="p-2.5 text-center rounded-xl border border-zinc-200 dark:border-zinc-700 peer-checked:border-brand-neonPink peer-checked:bg-brand-neonPink/10 peer-checked:text-brand-neonPink transition-all">
-                                        <i class="fa-solid fa-hands-praying block text-sm mb-0.5"></i>
-                                        <span class="text-[10px] font-bold uppercase">Oración</span>
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="msg_type" value="saludo" class="sr-only peer">
-                                    <div class="p-2.5 text-center rounded-xl border border-zinc-200 dark:border-zinc-700 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
-                                        <i class="fa-solid fa-microphone block text-sm mb-0.5"></i>
-                                        <span class="text-[10px] font-bold uppercase">Saludo</span>
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="msg_type" value="cancion" class="sr-only peer">
-                                    <div class="p-2.5 text-center rounded-xl border border-zinc-200 dark:border-zinc-700 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
-                                        <i class="fa-solid fa-music block text-sm mb-0.5"></i>
-                                        <span class="text-[10px] font-bold uppercase">Canción</span>
-                                    </div>
-                                </label>
-                            </div>
-                            <input type="text" id="form-name" required placeholder="Tu nombre..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
-                            <textarea id="form-message" rows="3" required placeholder="Escribe tu mensaje aquí..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon resize-none"></textarea>
-                            <button type="submit" class="w-full py-3 bg-[#25D366] hover:bg-[#1ea952] text-white font-extrabold uppercase text-xs rounded-xl flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-brands fa-whatsapp text-base"></i> Enviar por WhatsApp
-                            </button>
-                        </form>
-                        <div id="success-message" class="hidden mt-3 p-2.5 rounded-xl bg-green-500/20 text-green-500 text-center font-bold text-xs uppercase">¡Abriendo WhatsApp!</div>
-                    </div>
+<section id="comunidad" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <!-- CABINA -->
+    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="flex items-start justify-between gap-3">
+            <div>
+                <h3 class="text-base font-black tracking-tight flex items-center gap-2">
+                    <i class="fa-solid fa-radio text-brand-neon"></i> Cabina en Vivo
+                </h3>
+                <p class="text-xs text-zinc-500 mt-0.5">Hazte escuchar: saludos, peticiones de alabanza o clamor al aire.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase bg-emerald-500/15 text-emerald-500 shrink-0">
+                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse"></span> WhatsApp Directo
+            </span>
+        </div>
 
-                    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <div>
-                                <h3 class="text-base font-black tracking-tight">Envía tu Demo o Canción</h3>
-                                <p class="text-xs text-zinc-500">Canal directo para artistas y ministerios</p>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-black uppercase bg-brand-neonPink/10 text-brand-neonPink">Programación</span>
-                        </div>
-                        <form id="demo-submit-form" class="space-y-3">
-                            <input id="demo-artist" type="text" required placeholder="Artista, banda o ministerio..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
-                            <input id="demo-track" type="text" required placeholder="Título del tema / género..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
-                            <input id="demo-link" type="url" required placeholder="Enlace (YouTube, Drive, SoundCloud, Spotify)..." class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
-                            <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-neonPink to-pink-500 hover:brightness-110 text-white font-extrabold uppercase text-xs rounded-xl flex items-center justify-center gap-2 transition-all">
-                                <i class="fa-brands fa-whatsapp text-base"></i> Enviar Propuesta Musical
-                            </button>
-                        </form>
+        <form id="whatsapp-contact-form" class="space-y-3">
+            <div class="grid grid-cols-3 gap-2">
+                <label class="cursor-pointer">
+                    <input type="radio" name="msg_type" value="oracion" checked class="sr-only peer">
+                    <div class="p-2.5 text-center rounded-xl border border-zinc-200 dark:border-zinc-700 peer-checked:border-brand-neonPink peer-checked:bg-brand-neonPink/10 peer-checked:text-brand-neonPink transition-all">
+                        <i class="fa-solid fa-hands-praying block text-sm mb-0.5"></i>
+                        <span class="text-[10px] font-bold uppercase">Oración</span>
                     </div>
-                </section>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" name="msg_type" value="saludo" class="sr-only peer">
+                    <div class="p-2.5 text-center rounded-xl border border-zinc-200 dark:border-zinc-700 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
+                        <i class="fa-solid fa-microphone block text-sm mb-0.5"></i>
+                        <span class="text-[10px] font-bold uppercase">Saludo</span>
+                    </div>
+                </label>
+                <label class="cursor-pointer">
+                    <input type="radio" name="msg_type" value="cancion" class="sr-only peer">
+                    <div class="p-2.5 text-center rounded-xl border border-zinc-200 dark:border-zinc-700 peer-checked:border-brand-neon peer-checked:bg-brand-neon/10 peer-checked:text-brand-neon transition-all">
+                        <i class="fa-solid fa-music block text-sm mb-0.5"></i>
+                        <span class="text-[10px] font-bold uppercase">Pedir Tema</span>
+                    </div>
+                </label>
+            </div>
 
-                <!-- ALIADOS & NOTAS -->
-                <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div id="aliados" class="lg:col-span-7 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
-                        <div class="flex items-center justify-between gap-3 mb-5">
-                            <div>
-                                <h3 class="text-lg font-black tracking-tight">Nuestros Aliados</h3>
-                                <p class="text-xs text-zinc-500">Marcas y proyectos que confían en nuestra señal</p>
-                            </div>
-                            <a id="btn-pedir-info" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-[10px] font-black tracking-wider uppercase rounded-full border border-brand-neon text-brand-neon bg-brand-neon/10 hover:bg-brand-neon hover:text-black transition-all">
-                                <i class="fa-brands fa-whatsapp text-xs"></i> Anúnciate
-                            </a>
-                        </div>
-                        <div id="aliados-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5"></div>
-                    </div>
+            <!-- Chips rápidos para romper el hielo -->
+            <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-quick-msg="¡Bendiciones desde Barinas! Sintonizando la señal 24/7."
+                        class="quick-chip px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neon hover:text-black transition-colors">
+                    ✨ Saludo en vivo
+                </button>
+                <button type="button" data-quick-msg="¿Pueden programar una alabanza que edifique a mi familia hoy?"
+                        class="quick-chip px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neon hover:text-black transition-colors">
+                    🎶 Pedir alabanza
+                </button>
+                <button type="button" data-quick-msg="Les comparto un motivo de oración para el Plan 6-3-9."
+                        class="quick-chip px-2.5 py-1 rounded-full text-[10px] font-bold bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink hover:text-white transition-colors">
+                    🙏 Clamor familiar
+                </button>
+            </div>
 
-                    <div id="notas" class="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
-                        <h3 class="text-lg font-black tracking-tight mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-newspaper text-brand-neonPink"></i> Notas &amp; Lanzamientos
-                        </h3>
-                        <div id="contenedor-noticia" class="flex flex-col gap-4">
-                            <div class="py-6 text-center text-xs text-zinc-500 animate-pulse">Cargando noticias...</div>
-                        </div>
-                    </div>
-                </section>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input type="text" id="form-name" required placeholder="Tu nombre o iglesia..."
+                       class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
+                <input type="text" id="form-city" placeholder="Ciudad y país (opcional)..."
+                       class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
+            </div>
+
+            <textarea id="form-message" rows="3" required placeholder="Escribe tu dedicatoria, saludo o petición..."
+                      class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon resize-none"></textarea>
+
+            <button type="submit" class="w-full py-3 bg-[#25D366] hover:bg-[#1ea952] text-white font-extrabold uppercase text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/15 transition-all">
+                <i class="fa-brands fa-whatsapp text-base"></i> Lanzar Mensaje a Cabina
+            </button>
+        </form>
+        <div id="success-message" class="hidden p-2.5 rounded-xl bg-green-500/20 text-green-500 text-center font-bold text-xs uppercase">¡Listo! Abriendo WhatsApp...</div>
+    </div>
+
+    <!-- DEMOS Y LANZAMIENTOS -->
+    <div class="lg:col-span-6 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="flex items-start justify-between gap-2">
+            <div>
+                <h3 class="text-base font-black tracking-tight flex items-center gap-2">
+                    <i class="fa-solid fa-compact-disc text-brand-neonPink"></i> ¿Suena tu Música Aquí?
+                </h3>
+                <p class="text-xs text-zinc-500 mt-0.5">Recibimos <strong class="text-zinc-700 dark:text-zinc-300">temas cristianos</strong> de cualquier país o idioma.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-black uppercase bg-brand-neonPink/10 text-brand-neonPink shrink-0">Curaduría 24/7</span>
+        </div>
+
+        <form id="demo-submit-form" class="space-y-3">
+            <input id="demo-artist" type="text" required placeholder="Artista, banda, salmista o ministerio..."
+                   class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <input id="demo-track" type="text" required placeholder="Título del tema cristiano / género..."
+                       class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
+                <select id="demo-lang" aria-label="Idioma o formato"
+                        class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon text-zinc-700 dark:text-zinc-200">
+                    <option value="Español">Idioma: Español</option>
+                    <option value="Inglés">Idioma: Inglés</option>
+                    <option value="Portugués">Idioma: Portugués</option>
+                    <option value="Otro / Instrumental">Otro / Instrumental</option>
+                </select>
+            </div>
+
+            <input id="demo-link" type="url" required placeholder="Enlace oficial o demo (YouTube, Spotify, Drive, SoundCloud)..."
+                   class="w-full p-3 text-sm bg-zinc-100/80 dark:bg-zinc-800/70 border border-zinc-200 dark:border-zinc-700 rounded-xl outline-none focus:border-brand-neon">
+
+            <div class="flex items-center justify-between gap-2 text-[11px] text-zinc-500 px-1">
+                <span><i class="fa-solid fa-circle-check text-brand-neon mr-1"></i>Revisión por programación</span>
+                <span>Sin costo de envío</span>
+            </div>
+
+            <button type="submit" class="w-full py-3 bg-gradient-to-r from-brand-neonPink to-pink-500 hover:brightness-110 text-white font-extrabold uppercase text-xs rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-pink-500/20 transition-all">
+                <i class="fa-solid fa-paper-plane text-sm"></i> Postular Tema Cristiano
+            </button>
+        </form>
+    </div>
+</section>
+
+<script>
+    (function () {
+        const msgBox = document.getElementById('form-message');
+        const cityInput = document.getElementById('form-city');
+        const langSelect = document.getElementById('demo-lang');
+        const trackInput = document.getElementById('demo-track');
+
+        document.querySelectorAll('.quick-chip').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                if (!msgBox) return;
+                msgBox.value = btn.dataset.quickMsg || '';
+                msgBox.focus();
+            });
+        });
+
+        // Si app.js ya escucha submit y arma su propio URL, solo anexamos ciudad/idioma si no lo hace
+        const demoForm = document.getElementById('demo-submit-form');
+        if (demoForm && trackInput && langSelect) {
+            demoForm.addEventListener('submit', () => {
+                if (!trackInput.value.includes('[')) {
+                    trackInput.dataset.rawValue = trackInput.value;
+                    trackInput.value = `${trackInput.value} [${langSelect.value}]`;
+                    setTimeout(() => {
+                        if (trackInput.dataset.rawValue) trackInput.value = trackInput.dataset.rawValue;
+                    }, 300);
+                }
+            });
+        }
+
+        const cabinForm = document.getElementById('whatsapp-contact-form');
+        if (cabinForm && msgBox && cityInput && cityInput.value.trim()) {
+            cabinForm.addEventListener('submit', () => {
+                if (!msgBox.value.includes('(')) {
+                    msgBox.dataset.rawValue = msgBox.value;
+                    msgBox.value = `${msgBox.value} (${cityInput.value.trim()})`;
+                    setTimeout(() => {
+                        if (msgBox.dataset.rawValue) msgBox.value = msgBox.dataset.rawValue;
+                    }, 300);
+                }
+            });
+        }
+    })();
+</script>
+
+               <!-- ALIADOS (ANCHO COMPLETO ARRIBA) -->
+<section id="aliados" class="relative overflow-hidden bg-gradient-to-br from-white/85 via-white/75 to-brand-neon/10 dark:from-zinc-900/85 dark:via-zinc-900/70 dark:to-brand-neon/15 border-2 border-brand-neon/40 dark:border-brand-neon/35 glass-panel rounded-3xl p-6 sm:p-8 shadow-2xl shadow-brand-neon/15 space-y-6">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-5 border-b border-zinc-200/70 dark:border-zinc-800/80">
+        <div class="space-y-1.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-brand-neon/20 text-brand-neon border border-brand-neon/30">
+                <i class="fa-solid fa-handshake"></i> Sostenimiento de la Señal • Red de Aliados
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-black tracking-tight text-zinc-900 dark:text-white">
+                Nuestros <span class="bg-gradient-to-r from-brand-neon to-brand-neonPink bg-clip-text text-transparent">Aliados</span>
+            </h3>
+            <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                <strong class="text-zinc-900 dark:text-white">Gracias a ellos nos mantenemos al aire 24/7.</strong> Cada marca, comercio, ministerio y amigo aliado hace posible que la señal de Radio FE 4:18 siga llegando sin interrupciones.
+            </p>
+        </div>
+        <a id="btn-pedir-info" href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20quiero%20información%20para%20ser%20aliado%20comercial."
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center justify-center gap-2.5 px-5 py-3.5 text-xs sm:text-sm font-black uppercase rounded-2xl bg-gradient-to-r from-brand-neon to-brand-neonPink text-white hover:brightness-110 shadow-xl shadow-brand-neon/25 transition-all shrink-0">
+            <i class="fa-brands fa-whatsapp text-base"></i> Súmate como Aliado
+        </a>
+    </div>
+
+    <!-- Grid poblado por app.js + espacio reservado para nuevos aliados -->
+    <div class="space-y-4">
+        <div id="aliados-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
+
+        <!-- Espacio visible para empresas o personas que quieran aliarse -->
+        <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20queremos%20ocupar%20un%20espacio%20en%20la%20sección%20de%20Aliados."
+           target="_blank" rel="noopener noreferrer"
+           class="group flex flex-col sm:flex-row items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl border-2 border-dashed border-brand-neon/50 hover:border-brand-neonPink bg-white/60 dark:bg-zinc-950/50 hover:bg-brand-neon/10 transition-all">
+            <div class="flex items-center gap-4 text-center sm:text-left">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-brand-neon/20 to-brand-neonPink/20 border border-brand-neon/40 flex items-center justify-center text-brand-neon group-hover:scale-105 transition-transform shrink-0">
+                    <i class="fa-solid fa-plus text-2xl"></i>
+                </div>
+                <div>
+                    <p class="text-xs font-black uppercase tracking-widest text-brand-neonPink">Espacio Disponible</p>
+                    <h4 class="text-base sm:text-lg font-black text-zinc-900 dark:text-white">¿Tu empresa, emprendimiento o ministerio quiere aliarse?</h4>
+                    <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300">Reserva tu lugar aquí y respalda la transmisión de Radio FE 4:18.</p>
+                </div>
+            </div>
+            <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-black text-xs font-black uppercase shrink-0 group-hover:bg-brand-neon group-hover:text-black transition-colors">
+                Reservar espacio <i class="fa-solid fa-arrow-right"></i>
+            </span>
+        </a>
+    </div>
+</section>
+
+<!-- NOTAS & LANZAMIENTOS (ANCHO COMPLETO ABAJO) -->
+<section id="notas" class="bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200/60 dark:border-zinc-800/60">
+        <div class="space-y-1">
+            <h3 class="text-xl font-black tracking-tight flex items-center gap-2">
+                <i class="fa-solid fa-newspaper text-brand-neonPink"></i> Notas &amp; Lanzamientos
+            </h3>
+            <p class="text-xs text-zinc-500">Estrenos cristianos, avisos editoriales y cobertura especial de la emisora.</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-black uppercase bg-brand-neonPink/15 text-brand-neonPink shrink-0 w-fit">
+            Al día
+        </span>
+    </div>
+
+    <div id="contenedor-noticia" data-limit="4" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl border border-zinc-200/60 dark:border-zinc-800/60 p-4 space-y-3 animate-pulse">
+            <div class="aspect-[16/9] rounded-xl bg-zinc-200/80 dark:bg-zinc-800"></div>
+            <div class="h-3 w-24 rounded bg-zinc-200/80 dark:bg-zinc-800"></div>
+            <div class="h-4 w-4/5 rounded bg-zinc-200/80 dark:bg-zinc-800"></div>
+        </div>
+        <div class="hidden sm:block rounded-2xl border border-zinc-200/60 dark:border-zinc-800/60 p-4 space-y-3 animate-pulse">
+            <div class="aspect-[16/9] rounded-xl bg-zinc-200/80 dark:bg-zinc-800"></div>
+            <div class="h-3 w-24 rounded bg-zinc-200/80 dark:bg-zinc-800"></div>
+            <div class="h-4 w-4/5 rounded bg-zinc-200/80 dark:bg-zinc-800"></div>
+        </div>
+        <div class="hidden lg:block rounded-2xl border border-zinc-200/60 dark:border-zinc-800/60 p-4 space-y-3 animate-pulse">
+            <div class="aspect-[16/9] rounded-xl bg-zinc-200/80 dark:bg-zinc-800"></div>
+            <div class="h-3 w-24 rounded bg-zinc-200/80 dark:bg-zinc-800"></div>
+            <div class="h-4 w-4/5 rounded bg-zinc-200/80 dark:bg-zinc-800"></div>
+        </div>
+        <div class="hidden lg:block rounded-2xl border border-zinc-200/60 dark:border-zinc-800/60 p-4 space-y-3 animate-pulse">
+            <div class="aspect-[16/9] rounded-xl bg-zinc-200/80 dark:bg-zinc-800"></div>
+            <div class="h-3 w-24 rounded bg-zinc-200/80 dark:bg-zinc-800"></div>
+            <div class="h-4 w-4/5 rounded bg-zinc-200/80 dark:bg-zinc-800"></div>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function () {
+        const btn = document.getElementById('btn-pedir-info');
+        if (!btn) return;
+        document.querySelectorAll('.ally-plan-btn').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const plan = chip.dataset.allyPlan || 'Alianza';
+                document.querySelectorAll('.ally-plan-btn').forEach((c) => {
+                    c.classList.remove('ring-2', 'ring-brand-neon');
+                });
+                chip.classList.add('ring-2', 'ring-brand-neon');
+                const text = encodeURIComponent(`Hola Radio FE 4:18, me interesa información sobre: ${plan}.`);
+                btn.href = `https://wa.me/584225183677?text=${text}`;
+            });
+        });
+    })();
+</script>
 
                 <!-- CINTILLO CONTEXTO MEDIA GROUP -->
                 <section class="bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-2xl p-4 shadow-lg">
@@ -775,24 +1184,169 @@
                     </div>
                 </section>
 
-                <!-- FOOTER -->
-                <footer class="pt-6 border-t border-zinc-200/60 dark:border-zinc-800/60 text-zinc-500 dark:text-zinc-400">
-                    <div class="grid grid-cols-1 md:grid-cols-3 items-center gap-6 text-center md:text-left">
-                        <div>
-                            <p class="text-xs font-black tracking-widest text-zinc-800 dark:text-zinc-200 uppercase">© <span id="footer-year">2026</span> Radio FE 4:18</p>
-                            <p class="text-[11px] mt-1">Estación Cristiana Digital • Barinas, Venezuela.</p>
-                        </div>
-                        <div class="flex justify-center">
-                            <a href="https://www.dmca.com/Protection/Status.aspx?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe" target="_blank" rel="noopener noreferrer" title="DMCA.com Protection Status" class="dmca-badge">
-                                <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe" alt="DMCA.com Protection Status" class="h-5 w-auto" loading="lazy">
-                            </a>
-                        </div>
-                        <div class="md:text-right">
-                            <p class="text-[11px] font-mono font-bold uppercase">2 Corintios 4:18</p>
-                            <p class="text-xs mt-1">Desarrollado por <a href="https://wa.me/584225183677" target="_blank" rel="noopener noreferrer" class="font-extrabold text-zinc-800 dark:text-zinc-100 hover:text-brand-neon">@EliaquinMarin</a></p>
-                        </div>
-                    </div>
-                </footer>
+ <!-- FOOTER MODERNO CON CANAL DE WHATSAPP Y SUB-ENLACES -->
+<footer class="relative overflow-hidden mt-6 rounded-3xl bg-white/75 dark:bg-zinc-900/65 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel p-6 sm:p-8 text-zinc-600 dark:text-zinc-300 shadow-xl">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-7 border-b border-zinc-200/60 dark:border-zinc-800/70">
+        <!-- Identidad -->
+        <div class="lg:col-span-4 space-y-3">
+            <a href="#inicio" class="inline-flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-neon to-brand-neonPink p-1.5 flex items-center justify-center shadow-lg shadow-brand-neon/20 group-hover:scale-105 transition-transform">
+                    <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-full w-auto object-contain">
+                </div>
+                <div>
+                    <p class="font-black text-base tracking-tight text-zinc-900 dark:text-white leading-none">RADIO FE 4:18</p>
+                    <p class="text-[10px] font-bold uppercase tracking-widest text-brand-neon mt-1">Barinas, Venezuela • 24/7</p>
+                </div>
+            </a>
+            <p class="text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                Emisora cristiana digital transmitiendo alabanzas, reflexiones bíblicas y programación en vivo desde Barinas para el mundo.
+            </p>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-500 text-[10px] font-black uppercase tracking-wider">
+                <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span> Señal Digital Activa
+            </div>
+        </div>
+
+        <!-- Índice y sub-enlaces por bloque -->
+        <div class="lg:col-span-3 space-y-3">
+            <h4 class="text-[11px] font-black uppercase tracking-widest text-zinc-900 dark:text-white">Secciones</h4>
+            <div class="space-y-2.5 text-xs">
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-wider text-brand-neon mb-1">Señal &amp; Música</p>
+                    <ul class="space-y-1 pl-2.5 border-l border-zinc-300/70 dark:border-zinc-700/80 font-semibold">
+                        <li><a href="#top5" class="hover:text-brand-neon transition-colors">Top 5 Musical</a></li>
+                        <li><a href="#parrilla" class="hover:text-brand-neon transition-colors">Parrilla &amp; Directiva</a></li>
+                        <li><a href="#notas" class="hover:text-brand-neon transition-colors">Notas &amp; Lanzamientos</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-wider text-brand-neonPink mb-1">Participación</p>
+                    <ul class="space-y-1 pl-2.5 border-l border-zinc-300/70 dark:border-zinc-700/80 font-semibold">
+                        <li><a href="#oracion" class="hover:text-brand-neon transition-colors">Plan de Oración 6-3-9</a></li>
+                        <li><a href="#comunidad" class="hover:text-brand-neon transition-colors">Cabina &amp; Demos</a></li>
+                        <li><a href="#aliados" class="hover:text-brand-neon transition-colors">Red de Aliados</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacto directo -->
+        <div class="lg:col-span-3 space-y-2.5">
+            <h4 class="text-[11px] font-black uppercase tracking-widest text-zinc-900 dark:text-white">Contacto</h4>
+            <ul class="space-y-2.5 text-xs">
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-location-dot text-brand-neon mt-0.5 shrink-0"></i>
+                    <span>Barinas, Estado Barinas, Venezuela</span>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                    <a href="mailto:radiofe418@gmail.com" class="inline-flex items-center gap-2 hover:text-brand-neon transition-colors truncate">
+                        <i class="fa-regular fa-envelope text-brand-neon shrink-0"></i>
+                        <span class="truncate">radiofe418@gmail.com</span>
+                    </a>
+                    <button type="button" data-copy="radiofe418@gmail.com" title="Copiar correo" aria-label="Copiar correo"
+                            class="footer-copy-btn px-2 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neon hover:text-black text-[10px] font-bold transition-colors shrink-0">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </li>
+                <li class="flex items-center justify-between gap-2">
+                    <a href="https://wa.me/584225283677?text=Hola%20Radio%20FE%204:18,%20me%20comunico%20desde%20la%20web."
+                       target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 hover:text-emerald-500 transition-colors font-mono font-semibold">
+                        <i class="fa-brands fa-whatsapp text-emerald-500 shrink-0"></i>
+                        <span>+58 422 5283677</span>
+                    </a>
+                    <button type="button" data-copy="+58 422 5283677" title="Copiar teléfono" aria-label="Copiar teléfono"
+                            class="footer-copy-btn px-2 py-1 rounded-lg bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neon hover:text-black text-[10px] font-bold transition-colors shrink-0">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Canal de WhatsApp, redes y apoyo -->
+        <div class="lg:col-span-2 space-y-3">
+            <h4 class="text-[11px] font-black uppercase tracking-widest text-zinc-900 dark:text-white">Comunidad</h4>
+            <a href="https://whatsapp.com/channel/0029VbDlCzrC6ZvqHt1Yzd0Q" target="_blank" rel="noopener noreferrer"
+               class="w-full py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#1ea952] text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all">
+                <i class="fa-brands fa-whatsapp text-sm"></i> Canal Oficial
+            </a>
+            <div class="flex flex-wrap gap-2">
+                <a href="https://www.facebook.com/radioonlinefe418" target="_blank" rel="noopener noreferrer" title="Facebook"
+                   class="w-9 h-9 rounded-xl bg-zinc-200/70 dark:bg-zinc-800 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all">
+                    <i class="fa-brands fa-facebook-f text-xs"></i>
+                </a>
+                <a href="https://www.instagram.com/radiofe418/" target="_blank" rel="noopener noreferrer" title="Instagram"
+                   class="w-9 h-9 rounded-xl bg-zinc-200/70 dark:bg-zinc-800 flex items-center justify-center hover:bg-pink-600 hover:text-white transition-all">
+                    <i class="fa-brands fa-instagram text-sm"></i>
+                </a>
+                <a href="https://www.youtube.com/@EliaquinMarin" target="_blank" rel="noopener noreferrer" title="YouTube"
+                   class="w-9 h-9 rounded-xl bg-zinc-200/70 dark:bg-zinc-800 flex items-center justify-center hover:bg-red-600 hover:text-white transition-all">
+                    <i class="fa-brands fa-youtube text-xs"></i>
+                </a>
+                <a href="https://t.me/radiofe418" target="_blank" rel="noopener noreferrer" title="Telegram"
+                   class="w-9 h-9 rounded-xl bg-zinc-200/70 dark:bg-zinc-800 flex items-center justify-center hover:bg-sky-500 hover:text-white transition-all">
+                    <i class="fa-brands fa-telegram text-sm"></i>
+                </a>
+            </div>
+            <button type="button" onclick="document.getElementById('donate-btn')?.click()"
+                    class="w-full py-2.5 px-3 rounded-xl bg-brand-neonPink/15 text-brand-neonPink hover:bg-brand-neonPink hover:text-white border border-brand-neonPink/30 text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all">
+                <i class="fa-solid fa-heart text-[11px]"></i> Apoyar la Señal
+            </button>
+        </div>
+    </div>
+
+    <!-- Franja inferior legal -->
+    <div class="pt-5 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <p class="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+            © <span id="footer-year">2026</span> <strong class="text-zinc-900 dark:text-white">Radio FE 4:18</strong>. Todos los derechos reservados.
+        </p>
+
+        <a href="https://www.dmca.com/Protection/Status.aspx?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe"
+           target="_blank" rel="noopener noreferrer" title="DMCA.com Protection Status" class="dmca-badge">
+            <img src="https://images.dmca.com/Badges/dmca_protected_sml_120n.png?ID=93d435ce-22fb-4507-a247-4ec6e4f55cbe"
+                 alt="DMCA.com Protection Status" class="h-5 w-auto" loading="lazy">
+        </a>
+
+        <div class="flex items-center gap-3 text-xs">
+            <span class="font-mono font-bold uppercase text-zinc-400">2 Corintios 4:18</span>
+            <span class="text-zinc-300 dark:text-zinc-700">•</span>
+            <a href="https://wa.me/584225283677" target="_blank" rel="noopener noreferrer"
+               class="font-extrabold text-zinc-800 dark:text-zinc-100 hover:text-brand-neon transition-colors">
+                @EliaquinMarin
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    (function () {
+        const yearEl = document.getElementById('footer-year');
+        if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+        document.querySelectorAll('.footer-copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const value = btn.dataset.copy || '';
+                if (!value) return;
+                try {
+                    await navigator.clipboard.writeText(value);
+                } catch (_) {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = value;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    tmp.remove();
+                }
+                const toast = document.getElementById('toast-msg');
+                if (toast) {
+                    toast.textContent = `Copiado: ${value}`;
+                    toast.classList.add('show');
+                    clearTimeout(window.__footerToastTimer);
+                    window.__footerToastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+                }
+            });
+        });
+    })();
+</script>
             </main>
         </div>
     </div>

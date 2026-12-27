@@ -111,6 +111,8 @@
         { nombre: "TATIHANA POZO", imagen: "img/partners/tatihana.png", enlace: "https://www.tatihanapozopuccini.com/" },
         { nombre: "IGLESIA FE 4:18", imagen: "img/partners/iglesia.png", enlace: "https://ib-fe418.vercel.app/" },
         { nombre: "CRT WORLD SOLUTION", imagen: "img/partners/DISPONIBLE1.png", enlace: "https://www.crtworldsolution.com/" },
+        { nombre: "ESPACIO DISPONIBLE", imagen: "img/partners/DISPONIBLE2.png", enlace: "" },
+        { nombre: "ESPACIO DISPONIBLE", imagen: "img/partners/DISPONIBLE2.png", enlace: "" },
         { nombre: "ESPACIO DISPONIBLE", imagen: "img/partners/DISPONIBLE2.png", enlace: "" }
     ];
 
@@ -1006,7 +1008,7 @@
                 }
             }
             if (box && items.length) {
-                box.innerHTML = items.slice(0, 2).map(p => {
+                box.innerHTML = items.slice(0, 4).map(p => {
                     const img = p.img ? `https://wsrv.nl/?url=${encodeURIComponent(p.img)}` : "";
                     return `
                         <article class="group p-3 rounded-2xl bg-zinc-100/60 dark:bg-zinc-800/40 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors">
