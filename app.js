@@ -323,13 +323,49 @@
         }
     }
 
-    function setTrackUI(titulo, artista) {
-        const prog = state.programaEnVivo || getProgramaActivoVET();
-        if (prog) return aplicarProgramaEnVivoUI(prog);
-        if ($("sonic_title")) $("sonic_title").textContent = titulo;
-        if ($("sonic_artist")) $("sonic_artist").textContent = artista;
-        if ($("dock-title")) $("dock-title").textContent = titulo;
-        if ($("dock-artist")) $("dock-artist").textContent = artista;
+    function formatNowPlaying(rawTitle, rawArtist) {
+        let title = (rawTitle || "Radio FE 4:18").trim();
+        let artist = (rawArtist || "Sonando por todo lo alto").trim();
+
+        // Quita coletillas comunes de tags
+        title = title
+            .replace(/\s*\((en vivo|live|oficial|official|audio|video)\)/gi, "")
+            .replace(/\s*-\s*(en vivo|live)$/i, "")
+            .trim();
+
+        // Si el título ya trae "Artista - Canción", separa sin duplicar
+        if (title.includes(" - ") && (!rawArtist || artist === "Radio FE 4:18")) {
+            const [left, ...rest] = title.split(" - ");
+            artist = left.trim();
+            title = rest.join(" - ").trim();
+        }
+
+        // Evita repetir el artista entero dentro del título si es larguísimo
+        if (artist && title.length > 65) {
+            title = title.replace(/\s*\(feat\..*?\)/gi, "").trim();
+        }
+
+        return { title, artist };
+    }
+
+    function setTrackUI(rawTitle, rawArtist) {
+        const { title, artist } = formatNowPlaying(rawTitle, rawArtist);
+        const fullLabel = artist ? `${title} — ${artist}` : title;
+
+        if ($("sonic_title")) {
+            $("sonic_title").textContent = title;
+            $("sonic_title").title = fullLabel;
+        }
+        if ($("dock-title")) {
+            $("dock-title").textContent = title;
+            $("dock-title").title = fullLabel;
+        }
+        if ($("sonic_artist")) {
+            $("sonic_artist").textContent = artist;
+        }
+        if ($("dock-artist")) {
+            $("dock-artist").textContent = artist;
+        }
     }
 
     function setCoverUI(url, allowFallback = true) {
@@ -566,8 +602,9 @@
                 titulo = parts.slice(1).join(" - ").trim();
             }
 
-            setTrackUI(titulo, artista);
-            resolverCaratula(titulo, artista);
+            const clean = formatNowPlaying(titulo, artista);
+            setTrackUI(clean.title, clean.artist);
+            resolverCaratula(clean.title, clean.artist);
         } catch (_) {}
     }
 
