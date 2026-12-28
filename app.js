@@ -53,7 +53,6 @@
         ) || null;
     };
 
-    // Exponer para live-lock.js y depuración
     window.RADIO_PARRILLA_VET = PARRILLA_RADIOFE418;
     window.getProgramaActivoVET = getProgramaActivoVET;
 
@@ -79,30 +78,13 @@
     };
 
     const IDENTIFICACIONES_EXACTAS = [
-        "24 HORAS AL AIRE",
-        "BUENA VIBRA",
-        "CONECTANDO CON TU RITMO",
-        "IDE SUAVE",
-        "SOMOS FE 418",
-        "SOMOS FE 4:18",
-        "IDENTIFICACION",
-        "IDENTIFICACION RADIAL",
-        "TU ESTACION DIGITAL",
-        "SWEEPERS",
-        "SWEEPER",
-        "REPORTA SINTONIA",
-        "SITIO WEB",
-        "LA SENAL QUE NO SE DETIENE",
-        "AL RITMO DE TU JORNADA",
-        "IDE1",
-        "IDE2",
-        "IDE3",
-        "IDE4",
-        "IDE5",
-        "IDE6"
+        "24 HORAS AL AIRE", "BUENA VIBRA", "CONECTANDO CON TU RITMO", "IDE SUAVE",
+        "SOMOS FE 418", "SOMOS FE 4:18", "IDENTIFICACION", "IDENTIFICACION RADIAL",
+        "TU ESTACION DIGITAL", "SWEEPERS", "SWEEPER", "REPORTA SINTONIA",
+        "SITIO WEB", "LA SENAL QUE NO SE DETIENE", "AL RITMO DE TU JORNADA",
+        "IDE1", "IDE2", "IDE3", "IDE4", "IDE5", "IDE6"
     ];
 
-    const AUDIOS_INSTITUCIONALES = [...IDENTIFICACIONES_EXACTAS];
     const IDE_PATRON = /^IDE\s*\d+$/i;
 
     const ALIADOS = [
@@ -191,66 +173,29 @@
 
     const resolverMetaAudio = ({ titulo = "", artista = "", archivo = "" } = {}) => {
         const entrada = normalizar(`${titulo} ${artista} ${archivo}`);
-        if (!entrada) {
-            return { categoria: "MUSICA", esInstitucional: false, cover: null };
-        }
+        if (!entrada) return { categoria: "MUSICA", esInstitucional: false, cover: null };
 
-        // 1. Programas de la parrilla (muestran su propia carátula)
         const prog = buscarProgramaEnTexto(entrada);
-        if (prog) {
-            return {
-                categoria: "PROGRAMA",
-                programa: prog,
-                esInstitucional: false,
-                cover: prog.img || CARATULA_DEFAULT
-            };
-        }
+        if (prog) return { categoria: "PROGRAMA", programa: prog, esInstitucional: false, cover: prog.img || CARATULA_DEFAULT };
 
-        // 2. Plan de Oración
-        if (/\b6\s*AM\b/.test(entrada) || entrada.includes("PASTORES Y LIDERES")) {
-            return { categoria: "ORACION", franja: "6AM", esInstitucional: false, cover: MAPA_AUDIOS["6AM"] };
-        }
-        if (/\b3\s*PM\b/.test(entrada) || entrada.includes("ORAR POR VENEZUELA")) {
-            return { categoria: "ORACION", franja: "3PM", esInstitucional: false, cover: MAPA_AUDIOS["3PM"] };
-        }
-        if (/\b9\s*PM\b/.test(entrada) || entrada.includes("9 00 PM") || entrada.includes("ORAR POR LAS FAMILIAS")) {
-            return { categoria: "ORACION", franja: "9PM", esInstitucional: false, cover: MAPA_AUDIOS["9PM"] };
-        }
-        if (entrada.includes("PLAN DE ORACION") || entrada.includes("PLAN NACIONAL DE ORACION")) {
-            return { categoria: "ORACION", franja: null, esInstitucional: false, cover: MAPA_AUDIOS["PLAN DE ORACION"] };
-        }
+        if (/\b6\s*AM\b/.test(entrada) || entrada.includes("PASTORES Y LIDERES")) return { categoria: "ORACION", franja: "6AM", esInstitucional: false, cover: MAPA_AUDIOS["6AM"] };
+        if (/\b3\s*PM\b/.test(entrada) || entrada.includes("ORAR POR VENEZUELA")) return { categoria: "ORACION", franja: "3PM", esInstitucional: false, cover: MAPA_AUDIOS["3PM"] };
+        if (/\b9\s*PM\b/.test(entrada) || entrada.includes("9 00 PM") || entrada.includes("ORAR POR LAS FAMILIAS")) return { categoria: "ORACION", franja: "9PM", esInstitucional: false, cover: MAPA_AUDIOS["9PM"] };
+        if (entrada.includes("PLAN DE ORACION") || entrada.includes("PLAN NACIONAL DE ORACION")) return { categoria: "ORACION", franja: null, esInstitucional: false, cover: MAPA_AUDIOS["PLAN DE ORACION"] };
+        if (entrada.includes("MICRO") || entrada.includes("SAMUEL BALAUSTRE") || entrada.includes("DIA A DIA")) return { categoria: "MICRO", esInstitucional: false, cover: MAPA_AUDIOS["MICRO"] };
+        if (entrada.includes("CONCIENCIA") || entrada.includes("CONCIENTIZACION")) return { categoria: "CONCIENCIA", esInstitucional: false, cover: MAPA_AUDIOS["CONCIENCIA"] };
 
-        // 3. Micros
-        if (entrada.includes("MICRO") || entrada.includes("SAMUEL BALAUSTRE") || entrada.includes("DIA A DIA")) {
-            return { categoria: "MICRO", esInstitucional: false, cover: MAPA_AUDIOS["MICRO"] };
-        }
-
-        // 4. Concientización / Conciencia
-        if (entrada.includes("CONCIENCIA") || entrada.includes("CONCIENTIZACION")) {
-            return { categoria: "CONCIENCIA", esInstitucional: false, cover: MAPA_AUDIOS["CONCIENCIA"] };
-        }
-
-        // 5. Pautas y patrocinios mapeados
         for (const [clave, cover] of Object.entries(MAPA_AUDIOS)) {
             const cn = normalizar(clave);
-            if (cn && !cn.startsWith("IDENTIFICACION") && entrada.includes(cn)) {
-                return { categoria: "PAUTA", esInstitucional: false, cover };
-            }
+            if (cn && !cn.startsWith("IDENTIFICACION") && entrada.includes(cn)) return { categoria: "PAUTA", esInstitucional: false, cover };
         }
 
-        // 6. Identificaciones de la radio
-        if (esIdentificacionRadio(titulo) || esIdentificacionRadio(archivo) || esIdentificacionRadio(entrada)) {
-            return { categoria: "ID_RADIAL", esInstitucional: true, cover: CARATULA_DEFAULT };
-        }
-
-        if (esInstitucional(entrada)) {
-            return { categoria: "INSTITUCIONAL", esInstitucional: true, cover: CARATULA_DEFAULT };
-        }
+        if (esIdentificacionRadio(titulo) || esIdentificacionRadio(archivo) || esIdentificacionRadio(entrada)) return { categoria: "ID_RADIAL", esInstitucional: true, cover: CARATULA_DEFAULT };
+        if (esInstitucional(entrada)) return { categoria: "INSTITUCIONAL", esInstitucional: true, cover: CARATULA_DEFAULT };
 
         return { categoria: "MUSICA", esInstitucional: false, cover: null };
     };
 
-    // EXTRACCIÓN CROMÁTICA UNIFICADA
     const clamp = (v) => Math.max(0, Math.min(255, Math.round(v)));
     const hex = ([r, g, b]) => "#" + [r, g, b].map(x => clamp(x).toString(16).padStart(2, "0")).join("");
     const rgba = ([r, g, b], a) => `rgba(${clamp(r)}, ${clamp(g)}, ${clamp(b)}, ${a})`;
@@ -390,9 +335,7 @@
     }
 
     function initProgramTitleLock() {
-        const targets = ["sonic_title", "dock-title", "sonic_artist", "dock-artist"]
-            .map(id => $(id))
-            .filter(Boolean);
+        const targets = ["sonic_title", "dock-title", "sonic_artist", "dock-artist"].map(id => $(id)).filter(Boolean);
         if (!targets.length) return;
 
         const obs = new MutationObserver(() => {
@@ -407,7 +350,6 @@
                 return;
             }
 
-            // Re-aplica si un widget externo (ej. widgets.js) pisa el texto con un valor distinto al esperado
             const expected = state.ultimaMetaAplicada;
             if (!expected) return;
             const curTitle = $("sonic_title")?.textContent;
@@ -430,11 +372,7 @@
     }
 
     function separarArtistaYTitulo(rawTitle, rawArtist) {
-        let title = String(rawTitle || "Radio FE 4:18")
-            .replace(/\.(mp3|wav|aac|ogg|m4a|flac)$/gi, "")
-            .replace(/[_]+/g, " ")
-            .trim();
-
+        let title = String(rawTitle || "Radio FE 4:18").replace(/\.(mp3|wav|aac|ogg|m4a|flac)$/gi, "").replace(/[_]+/g, " ").trim();
         let artist = String(rawArtist || "").trim();
         const esArtistaGenerico = !artist || normalizar(artist) === "RADIO FE 4 18";
 
@@ -442,17 +380,14 @@
         if (sepMatch) {
             const izq = sepMatch[1].trim();
             const der = sepMatch[2].trim();
-
             if (esArtistaGenerico) {
                 artist = izq;
                 title = der;
             } else if (normalizar(izq) === normalizar(artist) || tokensCoinciden(normalizar(izq), normalizar(artist))) {
-                // Evita que quede "Artista - Canción" arriba cuando ya tienes artist
                 title = der;
             }
         }
 
-        // Si el título empieza con el nombre del artista (sin guion o tras limpiar), lo quita
         if (artist && normalizar(artist) !== "SONANDO POR TODO LO ALTO") {
             const artNorm = normalizar(artist);
             const titleNorm = normalizar(title);
@@ -472,43 +407,20 @@
         if (meta.esInstitucional || esIdentificacionRadio(`${rawArtist || ""} ${rawTitle || ""}`)) {
             return { title: "Radio FE 4:18", artist: "Sonando por todo lo alto" };
         }
-
         if (meta.categoria === "MICRO") {
-            const limpia = String(rawTitle || "Micro")
-                .replace(/\s*-\s*MICRO\b/gi, "")
-                .replace(/\bMICRO\s*-\s*/gi, "")
-                .trim();
+            const limpia = String(rawTitle || "Micro").replace(/\s*-\s*MICRO\b/gi, "").replace(/\bMICRO\s*-\s*/gi, "").trim();
             const tieneSamuel = /SAMUEL BALAUSTRE/i.test(limpia);
-            return {
-                title: tieneSamuel ? "Día a Día" : (limpia || "Micro"),
-                artist: tieneSamuel ? "Samuel Balaustre" : "Micro • Radio FE 4:18"
-            };
+            return { title: tieneSamuel ? "Día a Día" : (limpia || "Micro"), artist: tieneSamuel ? "Samuel Balaustre" : "Micro • Radio FE 4:18" };
         }
-
         if (meta.categoria === "ORACION") {
             const franja = meta.franja ? `Plan de Oración ${meta.franja}` : "Plan de Oración";
-            const sub = meta.franja === "6AM"
-                ? "Pastores y Líderes"
-                : meta.franja === "3PM"
-                    ? "Venezuela"
-                    : meta.franja === "9PM"
-                        ? "Las Familias"
-                        : "Radio FE 4:18";
+            const sub = meta.franja === "6AM" ? "Pastores y Líderes" : meta.franja === "3PM" ? "Venezuela" : meta.franja === "9PM" ? "Las Familias" : "Radio FE 4:18";
             return { title: franja, artist: sub };
         }
-
-        if (meta.categoria === "CONCIENCIA") {
-            return { title: "Concientización", artist: "Radio FE 4:18" };
-        }
-
-        if (meta.categoria === "PAUTA") {
-            const limpia = String(rawTitle || "Pauta").replace(/[_-]+/g, " ").trim();
-            return { title: limpia || "Pauta / Patrocinio", artist: "Aliado • Radio FE 4:18" };
-        }
+        if (meta.categoria === "CONCIENCIA") return { title: "Concientización", artist: "Radio FE 4:18" };
+        if (meta.categoria === "PAUTA") return { title: String(rawTitle || "Pauta").replace(/[_-]+/g, " ").trim() || "Pauta / Patrocinio", artist: "Aliado • Radio FE 4:18" };
 
         let { title, artist } = separarArtistaYTitulo(rawTitle, rawArtist);
-
-        // Quita coletillas comunes de tags
         title = title
             .replace(/\s*\((en vivo|live|oficial|official|audio|video)\)/gi, "")
             .replace(/\s*-\s*(en vivo|live)$/i, "")
@@ -517,39 +429,16 @@
             .replace(/\s{2,}/g, " ")
             .trim();
 
-        // Si artist está vacío o es igual al título, evita duplicar
-        if (!artist || normalizar(artist) === normalizar(title)) {
-            artist = "Radio FE 4:18";
-        }
-
-        // Evita repetir el artista entero dentro del título si es larguísimo
-        if (artist && title.length > 65) {
-            title = title.replace(/\s*\(feat\..*?\)/gi, "").trim();
-        }
-
-        if (artist && normalizar(artist) !== "RADIO FE 4 18" && normalizar(artist) !== "SONANDO POR TODO LO ALTO") {
-            const artNorm = normalizar(artist);
-            const titleNorm = normalizar(title);
-            if (artNorm.length >= 4 && titleNorm.startsWith(artNorm + " ")) {
-                const escapedArt = artist.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-                const sinArt = title.replace(new RegExp("^" + escapedArt + "\\s*(?:-+|–|—|:|·)?\\s*", "i"), "").trim();
-                if (sinArt) title = sinArt;
-            }
-        }
-
-        if (title.length > 90) {
-            title = `${title.slice(0, 87).trim()}…`;
-        }
+        if (!artist || normalizar(artist) === normalizar(title)) artist = "Radio FE 4:18";
+        if (artist && title.length > 65) title = title.replace(/\s*\(feat\..*?\)/gi, "").trim();
+        if (title.length > 90) title = `${title.slice(0, 87).trim()}…`;
 
         return { title, artist };
     }
 
     function setTrackUI(rawTitle, rawArtist) {
         const prog = getProgramaEnEmision();
-        if (prog) {
-            aplicarProgramaEnVivoUI(prog);
-            return;
-        }
+        if (prog) return aplicarProgramaEnVivoUI(prog);
 
         const { title, artist } = formatNowPlaying(rawTitle, rawArtist);
         const fullLabel = artist ? `${title} — ${artist}` : title;
@@ -566,27 +455,15 @@
             dockTitle.title = fullLabel;
             dockTitle.classList.remove("is-overflow");
             requestAnimationFrame(() => {
-                if (dockTitle.scrollWidth > dockTitle.clientWidth + 2) {
-                    dockTitle.classList.add("is-overflow");
-                }
+                if (dockTitle.scrollWidth > dockTitle.clientWidth + 2) dockTitle.classList.add("is-overflow");
             });
         }
-        const finalArtist = (artist && normalizar(artist) !== normalizar(title))
-            ? artist
-            : "Radio FE 4:18";
-        state.ultimaMetaAplicada = {
-            title,
-            artist: finalArtist,
-            cover: state.ultimaMetaAplicada?.cover || CARATULA_DEFAULT
-        };
+        const finalArtist = (artist && normalizar(artist) !== normalizar(title)) ? artist : "Radio FE 4:18";
+        state.ultimaMetaAplicada = { title, artist: finalArtist, cover: state.ultimaMetaAplicada?.cover || CARATULA_DEFAULT };
         _lockingProgramUI = true;
         try {
-            if ($("sonic_artist")) {
-                $("sonic_artist").textContent = finalArtist;
-            }
-            if ($("dock-artist")) {
-                $("dock-artist").textContent = finalArtist;
-            }
+            if ($("sonic_artist")) $("sonic_artist").textContent = finalArtist;
+            if ($("dock-artist")) $("dock-artist").textContent = finalArtist;
         } finally {
             _lockingProgramUI = false;
         }
@@ -635,23 +512,15 @@
         document.documentElement.classList.toggle("dark", isDark);
         if ($("theme-icon")) $("theme-icon").className = isDark ? "fa-solid fa-sun text-yellow-400 text-sm" : "fa-solid fa-moon text-zinc-700 text-sm";
         localStorage.setItem("theme", isDark ? "dark" : "light");
-        if (state.lastPaletteSrc && state.paletteCache.has(state.lastPaletteSrc)) {
-            applyPalette(state.paletteCache.get(state.lastPaletteSrc));
-        }
+        if (state.lastPaletteSrc && state.paletteCache.has(state.lastPaletteSrc)) applyPalette(state.paletteCache.get(state.lastPaletteSrc));
     }
 
     function updateVolumeUI(val) {
-        const pct = `${Math.round(val * 100)}%`;
-        document.documentElement.style.setProperty("--vol-pct", pct);
+        document.documentElement.style.setProperty("--vol-pct", `${Math.round(val * 100)}%`);
         const icon = $("mute-icon");
-        if (icon) {
-            icon.className = val === 0
-                ? "fa-solid fa-volume-xmark text-xs text-brand-neonPink"
-                : val < 0.5 ? "fa-solid fa-volume-low text-xs" : "fa-solid fa-volume-high text-xs";
-        }
+        if (icon) icon.className = val === 0 ? "fa-solid fa-volume-xmark text-xs text-brand-neonPink" : val < 0.5 ? "fa-solid fa-volume-low text-xs" : "fa-solid fa-volume-high text-xs";
     }
 
-    // AUDIO, AUTOPLAY INTELIGENTE Y VISUALIZADOR
     function initVisualizer() {
         if (!audio || state.audioReady) return;
         try {
@@ -707,11 +576,7 @@
         const ok = await startStream(true);
         if (!ok) {
             showToast("Toca cualquier parte para activar el audio en vivo");
-            const unlock = async () => {
-                if (audio.paused && !state.userPaused) {
-                    await startStream(true);
-                }
-            };
+            const unlock = async () => { if (audio.paused && !state.userPaused) await startStream(true); };
             document.addEventListener("pointerdown", unlock, { once: true });
             document.addEventListener("keydown", unlock, { once: true });
         }
@@ -722,12 +587,10 @@
         if (document.hidden) return;
         const canvas = $("visualizer");
         if (!canvas) return;
-
         const w = canvas.clientWidth, h = canvas.clientHeight;
         if (w === 0 || h === 0) return;
         if (canvas.width !== w) canvas.width = w;
         if (canvas.height !== h) canvas.height = h;
-
         const ctx = canvas.getContext("2d");
         ctx.clearRect(0, 0, w, h);
 
@@ -743,10 +606,7 @@
         const bars = w < 80 ? 8 : 14;
         const gap = w < 80 ? 2 : 3;
         const barW = Math.max(2, (w - (bars - 1) * gap) / bars);
-        const color = canvas.dataset.coverColor
-            || getComputedStyle(document.documentElement).getPropertyValue("--art-3").trim()
-            || "#06b6d4";
-
+        const color = canvas.dataset.coverColor || getComputedStyle(document.documentElement).getPropertyValue("--art-3").trim() || "#06b6d4";
         ctx.fillStyle = color;
         const t = performance.now() / 1000;
 
@@ -780,10 +640,7 @@
         .replace(/[\(\[\{].*?[\)\]\}]/g, " ")
         .replace(/\b(official|video|audio|lyric|lyrics|live|en vivo|remix|version|acustico|acústico|hd|4k)\b/gi, " ")
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, " ")
-        .replace(/\s+/g, " ")
-        .trim();
+        .toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
 
     const tokensCoinciden = (a, b) => {
         if (!a || !b) return false;
@@ -799,22 +656,17 @@
     const esRuidoDeCatalogo = (tituloCandidato, tituloBuscado) => {
         const t = String(tituloCandidato || "").toLowerCase();
         const b = String(tituloBuscado || "").toLowerCase();
-        const prohibidos = ["karaoke", "tribute", "instrumental", "backing track", "cover version"];
-        return prohibidos.some(p => t.includes(p) && !b.includes(p));
+        return ["karaoke", "tribute", "instrumental", "backing track", "cover version"].some(p => t.includes(p) && !b.includes(p));
     };
 
     const leerCacheCaratula = (key) => {
         const now = Date.now();
         const mem = state.cacheCaratulas?.[key];
         if (mem && typeof mem === "object" && mem.exp > now) return mem.url;
-
         try {
             const raw = JSON.parse(localStorage.getItem(COVER_STORAGE_KEY) || "{}");
             const entry = raw[key];
-            if (entry && entry.exp > now) {
-                state.cacheCaratulas[key] = entry;
-                return entry.url;
-            }
+            if (entry && entry.exp > now) { state.cacheCaratulas[key] = entry; return entry.url; }
         } catch (_) {}
         return undefined;
     };
@@ -838,15 +690,11 @@
 
         const artNorm = limpiarTextoMatch(artista);
         const titleNorm = limpiarTextoMatch(titulo);
-        if (!artNorm || !titleNorm || artNorm === "radio fe 4 18") {
-            return CARATULA_DEFAULT;
-        }
+        if (!artNorm || !titleNorm || artNorm === "radio fe 4 18") return CARATULA_DEFAULT;
 
         const cacheKey = `${artNorm}|${titleNorm}`;
         const cached = leerCacheCaratula(cacheKey);
-        if (cached !== undefined) {
-            return cached || CARATULA_DEFAULT;
-        }
+        if (cached !== undefined) return cached || CARATULA_DEFAULT;
 
         try {
             const q = encodeURIComponent(`${artista} ${titulo}`.trim());
@@ -860,26 +708,17 @@
                     return tokensCoinciden(artNorm, itemArt) && tokensCoinciden(titleNorm, itemTrack);
                 });
                 const art = match?.artworkUrl100?.replace("100x100bb", "600x600bb");
-                if (art) {
-                    guardarCacheCaratula(cacheKey, art, false);
-                    return art;
-                }
+                if (art) { guardarCacheCaratula(cacheKey, art, false); return art; }
             }
         } catch (_) {}
 
         try {
-            const res = await fetch(
-                `https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=${LASTFM_API_KEY}&artist=${encodeURIComponent(artista)}&track=${encodeURIComponent(titulo)}&format=json`
-            );
+            const res = await fetch(`https://ws.audioscrobbler.com/2.0/?method=track.getInfo&api_key=${LASTFM_API_KEY}&artist=${encodeURIComponent(artista)}&track=${encodeURIComponent(titulo)}&format=json`);
             if (res.ok) {
                 const data = await res.json();
                 const apiArtist = limpiarTextoMatch(data.track?.artist?.name || "");
                 const img = data.track?.album?.image?.at(-1)?.["#text"];
-                if (
-                    img &&
-                    tokensCoinciden(artNorm, apiArtist) &&
-                    !/2a96cbd8b46e442fc41c2b86b821562f/i.test(img)
-                ) {
+                if (img && tokensCoinciden(artNorm, apiArtist) && !/2a96cbd8b46e442fc41c2b86b821562f/i.test(img)) {
                     guardarCacheCaratula(cacheKey, img, false);
                     return img;
                 }
@@ -890,7 +729,6 @@
         return CARATULA_DEFAULT;
     }
 
-    // CARÁTULAS Y SONICPANEL
     async function resolverCaratula(titulo, artista, seq = state.trackSeq) {
         const prog = getProgramaEnEmision();
         if (prog) return setCoverUI(prog.img || CARATULA_DEFAULT, true, seq);
@@ -902,11 +740,7 @@
     async function pollSonicPanel() {
         if (document.hidden) return;
         const progActivo = getProgramaEnEmision();
-        if (progActivo) {
-            state.programaEnVivo = progActivo;
-            aplicarProgramaEnVivoUI(progActivo);
-            return;
-        }
+        if (progActivo) { state.programaEnVivo = progActivo; aplicarProgramaEnVivoUI(progActivo); return; }
         try {
             const res = await fetch(SONIC_INFO_URL, { cache: "no-store" });
             if (!res.ok) return;
@@ -921,13 +755,8 @@
                 span.textContent = show ? String(listeners) : "";
             }
 
-            // Re-verificar después del fetch por si el programa inició mientras respondía la API
             const progPostFetch = getProgramaEnEmision();
-            if (progPostFetch) {
-                state.programaEnVivo = progPostFetch;
-                aplicarProgramaEnVivoUI(progPostFetch);
-                return;
-            }
+            if (progPostFetch) { state.programaEnVivo = progPostFetch; aplicarProgramaEnVivoUI(progPostFetch); return; }
 
             const rawTitle = (data.title || "").trim();
             const rawArtist = (data.artist || "").trim();
@@ -949,28 +778,20 @@
         } catch (_) {}
     }
 
-    // HISTORIAL COMPLETO EN ORDEN REAL (Canciones, Programas, Micros, Plan de Oración, Concientización)
     function initHistoryObserver() {
         const raw = $("sonic_history"), out = $("historial-canciones-display");
         if (!raw || !out) return;
         const render = () => {
             const txt = raw.innerText || raw.textContent || "";
             if (!txt.trim()) return;
-
-            const items = txt
-                .split(/\s*(?:\d+[\.\)]+)\s*/g)
-                .map(s => s.trim())
-                .filter(s => s.length > 1)
-                .slice(0, 6);
+            const items = txt.split(/\s*(?:\d+[\.\)]+)\s*/g).map(s => s.trim()).filter(s => s.length > 1).slice(0, 6);
             if (!items.length) return;
 
             const parsedItems = items.map((c, idx) => {
                 const limpio = c.replace(/\.(mp3|wav|aac|ogg|m4a|flac)$/gi, "").trim();
                 const meta = resolverMetaAudio({ titulo: limpio });
                 const esId = meta.categoria === "ID_RADIAL" || meta.categoria === "INSTITUCIONAL";
-
-                let artista = "Radio FE 4:18";
-                let titulo = limpio;
+                let artista = "Radio FE 4:18", titulo = limpio;
 
                 if (meta.categoria === "PROGRAMA" && meta.programa) {
                     titulo = meta.programa.nombre;
@@ -981,56 +802,35 @@
                     titulo = rest.join(" - ").trim() || limpio;
                 }
 
-                const etiquetaTipo = esId
-                    ? "Identificación de la radio"
-                    : meta.categoria === "PROGRAMA"
-                        ? (meta.programa ? `Programa • ${meta.programa.dj}` : "Programa")
-                        : meta.categoria === "MICRO"
-                            ? "Micro"
-                            : meta.categoria === "CONCIENCIA"
-                                ? "Concientización"
-                                : meta.categoria === "ORACION"
-                                    ? "Plan de Oración"
-                                    : meta.categoria === "PAUTA"
-                                        ? "Pauta / Patrocinio"
-                                        : artista;
+                const etiquetaTipo = esId ? "Identificación de la radio"
+                    : meta.categoria === "PROGRAMA" ? (meta.programa ? `Programa • ${meta.programa.dj}` : "Programa")
+                    : meta.categoria === "MICRO" ? "Micro"
+                    : meta.categoria === "CONCIENCIA" ? "Concientización"
+                    : meta.categoria === "ORACION" ? "Plan de Oración"
+                    : meta.categoria === "PAUTA" ? "Pauta / Patrocinio" : artista;
 
                 const wa = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`Hola Radio FE 4:18, quiero pedir: ${titulo} - ${artista}`)}`;
                 const key = `${limpiarTextoMatch(artista)}|${limpiarTextoMatch(titulo)}`;
-                const coverInicial = meta.cover
-                    ? meta.cover
-                    : (esId ? CARATULA_DEFAULT : (state.historyCoverCache.get(key) || CARATULA_DEFAULT));
+                const coverInicial = meta.cover ? meta.cover : (esId ? CARATULA_DEFAULT : (state.historyCoverCache.get(key) || CARATULA_DEFAULT));
 
-                return {
-                    idx,
-                    artista: etiquetaTipo,
-                    artistaReal: artista,
-                    titulo,
-                    wa,
-                    key,
-                    esId,
-                    esEspecial: Boolean(meta.cover),
-                    coverFija: Boolean(esId || meta.cover),
-                    cover: coverInicial
-                };
+                return { idx, artista: etiquetaTipo, artistaReal: artista, titulo, wa, key, esId, coverFija: Boolean(esId || meta.cover), cover: coverInicial };
             });
 
             out.innerHTML = parsedItems.map(({ idx, artista, titulo, wa, cover, esId }) => `
-                    <div class="flex items-center justify-between p-2.5 rounded-xl ${idx === 0 ? "bg-brand-neon/10 border border-brand-neon/30" : "bg-zinc-100/50 dark:bg-zinc-800/40"}">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <span class="text-xs font-black w-5 text-center ${idx === 0 ? "text-brand-neon" : "text-zinc-400"}">${String(idx + 1).padStart(2, "0")}</span>
-                            <img src="${escapeHtml(cover)}" alt="${escapeHtml(titulo)}" class="w-9 h-9 rounded-lg object-cover shrink-0 bg-zinc-200 dark:bg-zinc-800" loading="lazy" onerror="this.src='${CARATULA_DEFAULT}'">
-                            <div class="min-w-0">
-                                <p class="font-bold text-xs truncate" title="${escapeHtml(titulo)}">${escapeHtml(titulo)}</p>
-                                <p class="text-[10px] text-zinc-500 uppercase truncate" title="${escapeHtml(artista)}">${escapeHtml(artista)}</p>
-                            </div>
+                <div class="flex items-center justify-between p-2.5 rounded-xl ${idx === 0 ? "bg-brand-neon/10 border border-brand-neon/30" : "bg-zinc-100/50 dark:bg-zinc-800/40"}">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="text-xs font-black w-5 text-center ${idx === 0 ? "text-brand-neon" : "text-zinc-400"}">${String(idx + 1).padStart(2, "0")}</span>
+                        <img src="${escapeHtml(cover)}" alt="${escapeHtml(titulo)}" class="w-9 h-9 rounded-lg object-cover shrink-0 bg-zinc-200 dark:bg-zinc-800" loading="lazy" onerror="this.src='${CARATULA_DEFAULT}'">
+                        <div class="min-w-0">
+                            <p class="font-bold text-xs truncate" title="${escapeHtml(titulo)}">${escapeHtml(titulo)}</p>
+                            <p class="text-[10px] text-zinc-500 uppercase truncate" title="${escapeHtml(artista)}">${escapeHtml(artista)}</p>
                         </div>
-                        ${esId ? "" : `<a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 flex items-center justify-center rounded-full bg-green-500/15 text-green-500 hover:bg-green-500 hover:text-white shrink-0 transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>`}
-                    </div>`).join("");
+                    </div>
+                    ${esId ? "" : `<a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" class="w-7 h-7 flex items-center justify-center rounded-full bg-green-500/15 text-green-500 hover:bg-green-500 hover:text-white shrink-0 transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>`}
+                </div>`).join("");
 
             const pendientes = parsedItems.filter(it => !it.coverFija && !state.historyCoverCache.has(it.key));
             if (!pendientes.length) return;
-
             Promise.all(pendientes.map(async (it) => {
                 const url = await buscarCaratulaExacta(it.titulo, it.artistaReal);
                 state.historyCoverCache.set(it.key, url || CARATULA_DEFAULT);
@@ -1040,9 +840,7 @@
                 parsedItems.forEach((it, i) => {
                     if (it.coverFija) return;
                     const nextSrc = state.historyCoverCache.get(it.key) || CARATULA_DEFAULT;
-                    if (imgs[i] && imgs[i].getAttribute("src") !== nextSrc) {
-                        imgs[i].src = nextSrc;
-                    }
+                    if (imgs[i] && imgs[i].getAttribute("src") !== nextSrc) imgs[i].src = nextSrc;
                 });
             }).catch(() => {});
         };
@@ -1050,31 +848,65 @@
         setTimeout(render, 1200);
     }
 
-    // PARRILLA (HORA VET)
+    // PARRILLA PRO (HORA VET, 2 COLUMNAS EN ESCRITORIO, BADGE AL AIRE SIN PARTIRSE)
     function renderSchedule(dayIndex) {
         const box = $("schedule-container");
         if (!box) return;
         const { day: vetDay, nowMin } = getVetNow();
-        const list = PARRILLA_RADIOFE418.filter(p => p.dia === dayIndex).sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
+        const list = PARRILLA_RADIOFE418
+            .filter(p => p.dia === dayIndex)
+            .sort((a, b) => a.horaInicio.localeCompare(b.horaInicio));
+
         if (!list.length) {
-            box.innerHTML = `<div class="h-28 flex items-center justify-center text-xs font-bold uppercase text-zinc-400">Sin programas asignados</div>`;
+            box.innerHTML = `<div class="col-span-full h-28 flex items-center justify-center text-xs font-bold uppercase text-zinc-400">Sin programas asignados</div>`;
             return;
         }
+
         box.innerHTML = list.map(p => {
             const live = vetDay === dayIndex && nowMin >= toMin(p.horaInicio) && nowMin < toMin(p.horaFin);
             const wa = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`Hola! Estoy en sintonía de ${p.nombre}`)}`;
-            const yt = p.youtube ? `<a href="${safeUrl(p.youtube)}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-red-600/10 text-red-500 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>` : "";
+            const yt = p.youtube
+                ? `<a href="${safeUrl(p.youtube)}" target="_blank" rel="noopener noreferrer" title="Ver en YouTube" class="w-9 h-9 flex items-center justify-center rounded-xl bg-red-600/15 text-red-500 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-sm"></i></a>`
+                : "";
+
+            const liveBadge = live
+                ? `<span class="live-badge-pro inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-brand-neonPink text-white text-[10px] font-black uppercase tracking-wider whitespace-nowrap shrink-0 shadow-sm shadow-brand-neonPink/40">
+                       <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                       AL AIRE
+                   </span>`
+                : "";
+
             return `
-                <div class="p-2.5 rounded-2xl border ${live ? "bg-brand-neonPink/10 border-brand-neonPink" : "bg-zinc-100/50 dark:bg-zinc-800/40 border-transparent"} flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <img src="${escapeHtml(p.img || CARATULA_DEFAULT)}" alt="${escapeHtml(p.nombre)}" class="w-11 h-11 rounded-xl object-cover shrink-0" loading="lazy" onerror="this.src='${CARATULA_DEFAULT}'">
-                        <div class="min-w-0">
-                            <div class="text-[10px] font-mono text-zinc-500">${fmt12(p.horaInicio)} - ${fmt12(p.horaFin)} ${live ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-brand-neonPink text-white text-[8px] font-black">AL AIRE</span>' : ""}</div>
-                            <div class="text-xs sm:text-sm font-bold truncate">${escapeHtml(p.nombre)}</div>
+                <article class="p-3.5 sm:p-4 rounded-2xl border flex items-center justify-between gap-3 transition-all ${
+                    live
+                        ? "live-card-pro bg-gradient-to-r from-brand-neonPink/20 via-brand-neonPink/10 to-brand-neon/10 border-2 border-brand-neonPink"
+                        : "bg-white/75 dark:bg-zinc-900/60 border-zinc-200/70 dark:border-zinc-800/80 hover:border-brand-neon/50"
+                }">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <img src="${escapeHtml(p.img || CARATULA_DEFAULT)}" alt="${escapeHtml(p.nombre)}"
+                             class="w-14 h-14 rounded-xl object-cover shrink-0 shadow ${live ? "ring-2 ring-brand-neonPink" : ""}"
+                             loading="lazy" onerror="this.src='${CARATULA_DEFAULT}'">
+                        <div class="min-w-0 space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[11px] font-mono font-bold ${live ? "text-brand-neonPink" : "text-zinc-500 dark:text-zinc-400"} whitespace-nowrap">
+                                    ${fmt12(p.horaInicio)} - ${fmt12(p.horaFin)}
+                                </span>
+                                ${liveBadge}
+                            </div>
+                            <h4 class="text-sm sm:text-base font-black text-zinc-900 dark:text-white leading-snug break-words">
+                                ${escapeHtml(p.nombre)}
+                            </h4>
+                            ${p.dj ? `<p class="text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 truncate">Con ${escapeHtml(p.dj)}</p>` : ""}
                         </div>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">${yt}<a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-green-600/10 text-green-500 hover:bg-green-600 hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a></div>
-                </div>`;
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${yt}
+                        <a href="${safeUrl(wa)}" target="_blank" rel="noopener noreferrer" title="Escribir a cabina"
+                           class="w-9 h-9 flex items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-500 hover:bg-emerald-500 hover:text-white transition-colors">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                        </a>
+                    </div>
+                </article>`;
         }).join("");
     }
 
@@ -1095,7 +927,6 @@
         }
     }
 
-    // ALIADOS
     function renderAliados() {
         const grid = $("aliados-grid");
         if ($("btn-pedir-info")) $("btn-pedir-info").href = `https://wa.me/${WA_CABINA}?text=${encodeURIComponent("Hola, quiero información para anunciar mi marca en Radio FE 4:18.")}`;
@@ -1112,7 +943,6 @@
         }).join("");
     }
 
-    // ROTADOR
     function initRotator() {
         const el = $("dynamic-message"), link = $("dynamic-link");
         if (!el || !link) return;
@@ -1137,7 +967,6 @@
         setInterval(tick, 6000);
     }
 
-    // NOTICIAS SANITIZADAS Y TICKERS
     async function loadNotas() {
         const box = $("contenedor-noticia"), ticker = $("rss-ticker");
         try {
@@ -1196,7 +1025,6 @@
         } catch (_) { paint(fallback); }
     }
 
-    // FORMULARIOS
     function initForms() {
         const form = $("whatsapp-contact-form");
         let sb = null;
@@ -1233,7 +1061,6 @@
         });
     }
 
-    // PWA
     function initPWA() {
         const modal = $("install-modal");
         window.addEventListener("beforeinstallprompt", (e) => {
@@ -1259,7 +1086,6 @@
         }
     }
 
-    // SLEEP TIMER & RECONEXIÓN
     function initSignalAndSleep() {
         const statusEl = $("signal-status"), dot = $("signal-dot"), reconBtn = $("reconnect-btn");
         const countdownEl = $("sleep-countdown"), cancelBtn = $("sleep-cancel");
@@ -1323,7 +1149,6 @@
         cancelBtn?.addEventListener("click", stopSleep);
     }
 
-    // GLOBALES ORACIÓN
     window.enviarOracionWhatsapp = (horaBloque) => {
         window.open(`https://wa.me/${WA_CABINA}?text=${encodeURIComponent(`¡Hola Radio FE 4:18! Me uno al Plan de Oración 6-3-9 (${horaBloque}). Sintonizo en vivo: ${RADIO_URL}`)}`, "_blank", "noopener,noreferrer");
     };
@@ -1339,7 +1164,6 @@
         showToast("Recordatorio descargado");
     };
 
-    // INIT
     document.addEventListener("DOMContentLoaded", () => {
         updateThemeUI(document.documentElement.classList.contains("dark"));
         setCoverUI(CARATULA_DEFAULT);
@@ -1353,15 +1177,8 @@
             } catch (_) {}
         };
 
-        $("share-btn")?.addEventListener("click", () =>
-            sharePayload("¡Estoy escuchando Radio FE 4:18 desde Barinas, Venezuela! Sonando por todo lo alto.")
-        );
-
-        $("share-track-btn")?.addEventListener("click", () => {
-            const title = $("sonic_title")?.textContent || "Radio FE 4:18";
-            const artist = $("sonic_artist")?.textContent || "En Vivo";
-            sharePayload(`Estoy escuchando "${title}" - ${artist} en Radio FE 4:18.`);
-        });
+        $("share-btn")?.addEventListener("click", () => sharePayload("¡Estoy escuchando Radio FE 4:18 desde Barinas, Venezuela! Sonando por todo lo alto."));
+        $("share-track-btn")?.addEventListener("click", () => sharePayload(`Estoy escuchando "${$("sonic_title")?.textContent || "Radio FE 4:18"}" - ${$("sonic_artist")?.textContent || "En Vivo"} en Radio FE 4:18.`));
 
         $("donate-btn")?.addEventListener("click", () => { $("donate-modal")?.classList.remove("hidden"); $("donate-modal")?.classList.add("flex"); });
         $("close-donate")?.addEventListener("click", () => { $("donate-modal")?.classList.add("hidden"); $("donate-modal")?.classList.remove("flex"); });
@@ -1383,15 +1200,8 @@
         });
         $("mute-btn")?.addEventListener("click", () => {
             if (!audio || !volSlider) return;
-            if (audio.volume > 0) {
-                state.lastVolume = audio.volume;
-                audio.volume = 0;
-                volSlider.value = "0";
-            } else {
-                const restore = state.lastVolume || 0.8;
-                audio.volume = restore;
-                volSlider.value = String(restore);
-            }
+            if (audio.volume > 0) { state.lastVolume = audio.volume; audio.volume = 0; volSlider.value = "0"; }
+            else { const restore = state.lastVolume || 0.8; audio.volume = restore; volSlider.value = String(restore); }
             updateVolumeUI(audio.volume);
         });
 
@@ -1401,12 +1211,9 @@
             const applyTabClasses = (btn, active) => {
                 btn.setAttribute("aria-selected", String(active));
                 btn.className = `px-3.5 sm:px-2 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 sm:shrink sm:w-full text-center snap-start ${
-                    active
-                        ? "bg-brand-neon text-black shadow-sm"
-                        : "bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700"
+                    active ? "bg-brand-neon text-black shadow-sm" : "bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700"
                 }`;
             };
-
             dias.forEach((lbl, idx) => {
                 const btn = document.createElement("button");
                 btn.type = "button";
@@ -1439,8 +1246,6 @@
         initSignalAndSleep();
         loadNotas();
         drawVisualizer();
-
-        // Intentar autoplay al abrir
         tryAutoPlay();
     });
 })();
