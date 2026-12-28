@@ -364,6 +364,79 @@
         white-space: normal;
     }
 }
+/* === PARRILLA DE PROGRAMACIÓN PRO === */
+#tabs-container {
+    gap: 0.5rem;
+}
+#tabs-container > button {
+    min-width: 3.2rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    transition: all 0.25s ease;
+}
+
+/* Tarjetas de programa más amplias y limpias */
+#schedule-container > * {
+    position: relative;
+    padding: 1rem 1.15rem !important;
+    border-radius: 1.25rem !important;
+    gap: 1rem !important;
+    align-items: center !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#schedule-container > *:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -12px rgba(6, 182, 212, 0.25);
+}
+
+/* Evita que el título se corte feo con "..." en escritorio */
+#schedule-container h4,
+#schedule-container h5,
+#schedule-container .truncate {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.25;
+}
+
+/* Evita que el badge "AL AIRE" se parta en dos líneas */
+#schedule-container span,
+#schedule-container .badge,
+#schedule-container [class*="rounded-full"] {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+}
+
+/* Acomoda la fila de hora + "AL AIRE" para que nunca se monte */
+#schedule-container .flex-wrap,
+#schedule-container > * > div > div:first-child {
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+    column-gap: 0.5rem;
+}
+
+/* Resalte PRO para la tarjeta que está AL AIRE */
+#schedule-container > *[class*="pink"],
+#schedule-container > *[class*="border-brand-neonPink"],
+#schedule-container > *.is-live,
+#schedule-container > *.on-air {
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(6, 182, 212, 0.08)) !important;
+    border: 2px solid rgba(236, 72, 153, 0.85) !important;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12), 0 14px 32px -12px rgba(236, 72, 153, 0.4) !important;
+    animation: onair-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes onair-glow {
+    0%, 100% {
+        box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.12), 0 14px 32px -12px rgba(236, 72, 153, 0.35);
+    }
+    50% {
+        box-shadow: 0 0 0 5px rgba(236, 72, 153, 0.22), 0 16px 36px -10px rgba(236, 72, 153, 0.55);
+    }
+}
     </style>
 </head>
 <body class="bg-brand-lightBg dark:bg-brand-dark text-zinc-900 dark:text-zinc-100 font-sans antialiased selection:bg-brand-neon selection:text-black min-h-screen flex flex-col transition-colors duration-300">
@@ -699,8 +772,8 @@
         <div id="tabs-container" role="tablist" aria-label="Días de programación"
              class="flex items-center gap-2 overflow-x-auto no-scrollbar px-1 py-1"></div>
 
-        <div id="schedule-container"
-             class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 max-h-[460px] overflow-y-auto pr-1"></div>
+       <div id="schedule-container"
+     class="grid grid-cols-1 lg:grid-cols-2 gap-4 max-h-[520px] overflow-y-auto pr-2"></div>
     </div>
 
     <!-- DIRECTIVA A TODO LO ANCHO -->
