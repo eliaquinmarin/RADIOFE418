@@ -12,3 +12,5 @@ function getActiveLiveProgram() {
   }
   return null;
 }
+
+window.getActiveLiveProgram = getActiveLiveProgram;

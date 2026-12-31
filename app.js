@@ -100,6 +100,7 @@
 
     const state = {
         programaEnVivo: null,
+        activeScheduleDay: getVetNow().day,
         currentStreamUrl: STREAM_64,
         ultimaCancion: "",
         cacheCaratulas: {},
@@ -303,6 +304,42 @@
         }
     };
 
+    function restaurarModoNormalUI() {
+        const normalMeta = {
+            title: "Radio FE 4:18",
+            artist: "Sonando por todo lo alto",
+            cover: CARATULA_DEFAULT
+        };
+        state.programaEnVivo = null;
+        state.ultimaCancion = "";
+        state.ultimaMetaAplicada = normalMeta;
+        state.trackSeq++;
+
+        _lockingProgramUI = true;
+        try {
+            if ($("sonic_title")) $("sonic_title").textContent = normalMeta.title;
+            if ($("dock-title")) $("dock-title").textContent = normalMeta.title;
+            if ($("sonic_artist")) $("sonic_artist").textContent = normalMeta.artist;
+            if ($("dock-artist")) $("dock-artist").textContent = normalMeta.artist;
+
+            if ($("track-cover") && !sameUrl($("track-cover").src, CARATULA_DEFAULT)) $("track-cover").src = CARATULA_DEFAULT;
+            if ($("dock-cover") && !sameUrl($("dock-cover").src, CARATULA_DEFAULT)) $("dock-cover").src = CARATULA_DEFAULT;
+            if ($("ambient-background")) $("ambient-background").style.backgroundImage = `url('${CARATULA_DEFAULT}')`;
+        } finally {
+            _lockingProgramUI = false;
+        }
+
+        adaptPaletteFromUrl(CARATULA_DEFAULT);
+        if ("mediaSession" in navigator) {
+            navigator.mediaSession.metadata = new MediaMetadata({
+                title: normalMeta.title,
+                artist: normalMeta.artist,
+                album: "Radio FE 4:18 | Barinas",
+                artwork: [{ src: CARATULA_DEFAULT, sizes: "512x512", type: "image/png" }]
+            });
+        }
+    }
+
     function aplicarProgramaEnVivoUI(prog) {
         if (!prog || _lockingProgramUI) return;
         _lockingProgramUI = true;
@@ -344,28 +381,10 @@
             if (now - state.lastProgramLockTs < 120) return;
 
             const prog = getProgramaEnEmision();
-            if (prog) {
-                state.lastProgramLockTs = now;
-                aplicarProgramaEnVivoUI(prog);
-                return;
-            }
+            if (!prog) return; // Al terminar el programa, se libera el bloqueo
 
-            const expected = state.ultimaMetaAplicada;
-            if (!expected) return;
-            const curTitle = $("sonic_title")?.textContent;
-            const curArtist = $("sonic_artist")?.textContent;
-            if (curTitle && curArtist && (curTitle !== expected.title || curArtist !== expected.artist)) {
-                state.lastProgramLockTs = now;
-                _lockingProgramUI = true;
-                try {
-                    if ($("sonic_title")) $("sonic_title").textContent = expected.title;
-                    if ($("dock-title")) $("dock-title").textContent = expected.title;
-                    if ($("sonic_artist")) $("sonic_artist").textContent = expected.artist;
-                    if ($("dock-artist")) $("dock-artist").textContent = expected.artist;
-                } finally {
-                    _lockingProgramUI = false;
-                }
-            }
+            state.lastProgramLockTs = now;
+            aplicarProgramaEnVivoUI(prog);
         });
 
         targets.forEach(el => obs.observe(el, { childList: true, characterData: true, subtree: true }));
@@ -784,7 +803,7 @@
         const render = () => {
             const txt = raw.innerText || raw.textContent || "";
             if (!txt.trim()) return;
-            const items = txt.split(/\s*(?:\d+[\.\)]+)\s*/g).map(s => s.trim()).filter(s => s.length > 1).slice(0, 6);
+            const items = txt.split(/\s*(?:\d+[\.\)]+)\s*/g).map(s => s.trim()).filter(s => s.length > 1).slice(0, 8);
             if (!items.length) return;
 
             const parsedItems = items.map((c, idx) => {
@@ -911,8 +930,12 @@
     }
 
     function syncLiveProgram() {
+        const { day: vetDay } = getVetNow();
         const anterior = state.programaEnVivo;
         const actual = getProgramaActivoVET();
+        const cambioDia = vetDay !== state.activeScheduleDay;
+        const cambioEstado = (anterior?.nombre || null) !== (actual?.nombre || null);
+
         state.programaEnVivo = actual;
 
         if (actual) {
@@ -922,8 +945,27 @@
                 adaptPaletteFromUrl(actual.img || CARATULA_DEFAULT);
             }
         } else if (anterior) {
-            state.ultimaCancion = "";
+            restaurarModoNormalUI();
             pollSonicPanel();
+        }
+
+        if (cambioDia) {
+            state.activeScheduleDay = vetDay;
+            const tabs = $("tabs-container");
+            if (tabs) {
+                [...tabs.children].forEach((btn, i) => {
+                    const active = i === vetDay;
+                    btn.setAttribute("aria-selected", String(active));
+                    btn.className = `px-3.5 sm:px-2 py-1.5 text-xs font-extrabold rounded-full transition-all shrink-0 sm:shrink sm:w-full text-center snap-start ${
+                        active
+                            ? "bg-brand-neon text-black shadow-sm"
+                            : "bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-300 dark:hover:bg-zinc-700"
+                    }`;
+                });
+            }
+            renderSchedule(vetDay);
+        } else if (cambioEstado) {
+            renderSchedule(state.activeScheduleDay);
         }
     }
 
@@ -1221,6 +1263,7 @@
                 btn.textContent = lbl;
                 applyTabClasses(btn, idx === today);
                 btn.onclick = () => {
+                    state.activeScheduleDay = idx;
                     [...tabs.children].forEach((b, i) => applyTabClasses(b, i === idx));
                     renderSchedule(idx);
                 };

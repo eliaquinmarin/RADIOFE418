@@ -209,8 +209,131 @@
             100% { transform: translate3d(-50%, 0, 0); }
         }
 
-        #track-cover { transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease; }
-        .hero-art-wrap:hover #track-cover { transform: scale(1.04); }
+        /* Carátula circular perfecta (sin girar, con efecto pulso al aire) */
+        .vinyl-disc-wrap {
+            position: relative;
+            padding: 8px;
+            border-radius: 9999px;
+            aspect-ratio: 1 / 1;
+            flex-shrink: 0;
+            background: conic-gradient(
+                from 140deg,
+                var(--art-1),
+                rgba(255, 255, 255, 0.25),
+                var(--art-2),
+                var(--art-3),
+                var(--art-1)
+            );
+            box-shadow:
+                0 20px 45px -15px rgba(0, 0, 0, 0.55),
+                0 0 0 1px rgba(255, 255, 255, 0.14),
+                0 0 36px -10px var(--art-glow);
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+        }
+
+        .vinyl-disc-wrap:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow:
+                0 26px 55px -14px rgba(0, 0, 0, 0.65),
+                0 0 44px -6px var(--art-glow);
+        }
+
+        .vinyl-disc-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 9999px;
+            overflow: hidden;
+            background: #09090b;
+            border: 3px solid rgba(9, 9, 11, 0.75);
+        }
+
+        /* Reflejo sutil tipo cristal */
+        .vinyl-disc-inner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background: radial-gradient(
+                circle at 30% 22%,
+                rgba(255, 255, 255, 0.22) 0%,
+                rgba(255, 255, 255, 0.04) 36%,
+                transparent 62%
+            );
+            pointer-events: none;
+        }
+
+        #track-cover {
+            width: 100%;
+            height: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 9999px;
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+        }
+
+        /* Efecto de pulso/resplandor cuando está sonando (SIN GIRAR) */
+        @keyframes on-air-pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow:
+                    0 0 0 0 var(--art-glow),
+                    0 0 0 1px rgba(255, 255, 255, 0.16),
+                    0 18px 40px -14px var(--art-glow);
+            }
+            50% {
+                transform: scale(1.025);
+                box-shadow:
+                    0 0 0 14px rgba(6, 182, 212, 0),
+                    0 0 0 2px var(--art-1),
+                    0 0 42px -4px var(--art-glow);
+            }
+        }
+
+        body.is-playing #sonic_art_container,
+        #sonic_art_container.is-playing {
+            animation: on-air-pulse 2.2s ease-in-out infinite;
+        }
+
+        /* Dock inferior redondo perfecto (sin deformarse ni girar) */
+        #dock-cover {
+            width: 44px;
+            height: 44px;
+            aspect-ratio: 1 / 1;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 9999px;
+            display: block;
+            box-shadow: 0 0 0 2px var(--art-border);
+            transition: box-shadow 0.35s ease, transform 0.35s ease;
+        }
+
+        @keyframes dock-pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 2px var(--art-1), 0 0 0 0 var(--art-glow);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 2px var(--art-3), 0 0 0 7px rgba(6, 182, 212, 0);
+            }
+        }
+
+        body.is-playing #dock-cover,
+        #dock-cover.is-playing {
+            animation: dock-pulse 2.2s ease-in-out infinite;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            body.is-playing #sonic_art_container,
+            #sonic_art_container.is-playing,
+            body.is-playing #dock-cover,
+            #dock-cover.is-playing {
+                animation: none;
+            }
+        }
 
         #hero-play-btn {
             background-image: linear-gradient(135deg, var(--art-1), var(--art-3));
@@ -289,52 +412,11 @@
 
 /* Ajuste automático sutil cuando el título del Hero es muy largo */
 #sonic_title[data-len="long"] {
-    font-size: clamp(1.05rem, 2vw, 1.5rem);
-    line-height: 1.2;
-}
-
-/* Marquee opcional solo si se marca .is-overflow en JS */
-.marquee-viewport {
-    overflow: hidden;
-    position: relative;
-    mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
-}
-
-.marquee-track.is-overflow {
-    display: inline-block;
-    white-space: nowrap;
-    padding-right: 2.5rem;
-    animation: track-marquee 14s linear infinite;
-}
-
-.marquee-viewport:hover .marquee-track.is-overflow {
-    animation-play-state: paused;
-}
-
-@keyframes track-marquee {
-    0%, 18% { transform: translateX(0); }
-    85%, 100% { transform: translateX(calc(-100% + 12rem)); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .marquee-track.is-overflow {
-        animation: none;
-        white-space: normal;
-    }
-}
-#sonic_title,
-#dock-title,
-#historial-canciones-display p {
-    overflow-wrap: anywhere;
-    word-break: break-word;
-}
-
-#sonic_title[data-len="long"] {
     font-size: clamp(1.05rem, 1.9vw, 1.45rem);
     line-height: 1.2;
 }
 
+/* Marquee opcional solo si se marca .is-overflow en JS */
 .marquee-viewport {
     overflow: hidden;
     position: relative;
@@ -437,6 +519,19 @@
         box-shadow: 0 0 0 5px rgba(236, 72, 153, 0.22), 0 16px 36px -10px rgba(236, 72, 153, 0.55);
     }
 }
+/* Mostrar completos el título y el artista en el Top 5 sin importar la pantalla */
+#top5-list h5,
+#top5-list p {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.3;
+}
+img[src="img/logo.png"] {
+    image-rendering: -webkit-optimize-contrast;
+}
     </style>
 </head>
 <body class="bg-brand-lightBg dark:bg-brand-dark text-zinc-900 dark:text-zinc-100 font-sans antialiased selection:bg-brand-neon selection:text-black min-h-screen flex flex-col transition-colors duration-300">
@@ -452,8 +547,8 @@
         <aside class="hidden lg:flex flex-col w-64 shrink-0 sticky top-0 h-screen border-r border-zinc-200/70 dark:border-zinc-800/70 bg-white/60 dark:bg-brand-surface/70 glass-panel p-5 justify-between">
             <div class="space-y-7">
                 <a href="#inicio" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-neon to-brand-neonPink flex items-center justify-center p-1.5 shadow-lg shadow-brand-neon/20 group-hover:scale-105 transition-transform">
-                        <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-full w-auto object-contain">
+                    <div class="w-11 h-11 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700/80 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="img/logo.png" alt="Logo Radio FE 4:18" width="44" height="44" decoding="async" fetchpriority="high" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <h1 class="font-black text-base tracking-tight leading-none">RADIO FE 4:18</h1>
@@ -510,8 +605,8 @@
             <!-- BARRA SUPERIOR STICKY -->
             <header class="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-3 bg-white/75 dark:bg-brand-dark/70 glass-panel border-b border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between gap-4">
                 <div class="flex lg:hidden items-center gap-2.5 shrink-0">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-neon to-brand-neonPink flex items-center justify-center p-1">
-                        <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-full w-auto object-contain">
+                    <div class="w-9 h-9 rounded-xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700/80 shrink-0">
+                        <img src="img/logo.png" alt="Logo Radio FE 4:18" width="36" height="36" decoding="async" fetchpriority="high" class="w-full h-full object-contain">
                     </div>
                     <span class="font-black text-sm tracking-tight">FE 4:18</span>
                 </div>
@@ -561,11 +656,16 @@
                 <!-- HERO REPRODUCTOR -->
                 <section class="relative overflow-hidden rounded-3xl bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel p-6 sm:p-8 shadow-2xl">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                        <!-- Carátula Hero -->
+                        <!-- Carátula Hero (Disco Circular Profesional) -->
                         <div class="md:col-span-5 lg:col-span-4 flex justify-center">
-                            <div id="sonic_art_container" class="hero-art-wrap relative w-56 h-56 sm:w-64 sm:h-64 md:w-full md:aspect-square max-w-[280px] rounded-2xl overflow-hidden shadow-2xl border border-white/10">
-                                <img id="track-cover" src="img/caratula.png" alt="Carátula" class="w-full h-full object-cover" decoding="async">
-                                <div class="absolute bottom-3 left-3 flex items-center gap-2 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider">
+                            <div class="relative w-56 h-56 sm:w-64 sm:h-64 md:w-full md:aspect-square max-w-[280px] flex items-center justify-center">
+                                <div id="sonic_art_container" class="hero-art-wrap vinyl-disc-wrap w-full h-full">
+                                    <div class="vinyl-disc-inner">
+                                        <img id="track-cover" src="img/caratula.png" alt="Carátula" decoding="async">
+                                    </div>
+                                </div>
+
+                                <div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-950/90 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-wider border border-white/15 shadow-lg whitespace-nowrap">
                                     <span id="signal-dot" class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
                                     <span id="signal-status" aria-live="polite">Al Aire</span>
                                 </div>
@@ -588,17 +688,16 @@
                                 </button>
                             </div>
 
-<div class="min-w-0">
-    <h2 id="sonic_title" aria-live="polite" title="Radio FE 4:18"
-        class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-snug line-clamp-2">
-        Radio FE 4:18
-    </h2>
-    <p id="sonic_artist"
-       class="text-brand-neon font-semibold text-xs sm:text-sm mt-1 truncate">
-        Sonando por todo lo alto
-    </p>
-</div>
-
+                            <div class="min-w-0">
+                                <h2 id="sonic_title" aria-live="polite" title="Radio FE 4:18"
+                                    class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-white leading-snug line-clamp-2">
+                                    Radio FE 4:18
+                                </h2>
+                                <p id="sonic_artist"
+                                   class="text-brand-neon font-semibold text-xs sm:text-sm mt-1 truncate">
+                                    Sonando por todo lo alto
+                                </p>
+                            </div>
 
                             <!-- Mensaje Dinámico Rotativo -->
                             <div class="w-full max-w-md mx-auto md:mx-0">
@@ -607,7 +706,7 @@
                                 </a>
                             </div>
 
-                            <!-- Botones Acción Principales (Primero) -->
+                            <!-- Botones Acción Principales -->
                             <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
                                 <button id="hero-play-btn" type="button" class="px-7 py-3.5 rounded-full hover:brightness-110 font-black text-sm uppercase tracking-wider flex items-center gap-2.5 shadow-lg shadow-brand-neon/25 active:scale-95 transition-all">
                                     <i id="hero-play-icon" class="fa-solid fa-play"></i> <span id="hero-play-label">Escuchar en Vivo</span>
@@ -656,78 +755,374 @@
 
                 <!-- GRID CENTRAL: TOP 5 + RECIÉN SONADAS -->
                 <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div id="top5" class="lg:col-span-7 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
-                        <div class="flex items-center justify-between mb-5">
-                            <div>
-                                <h3 class="text-lg font-black tracking-tight flex items-center gap-2">
-                                    <i class="fa-solid fa-ranking-star text-brand-neon"></i> Top 5 Musical
-                                </h3>
-                                <p class="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Diciembre 2026</p>
-                            </div>
-                        </div>
-                        <div class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60">
-                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
-                                <span class="w-6 text-center text-lg font-black text-brand-neon">1</span>
-                                <img src="img/top5/IMAGEN1.png" alt="QUIEN ES" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
-                                <div class="flex-1 min-w-0">
-                                    <h5 class="font-bold text-sm truncate group-hover:text-brand-neon transition-colors">QUIEN ES</h5>
-                                    <p class="text-xs text-zinc-500 truncate">Samu Robles</p>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20QUIEN%20ES%20-%20Samu%20Robles" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
-                                    <a href="https://youtu.be/htKBWVSeuB8?si=plfRmNtvwyntz0BN" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
-                                </div>
-                            </div>
-                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
-                                <span class="w-6 text-center text-lg font-black text-brand-neonPink">2</span>
-                                <img src="img/top5/IMAGEN2.png" alt="TE ALABO" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
-                                <div class="flex-1 min-w-0">
-                                    <h5 class="font-bold text-sm truncate group-hover:text-brand-neonPink transition-colors">TE ALABO</h5>
-                                    <p class="text-xs text-zinc-500 truncate">Eliezer Boyer</p>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20TE%20ALABO%20-%20Eliezer%20Boyer" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
-                                    <a href="https://youtu.be/loTTDwfBo3M?si=FUijLasznjGb8HbJ" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
-                                </div>
-                            </div>
-                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
-                                <span class="w-6 text-center text-lg font-black text-zinc-400">3</span>
-                                <img src="img/top5/IMAGEN3.png" alt="Mil Veces" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
-                                <div class="flex-1 min-w-0">
-                                    <h5 class="font-bold text-sm truncate">Mil Veces</h5>
-                                    <p class="text-xs text-zinc-500 truncate">Eliud Marin</p>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20Mil%20Veces%20-%20Eliud%20Marin" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
-                                    <a href="https://youtu.be/bMQzPtCLbjA?si=txgh1SNd3GOcM1Hc" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
-                                </div>
-                            </div>
-                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
-                                <span class="w-6 text-center text-lg font-black text-zinc-400">4</span>
-                                <img src="img/top5/IMAGEN4.png" alt="JUGUETES ROTOS" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
-                                <div class="flex-1 min-w-0">
-                                    <h5 class="font-bold text-sm truncate">JUGUETES ROTOS</h5>
-                                    <p class="text-xs text-zinc-500 truncate">Evan Craft</p>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20JUGUETES%20ROTOS%20-%20Evan%20Craft" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
-                                    <a href="https://youtu.be/cYMcE-zlur8?si=dgA4oqb_zqFyliew" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
-                                </div>
-                            </div>
-                            <div class="group flex items-center gap-3.5 py-3 px-2 rounded-xl hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors">
-                                <span class="w-6 text-center text-lg font-black text-zinc-400">5</span>
-                                <img src="img/top5/IMAGEN5.png" alt="VALE LA PENA" class="w-12 h-12 rounded-lg object-cover shrink-0 shadow" loading="lazy" decoding="async">
-                                <div class="flex-1 min-w-0">
-                                    <h5 class="font-bold text-sm truncate">VALE LA PENA</h5>
-                                    <p class="text-xs text-zinc-500 truncate">Living</p>
-                                </div>
-                                <div class="flex items-center gap-1.5 shrink-0">
-                                    <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20VALE%20LA%20PENA%20-%20Living" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors"><i class="fa-brands fa-whatsapp text-xs"></i></a>
-                                    <a href="https://youtu.be/ZDyzh8nnnKc?si=NA8VS0tCWyiWiMmx" target="_blank" rel="noopener noreferrer" class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/60 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors"><i class="fa-brands fa-youtube text-xs"></i></a>
-                                </div>
-                            </div>
-                        </div>
+                   <div id="top5" class="lg:col-span-7 bg-white/75 dark:bg-zinc-900/65 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
+    <!-- Encabezado -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-zinc-200/60 dark:border-zinc-800/60">
+        <div>
+            <h3 class="text-lg sm:text-xl font-black tracking-tight flex items-center gap-2 text-zinc-900 dark:text-white">
+                <i class="fa-solid fa-ranking-star text-brand-neon"></i> Top 5 Musical
+            </h3>
+            <p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider mt-0.5">
+                Especial Enero 2027 • ¡Apoya tu favorita!
+            </p>
+        </div>
+        <button type="button" id="share-top5-all"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-brand-neon to-brand-neonPink text-white text-[11px] font-black uppercase tracking-wider hover:brightness-110 shadow-md shadow-brand-neon/20 transition-all">
+            <i class="fa-solid fa-share-nodes"></i> Compartir Top 5
+        </button>
+    </div>
+
+    <!-- Lista de Canciones -->
+    <div class="space-y-3" id="top5-list">
+
+        <!-- #1 -->
+        <article class="group relative flex flex-col sm:flex-row sm:items-center gap-3.5 p-3 rounded-2xl bg-gradient-to-r from-brand-neon/15 via-white/70 to-transparent dark:from-brand-neon/20 dark:via-zinc-800/50 dark:to-transparent border border-brand-neon/40 shadow-md hover:shadow-brand-neon/15 transition-all">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+                <span class="w-7 text-center text-xl font-black text-brand-neon shrink-0">1</span>
+                <a href="https://www.youtube.com/watch?v=f3a5SB7EiPQ&list=RDf3a5SB7EiPQ&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="relative w-20 h-14 sm:w-24 sm:h-14 rounded-xl overflow-hidden shrink-0 shadow-lg ring-2 ring-brand-neon/50">
+                    <img src="https://img.youtube.com/vi/f3a5SB7EiPQ/hqdefault.jpg" alt="Brilló la luz - Marcela Gándara" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-brands fa-youtube text-red-500 text-xl bg-white/90 rounded-full px-1"></i>
                     </div>
+                </a>
+                <div class="flex-1 min-w-0">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wider bg-brand-neon/20 text-brand-neon mb-0.5">N.º 1</span>
+                    <h5 class="font-extrabold text-sm truncate text-zinc-900 dark:text-white group-hover:text-brand-neon transition-colors">Brilló la luz</h5>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">Marcela Gándara</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-1.5 shrink-0 pl-10 sm:pl-0">
+                <button type="button" data-like-id="top5-1"
+                    class="top5-like-btn inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink/15 hover:text-brand-neonPink text-xs font-bold transition-all" title="Me gusta">
+                    <i class="fa-regular fa-heart"></i> <span class="like-label">Me gusta</span>
+                </button>
+                <button type="button" data-share-title="Brilló la luz" data-share-artist="Marcela Gándara" data-share-pos="1"
+                    class="top5-share-btn w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neon hover:text-black transition-colors" title="Compartir con el link de la radio">
+                    <i class="fa-solid fa-share-nodes text-xs"></i>
+                </button>
+                <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20%C2%ABBrill%C3%B3%20la%20luz%C2%BB%20de%20Marcela%20G%C3%A1ndara.%20Escucho%20en%20https://radiofe418.vercel.app/" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors" title="Pedir por WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-xs"></i>
+                </a>
+                <a href="https://www.youtube.com/watch?v=f3a5SB7EiPQ&list=RDf3a5SB7EiPQ&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors" title="Ver en YouTube">
+                    <i class="fa-brands fa-youtube text-xs"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- #2 -->
+        <article class="group flex flex-col sm:flex-row sm:items-center gap-3.5 p-3 rounded-2xl bg-zinc-100/60 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 hover:border-brand-neonPink/50 transition-all">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+                <span class="w-7 text-center text-lg font-black text-brand-neonPink shrink-0">2</span>
+                <a href="https://www.youtube.com/watch?v=man1fLRqq1s&list=RDman1fLRqq1s&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="relative w-20 h-14 sm:w-24 sm:h-14 rounded-xl overflow-hidden shrink-0 shadow">
+                    <img src="https://img.youtube.com/vi/man1fLRqq1s/hqdefault.jpg" alt="Coritos de Nochebuena - Israel Houghton & New Breed y Unified Sound" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-brands fa-youtube text-red-500 text-xl bg-white/90 rounded-full px-1"></i>
+                    </div>
+                </a>
+                <div class="flex-1 min-w-0">
+                    <h5 class="font-bold text-sm truncate text-zinc-900 dark:text-white group-hover:text-brand-neonPink transition-colors">Coritos de Nochebuena</h5>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">Israel Houghton &amp; New Breed y Unified Sound</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-1.5 shrink-0 pl-10 sm:pl-0">
+                <button type="button" data-like-id="top5-2"
+                    class="top5-like-btn inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink/15 hover:text-brand-neonPink text-xs font-bold transition-all" title="Me gusta">
+                    <i class="fa-regular fa-heart"></i> <span class="like-label">Me gusta</span>
+                </button>
+                <button type="button" data-share-title="Coritos de Nochebuena" data-share-artist="Israel Houghton & New Breed y Unified Sound" data-share-pos="2"
+                    class="top5-share-btn w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neon hover:text-black transition-colors" title="Compartir con el link de la radio">
+                    <i class="fa-solid fa-share-nodes text-xs"></i>
+                </button>
+                <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20%C2%ABCoritos%20de%20Nochebuena%C2%BB%20de%20Israel%20Houghton%20%26%20New%20Breed%20y%20Unified%20Sound.%20Escucho%20en%20https://radiofe418.vercel.app/" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors" title="Pedir por WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-xs"></i>
+                </a>
+                <a href="https://www.youtube.com/watch?v=man1fLRqq1s&list=RDman1fLRqq1s&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors" title="Ver en YouTube">
+                    <i class="fa-brands fa-youtube text-xs"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- #3 -->
+        <article class="group flex flex-col sm:flex-row sm:items-center gap-3.5 p-3 rounded-2xl bg-zinc-100/60 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 hover:border-brand-neon/40 transition-all">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+                <span class="w-7 text-center text-lg font-black text-zinc-400 shrink-0">3</span>
+                <a href="https://www.youtube.com/watch?v=M1UmI3lL-00&list=RDM1UmI3lL-00&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="relative w-20 h-14 sm:w-24 sm:h-14 rounded-xl overflow-hidden shrink-0 shadow">
+                    <img src="https://img.youtube.com/vi/M1UmI3lL-00/hqdefault.jpg" alt="La luz tiene un Nombre - Soledad Gram" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-brands fa-youtube text-red-500 text-xl bg-white/90 rounded-full px-1"></i>
+                    </div>
+                </a>
+                <div class="flex-1 min-w-0">
+                    <h5 class="font-bold text-sm truncate text-zinc-900 dark:text-white group-hover:text-brand-neon transition-colors">La luz tiene un Nombre</h5>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">Soledad Gram</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-1.5 shrink-0 pl-10 sm:pl-0">
+                <button type="button" data-like-id="top5-3"
+                    class="top5-like-btn inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink/15 hover:text-brand-neonPink text-xs font-bold transition-all" title="Me gusta">
+                    <i class="fa-regular fa-heart"></i> <span class="like-label">Me gusta</span>
+                </button>
+                <button type="button" data-share-title="La luz tiene un Nombre" data-share-artist="Soledad Gram" data-share-pos="3"
+                    class="top5-share-btn w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neon hover:text-black transition-colors" title="Compartir con el link de la radio">
+                    <i class="fa-solid fa-share-nodes text-xs"></i>
+                </button>
+                <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20%C2%ABLa%20luz%20tiene%20un%20Nombre%C2%BB%20de%20Soledad%20Gram.%20Escucho%20en%20https://radiofe418.vercel.app/" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors" title="Pedir por WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-xs"></i>
+                </a>
+                <a href="https://www.youtube.com/watch?v=M1UmI3lL-00&list=RDM1UmI3lL-00&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors" title="Ver en YouTube">
+                    <i class="fa-brands fa-youtube text-xs"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- #4 -->
+        <article class="group flex flex-col sm:flex-row sm:items-center gap-3.5 p-3 rounded-2xl bg-zinc-100/60 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 hover:border-brand-neon/40 transition-all">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+                <span class="w-7 text-center text-lg font-black text-zinc-400 shrink-0">4</span>
+                <a href="https://www.youtube.com/watch?v=bRyDLP5mZzQ&list=RDbRyDLP5mZzQ&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="relative w-20 h-14 sm:w-24 sm:h-14 rounded-xl overflow-hidden shrink-0 shadow">
+                    <img src="https://img.youtube.com/vi/bRyDLP5mZzQ/hqdefault.jpg" alt="Nace la Ternura - Uriel Arcodaci y Pablo Martínez" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-brands fa-youtube text-red-500 text-xl bg-white/90 rounded-full px-1"></i>
+                    </div>
+                </a>
+                <div class="flex-1 min-w-0">
+                    <h5 class="font-bold text-sm truncate text-zinc-900 dark:text-white group-hover:text-brand-neon transition-colors">Nace la Ternura</h5>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">Uriel Arcodaci y Pablo Martínez</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-1.5 shrink-0 pl-10 sm:pl-0">
+                <button type="button" data-like-id="top5-4"
+                    class="top5-like-btn inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink/15 hover:text-brand-neonPink text-xs font-bold transition-all" title="Me gusta">
+                    <i class="fa-regular fa-heart"></i> <span class="like-label">Me gusta</span>
+                </button>
+                <button type="button" data-share-title="Nace la Ternura" data-share-artist="Uriel Arcodaci y Pablo Martínez" data-share-pos="4"
+                    class="top5-share-btn w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neon hover:text-black transition-colors" title="Compartir con el link de la radio">
+                    <i class="fa-solid fa-share-nodes text-xs"></i>
+                </button>
+                <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20%C2%ABNace%20la%20Ternura%C2%BB%20de%20Uriel%20Arcodaci%20y%20Pablo%20Mart%C3%ADnez.%20Escucho%20en%20https://radiofe418.vercel.app/" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors" title="Pedir por WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-xs"></i>
+                </a>
+                <a href="https://www.youtube.com/watch?v=bRyDLP5mZzQ&list=RDbRyDLP5mZzQ&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors" title="Ver en YouTube">
+                    <i class="fa-brands fa-youtube text-xs"></i>
+                </a>
+            </div>
+        </article>
+
+        <!-- #5 -->
+        <article class="group flex flex-col sm:flex-row sm:items-center gap-3.5 p-3 rounded-2xl bg-zinc-100/60 dark:bg-zinc-800/40 border border-zinc-200/60 dark:border-zinc-700/50 hover:border-brand-neon/40 transition-all">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+                <span class="w-7 text-center text-lg font-black text-zinc-400 shrink-0">5</span>
+                <a href="https://www.youtube.com/watch?v=KWiEi0wbbXE&list=RDKWiEi0wbbXE&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="relative w-20 h-14 sm:w-24 sm:h-14 rounded-xl overflow-hidden shrink-0 shadow">
+                    <img src="https://img.youtube.com/vi/KWiEi0wbbXE/hqdefault.jpg" alt="Todo a sus pies - Marco López (con sus hijas Belén y Tere)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" decoding="async">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fa-brands fa-youtube text-red-500 text-xl bg-white/90 rounded-full px-1"></i>
+                    </div>
+                </a>
+                <div class="flex-1 min-w-0">
+                    <h5 class="font-bold text-sm truncate text-zinc-900 dark:text-white group-hover:text-brand-neon transition-colors">Todo a sus pies</h5>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 truncate">Marco López (con sus hijas Belén y Tere)</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-end gap-1.5 shrink-0 pl-10 sm:pl-0">
+                <button type="button" data-like-id="top5-5"
+                    class="top5-like-btn inline-flex items-center gap-1 px-2.5 h-8 rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neonPink/15 hover:text-brand-neonPink text-xs font-bold transition-all" title="Me gusta">
+                    <i class="fa-regular fa-heart"></i> <span class="like-label">Me gusta</span>
+                </button>
+                <button type="button" data-share-title="Todo a sus pies" data-share-artist="Marco López (con sus hijas Belén y Tere)" data-share-pos="5"
+                    class="top5-share-btn w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-brand-neon hover:text-black transition-colors" title="Compartir con el link de la radio">
+                    <i class="fa-solid fa-share-nodes text-xs"></i>
+                </button>
+                <a href="https://wa.me/584225183677?text=Hola%20Radio%20FE%204:18,%20pido%20%C2%ABTodo%20a%20sus%20pies%C2%BB%20de%20Marco%20L%C3%B3pez%20(con%20sus%20hijas%20Bel%C3%A9n%20y%20Tere).%20Escucho%20en%20https://radiofe418.vercel.app/" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-[#25D366] hover:text-white transition-colors" title="Pedir por WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-xs"></i>
+                </a>
+                <a href="https://www.youtube.com/watch?v=KWiEi0wbbXE&list=RDKWiEi0wbbXE&start_radio=1" target="_blank" rel="noopener noreferrer"
+                   class="w-8 h-8 flex items-center justify-center rounded-full bg-zinc-200/70 dark:bg-zinc-800 hover:bg-red-600 hover:text-white transition-colors" title="Ver en YouTube">
+                    <i class="fa-brands fa-youtube text-xs"></i>
+                </a>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- Pie de llamada a la acción -->
+    <p class="mt-4 pt-3 border-t border-zinc-200/60 dark:border-zinc-800/60 text-center text-[11px] font-semibold text-zinc-500">
+        Dale <i class="fa-solid fa-heart text-brand-neonPink"></i> a tu canción favorita y compártela con tus amigos. ¡Escúchala en vivo en <span class="text-brand-neon font-bold">Radio FE 4:18</span>!
+    </p>
+</div>
+
+<script>
+(function () {
+const RADIO_URL = 'https://radiofe418.vercel.app/';
+    const SUPABASE_URL = 'https://qoicuecpuwjrkyfapagr.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_AcVWmJ2LKj0n8GuZp7KwpQ_-Wl0p_sP';
+
+    const LIKES_KEY = 'radiofe418_top5_likes_dic2026';
+    const likedMap = JSON.parse(localStorage.getItem(LIKES_KEY) || '{}');
+    const countsMap = {
+        'top5-1': 0,
+        'top5-2': 0,
+        'top5-3': 0,
+        'top5-4': 0,
+        'top5-5': 0
+    };
+
+    const sb = (window.supabase && SUPABASE_URL.startsWith('http'))
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+        : null;
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast-msg');
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(window.__top5ToastTimer);
+        window.__top5ToastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    function renderLikes() {
+        document.querySelectorAll('.top5-like-btn').forEach((btn) => {
+            const id = btn.dataset.likeId;
+            const icon = btn.querySelector('i');
+            const countEl = btn.querySelector('.like-count') || (() => {
+                const span = document.createElement('span');
+                span.className = 'like-count font-mono text-[11px]';
+                btn.appendChild(span);
+                return span;
+            })();
+            const labelEl = btn.querySelector('.like-label');
+
+            const active = !!likedMap[id];
+            const total = countsMap[id] ?? 0;
+
+            icon.className = active ? 'fa-solid fa-heart text-brand-neonPink' : 'fa-regular fa-heart';
+            if (labelEl) labelEl.textContent = active ? '¡Te gusta!' : 'Me gusta';
+            countEl.textContent = total > 0 ? `(${total})` : '';
+
+            btn.classList.toggle('bg-brand-neonPink/15', active);
+            btn.classList.toggle('text-brand-neonPink', active);
+        });
+    }
+
+    async function loadInitialCounts() {
+        if (!sb) return;
+        const { data, error } = await sb
+            .from('top5_likes')
+            .select('id, likes');
+        if (error || !Array.isArray(data)) return;
+        data.forEach((row) => {
+            countsMap[row.id] = Number(row.likes) || 0;
+        });
+        renderLikes();
+    }
+
+    async function shareText(title, text) {
+        if (navigator.share) {
+            try {
+                await navigator.share({ title, text, url: RADIO_URL });
+                return;
+            } catch (_) {}
+        }
+        try {
+            await navigator.clipboard.writeText(text);
+            showToast('¡Enlace copiado con la señal de Radio FE 4:18!');
+        } catch (_) {
+            const tmp = document.createElement('textarea');
+            tmp.value = text;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            tmp.remove();
+            showToast('¡Enlace copiado con la señal de Radio FE 4:18!');
+        }
+    }
+
+    document.querySelectorAll('.top5-like-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+            const id = btn.dataset.likeId;
+            const wasLiked = !!likedMap[id];
+            const delta = wasLiked ? -1 : 1;
+
+            likedMap[id] = !wasLiked;
+            countsMap[id] = Math.max(0, (countsMap[id] || 0) + delta);
+            localStorage.setItem(LIKES_KEY, JSON.stringify(likedMap));
+            renderLikes();
+
+            if (sb) {
+                const { data, error } = await sb.rpc('toggle_top5_like', {
+                    track_id: id,
+                    delta
+                });
+                if (!error && typeof data === 'number') {
+                    countsMap[id] = data;
+                    renderLikes();
+                }
+            }
+
+            if (!wasLiked) {
+                showToast('¡Gracias por tu Me gusta! Compártela con el link de la radio.');
+            }
+        });
+    });
+
+    document.querySelectorAll('.top5-share-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const pos = btn.dataset.sharePos;
+            const title = btn.dataset.shareTitle;
+            const artist = btn.dataset.shareArtist;
+            const text = `🎵 #${pos} en el Top 5 Musical de Radio FE 4:18: «${title}» – ${artist}. ¡Dale Me gusta y escúchala en vivo aquí! ${RADIO_URL}`;
+            shareText(`Top 5 Radio FE 4:18 - ${title}`, text);
+        });
+    });
+
+    const shareAllBtn = document.getElementById('share-top5-all');
+    if (shareAllBtn) {
+        shareAllBtn.addEventListener('click', () => {
+            const text =
+                `🔥 Top 5 Musical – Radio FE 4:18 (Diciembre 2026):\n` +
+                `1. «Brilló la luz» – Marcela Gándara\n` +
+                `2. «Coritos de Nochebuena» – Israel Houghton & New Breed y Unified Sound\n` +
+                `3. «La luz tiene un Nombre» – Soledad Gram\n` +
+                `4. «Nace la Ternura» – Uriel Arcodaci y Pablo Martínez\n` +
+                `5. «Todo a sus pies» – Marco López (con sus hijas Belén y Tere)\n\n` +
+                `¡Escucha en vivo 24/7 y apoya tu favorita! ${RADIO_URL}`;
+            shareText('Top 5 Musical | Radio FE 4:18', text);
+        });
+    }
+
+    renderLikes();
+    loadInitialCounts();
+
+    if (sb) {
+        sb.channel('top5-likes-realtime')
+            .on(
+                'postgres_changes',
+                { event: 'UPDATE', schema: 'public', table: 'top5_likes' },
+                (payload) => {
+                    const row = payload.new;
+                    if (row && row.id in countsMap) {
+                        countsMap[row.id] = Number(row.likes) || 0;
+                        renderLikes();
+                    }
+                }
+            )
+            .subscribe();
+    }
+})();
+</script>
 
                     <div class="lg:col-span-5 bg-white/70 dark:bg-zinc-900/60 border border-zinc-200/70 dark:border-zinc-800/80 glass-panel rounded-3xl p-5 sm:p-6 shadow-xl">
                         <div class="flex items-center justify-between mb-4 pb-3 border-b border-zinc-200/60 dark:border-zinc-800/60">
@@ -772,8 +1167,8 @@
         <div id="tabs-container" role="tablist" aria-label="Días de programación"
              class="flex items-center gap-2 overflow-x-auto no-scrollbar px-1 py-1"></div>
 
-       <div id="schedule-container"
-     class="grid grid-cols-1 lg:grid-cols-2 gap-4 max-h-[520px] overflow-y-auto pr-2"></div>
+        <div id="schedule-container"
+             class="grid grid-cols-1 lg:grid-cols-2 gap-4 max-h-[520px] overflow-y-auto pr-2"></div>
     </div>
 
     <!-- DIRECTIVA A TODO LO ANCHO -->
@@ -909,7 +1304,6 @@
         });
     })();
 </script>
-                </section>
 
                 <!-- PLAN DE ORACIÓN 6-3-9 & NUESTRA MISIÓN -->
                 <section id="oracion" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1200,7 +1594,6 @@
             });
         });
 
-        // Si app.js ya escucha submit y arma su propio URL, solo anexamos ciudad/idioma si no lo hace
         const demoForm = document.getElementById('demo-submit-form');
         if (demoForm && trackInput && langSelect) {
             demoForm.addEventListener('submit', () => {
@@ -1349,8 +1742,8 @@
         <!-- Identidad -->
         <div class="lg:col-span-4 space-y-3">
             <a href="#inicio" class="inline-flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brand-neon to-brand-neonPink p-1.5 flex items-center justify-center shadow-lg shadow-brand-neon/20 group-hover:scale-105 transition-transform">
-                    <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-full w-auto object-contain">
+                <div class="w-11 h-11 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700/80 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    <img src="img/logo.png" alt="Logo Radio FE 4:18" width="44" height="44" loading="lazy" decoding="async" class="w-full h-full object-contain">
                 </div>
                 <div>
                     <p class="font-black text-base tracking-tight text-zinc-900 dark:text-white leading-none">RADIO FE 4:18</p>
@@ -1514,7 +1907,7 @@
     <div class="dock-bar fixed bottom-0 left-0 right-0 z-50 bg-white/90 dark:bg-zinc-950/90 glass-panel border-t border-zinc-200/80 dark:border-zinc-800/80 px-4 sm:px-6 py-2.5 lg:py-3">
         <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
             <div class="flex items-center gap-3 min-w-0 flex-1 max-w-xs">
-                <img id="dock-cover" src="img/caratula.png" alt="Carátula" class="w-11 h-11 rounded-lg object-cover shrink-0 shadow">
+                <img id="dock-cover" src="img/caratula.png" alt="Carátula" class="w-11 h-11 rounded-full object-cover shrink-0 shadow">
                 <div class="min-w-0">
                     <p id="dock-title" class="font-bold text-xs sm:text-sm truncate text-zinc-900 dark:text-white">Radio FE 4:18</p>
                     <p id="dock-artist" class="text-[11px] text-brand-neon truncate">Sonando por todo lo alto</p>
@@ -1563,8 +1956,8 @@
     <!-- MODAL PWA -->
     <div id="install-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
         <div class="bg-brand-lightCard dark:bg-brand-card border border-zinc-200 dark:border-zinc-800 p-6 rounded-3xl max-w-sm w-full text-center shadow-2xl">
-            <div class="w-16 h-16 mx-auto bg-gradient-to-tr from-brand-neon to-brand-neonPink rounded-2xl flex items-center justify-center mb-4">
-                <img src="img/logo.png" alt="Logo Radio FE 4:18" class="h-12 w-auto object-contain">
+            <div class="w-16 h-16 mx-auto rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700/80 mb-4">
+                <img src="img/logo.png" alt="Logo Radio FE 4:18" width="64" height="64" loading="lazy" decoding="async" class="w-full h-full object-contain">
             </div>
             <h3 class="text-lg font-bold text-zinc-900 dark:text-white uppercase tracking-wide">Instala nuestra App</h3>
             <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2">Escucha Radio FE 4:18 en vivo con acceso directo desde tu pantalla de inicio.</p>
@@ -1603,5 +1996,27 @@
     <!-- NÚCLEO Y BLOQUEO DE PROGRAMAS EN VIVO -->
     <script src="live-lock.js" defer></script>
     <script src="app.js" defer></script>
+
+    <!-- SINCRONIZACIÓN DEL EFECTO PULSO EN AMBAS CARÁTULAS (SIN GIRAR) -->
+    <script>
+    (function () {
+        const audio = document.getElementById('audio-player');
+        const disc = document.getElementById('sonic_art_container');
+        const dockCover = document.getElementById('dock-cover');
+        if (!audio) return;
+
+        const syncPlaying = () => {
+            const active = !audio.paused && !audio.ended;
+            document.body.classList.toggle('is-playing', active);
+            if (disc) disc.classList.toggle('is-playing', active);
+            if (dockCover) dockCover.classList.toggle('is-playing', active);
+        };
+
+        ['play', 'playing', 'pause', 'ended', 'emptied'].forEach((evt) => {
+            audio.addEventListener(evt, syncPlaying);
+        });
+        syncPlaying();
+    })();
+    </script>
 </body>
 </html>
