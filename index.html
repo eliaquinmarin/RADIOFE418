@@ -547,8 +547,16 @@ img[src="img/logo.png"] {
         <aside class="hidden lg:flex flex-col w-64 shrink-0 sticky top-0 h-screen border-r border-zinc-200/70 dark:border-zinc-800/70 bg-white/60 dark:bg-brand-surface/70 glass-panel p-5 justify-between">
             <div class="space-y-7">
                 <a href="#inicio" class="flex items-center gap-3 group">
-                    <div class="w-11 h-11 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700/80 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                        <img src="img/logo.png" alt="Logo Radio FE 4:18" width="44" height="44" decoding="async" fetchpriority="high" class="w-full h-full object-contain">
+                    <div class="w-11 h-11 rounded-2xl overflow-hidden bg-zinc-900 border border-brand-neon/40 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                        <img src="img/logo.png"
+                             data-fallback="https://i.ibb.co/8Djfhp7N/oficial2027.jpg"
+                             onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'img/icon.png'; } else if (this.dataset.tried === '1') { this.dataset.tried = '2'; this.src = this.dataset.fallback; }"
+                             alt="Logo Radio FE 4:18"
+                             width="44"
+                             height="44"
+                             decoding="async"
+                             fetchpriority="high"
+                             class="w-full h-full object-cover">
                     </div>
                     <div>
                         <h1 class="font-black text-base tracking-tight leading-none">RADIO FE 4:18</h1>
@@ -605,8 +613,16 @@ img[src="img/logo.png"] {
             <!-- BARRA SUPERIOR STICKY -->
             <header class="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 py-3 bg-white/75 dark:bg-brand-dark/70 glass-panel border-b border-zinc-200/60 dark:border-zinc-800/60 flex items-center justify-between gap-4">
                 <div class="flex lg:hidden items-center gap-2.5 shrink-0">
-                    <div class="w-9 h-9 rounded-xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700/80 shrink-0">
-                        <img src="img/logo.png" alt="Logo Radio FE 4:18" width="36" height="36" decoding="async" fetchpriority="high" class="w-full h-full object-contain">
+                    <div class="w-9 h-9 rounded-xl overflow-hidden bg-zinc-900 border border-brand-neon/40 shrink-0">
+                        <img src="img/logo.png"
+                             data-fallback="https://i.ibb.co/8Djfhp7N/oficial2027.jpg"
+                             onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'img/icon.png'; } else if (this.dataset.tried === '1') { this.dataset.tried = '2'; this.src = this.dataset.fallback; }"
+                             alt="Logo Radio FE 4:18"
+                             width="36"
+                             height="36"
+                             decoding="async"
+                             fetchpriority="high"
+                             class="w-full h-full object-cover">
                     </div>
                     <span class="font-black text-sm tracking-tight">FE 4:18</span>
                 </div>
@@ -1623,8 +1639,16 @@ img[src="img/logo.png"] {
         <!-- Identidad -->
         <div class="lg:col-span-4 space-y-3">
             <a href="#inicio" class="inline-flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700/80 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
-                    <img src="img/logo.png" alt="Logo Radio FE 4:18" width="44" height="44" loading="lazy" decoding="async" class="w-full h-full object-contain">
+                <div class="w-11 h-11 rounded-2xl overflow-hidden bg-zinc-900 border border-brand-neon/40 shadow-sm shrink-0 group-hover:scale-105 transition-transform">
+                    <img src="img/logo.png"
+                         data-fallback="https://i.ibb.co/8Djfhp7N/oficial2027.jpg"
+                         onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'img/icon.png'; } else if (this.dataset.tried === '1') { this.dataset.tried = '2'; this.src = this.dataset.fallback; }"
+                         alt="Logo Radio FE 4:18"
+                         width="44"
+                         height="44"
+                         loading="lazy"
+                         decoding="async"
+                         class="w-full h-full object-cover">
                 </div>
                 <div>
                     <p class="font-black text-base tracking-tight text-zinc-900 dark:text-white leading-none">RADIO FE 4:18</p>
@@ -1837,8 +1861,16 @@ img[src="img/logo.png"] {
     <!-- MODAL PWA -->
     <div id="install-modal" class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
         <div class="bg-brand-lightCard dark:bg-brand-card border border-zinc-200 dark:border-zinc-800 p-6 rounded-3xl max-w-sm w-full text-center shadow-2xl">
-            <div class="w-16 h-16 mx-auto rounded-2xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-700/80 mb-4">
-                <img src="img/logo.png" alt="Logo Radio FE 4:18" width="64" height="64" loading="lazy" decoding="async" class="w-full h-full object-contain">
+            <div class="w-16 h-16 mx-auto rounded-2xl overflow-hidden bg-zinc-900 border border-brand-neon/40 mb-4">
+                <img src="img/logo.png"
+                     data-fallback="https://i.ibb.co/8Djfhp7N/oficial2027.jpg"
+                     onerror="if (!this.dataset.tried) { this.dataset.tried = '1'; this.src = 'img/icon.png'; } else if (this.dataset.tried === '1') { this.dataset.tried = '2'; this.src = this.dataset.fallback; }"
+                     alt="Logo Radio FE 4:18"
+                     width="64"
+                     height="64"
+                     loading="lazy"
+                     decoding="async"
+                     class="w-full h-full object-cover">
             </div>
             <h3 class="text-lg font-bold text-zinc-900 dark:text-white uppercase tracking-wide">Instala nuestra App</h3>
             <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-2">Escucha Radio FE 4:18 en vivo con acceso directo desde tu pantalla de inicio.</p>
